@@ -1,0 +1,222 @@
+.category-item {
+    display: block;
+    text-decoration: none !important;
+}
+.cat-img-wrapper {
+    height: 135px;
+    width: 135px;
+    display: flex;
+    justify-content: center;
+    padding: 18px 20px;
+    border-radius: 50%;
+    background: #fef8f8;
+    align-items: center;
+}
+.category-title {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 0px;
+    color: var(--body-text-primary);
+}
+.page-content {
+    position: relative;
+    display: flex;
+}
+.filter-sidebar {
+    width: 285px;
+    background: white;
+}
+.filter-content {
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid var(--gray-50);
+}
+.filtered-content {
+    padding-left: 20px;
+}
+.filter-banner {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.products-list {
+    display: grid;
+    grid-gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.filter-section {
+    padding-top: 10px;
+    padding-bottom: 20px;
+    padding-right: 10px;
+    border-bottom: 1px solid var(--gray-50);
+    margin-bottom: 10px;
+    h3 {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+        color: var(--text-black);
+        margin-bottom: 0px;
+    }
+    .clear-filter {
+        color: var(--tblr-primary);
+        font-size: 12px;
+        line-height: 18px;
+    }
+}
+.filter-content-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0px 2px 12px 0px #0000000D;
+    align-items: center;
+    display: none;
+    h3 {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 21px;
+        margin: 0px;
+        color: var(--text-black);
+    }
+}
+.btn-close-filter {
+    border: 0px;
+    box-shadow: none;
+    height: 24px;
+    width: 24px;
+    font-size: 18px;
+    line-height: 24px;
+    &:hover {
+        color: var(--tblr-primary);
+    }
+}
+.filter-toggle-btn {
+    display: none;
+}
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0px;
+    margin-bottom: 16px;
+}
+.filter-items {
+    ul {
+        padding: 0px;
+        list-style: none;
+        margin: 0px;
+        li {
+            ul {
+                padding-left: 20px;
+                margin-bottom: 8px;
+            }
+        }
+    }
+    li {
+        margin-bottom: 14px;
+        &:last-child {
+            margin-bottom: 0px;
+        }
+        a {
+            color: var(--text-black);
+            font-size: 14px;
+            line-height: 21px;
+            text-decoration: none !important;
+            &:hover {
+                color: var(--tblr-primary);
+            }
+            span {
+                padding-left: 4px;
+                color: var(--body-text-primary);
+                font-size: 10px;
+            }
+        }
+    }
+}
+.sorting-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+    width: 100%;
+    flex: 1;
+}
+.sorting-dropdown {
+    li {
+        a {
+            text-decoration: none;
+            color: var(--body-text-primary);
+            &:hover {
+                color: var(--text-black);
+            }
+        }
+    }
+}
+@media (max-width: 958px) {
+    .filter-sidebar {
+        width: 245px;
+    }
+    .filtered-content {
+        width: calc(100% - 245px);
+    }
+    .products-list {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+@media (max-width: 650px) {
+    .page-content {
+        padding-top: 0px;
+    }
+    .page-meta {
+        display: none;
+    }
+    .filter-banner {
+        justify-content: space-between;
+        gap: 16px;
+    }
+    .filtered-content {
+        width: 100%;
+        padding-left: 0px;
+    }
+    .filter-sidebar {
+        position: fixed;
+        background: #00000091;
+        z-index: 9;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        display: none;
+    }
+    .filter-sidebar.show {
+        display: block;
+        .filter-content {
+            transform: translateX(0px);
+        }
+    }
+    .filter-content-header {
+        display: flex;
+    }
+    .filter-content {
+        max-width: 285px;
+        background: white;
+        position: relative;
+        transform: translateX(-285px);
+        transition: all 0.3s;
+    }
+    .filter-section {
+        margin-left: 16px;
+    }
+    .filter-toggle-btn {
+        display: flex;
+        justify-content: space-between;
+        text-align: left;
+    }
+    .sorting-dropdown {
+        flex: 1;
+        text-align: left;
+    }
+    .sorting-btn {
+        height: 48px;
+    }
+}
