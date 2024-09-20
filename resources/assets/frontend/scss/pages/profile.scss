@@ -1,259 +1,42 @@
-.menu-section {
-    background-image: url("/images/profile_bg.png");
-    padding: 60px 35px;
-    background-repeat: no-repeat;
-    background-size: cover;
+.profile-navigation {
+    background: var(--gray-10);
+    padding: 17px 20px;
     margin-bottom: 40px;
 
-    h1 {
-        max-width: 436px;
-        text-align: center;
-        color: var(--text-black);
-        margin: 0 auto 12px;
-        font-size: 24px;
-        line-height: 34px;
-    }
-
-    p {
-        max-width: 436px;
-        text-align: center;
-        margin: 0 auto 30px;
-    }
-
-    .profile-menu-wrapper {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(161px, 1fr));
-        row-gap: 22px;
-        column-gap: 18px;
-        @media (max-width: 1154px) {
-            grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
-        }
-
-    }
-
-    .menu-item {
-        padding: 18px 12px;
-        background: white;
+    .profile-navigation-tab {
         display: flex;
-        flex-direction: column;
-        border: 1px solid var(--gray-50);
-        border-radius: 4px;
-        justify-content: center;
+        justify-content:space-between;
         align-items: center;
-        text-align: center;
-        font-size: 16px;
-        font-weight: 500;
-        color: var(--text-black);
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        position: relative;
+        &:after{
+            content: "";
+            width: 100%;
+            position: absolute;
+            height: 1px;
+            background: var(--violet-nude);
+            top: 50%;
+            margin-top: -0.5px;
+            z-index: 0;
+        }
+    }
+
+    a {
+        color: var(--gray-100);
         text-decoration: none;
-
-        &:hover, &:focus {
-            color: var(--tblr-primary)
+        position: relative;
+        font-weight: normal;
+        padding: 8px 20px;
+        background: var(--gray-10);
+        z-index: 1;
+        &:hover{
+            color:var(--gold)
         }
-
-        img {
-            height: 48px;
-            margin-bottom: 10px;
-        }
-
-        @media (max-width: 768px) {
-            font-size: 12px;
-            line-height: 18px;
-            padding: 12px;
-            img {
-                height: 32px;
-            }
+        &.active {
+            color: var(--violet-hard)
         }
     }
 
-    @media (max-width: 768px) {
-        margin-bottom: 24px;
-        .profile-menu-wrapper {
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        }
-        h1 {
-            font-size: 18px;
-            line-height: 28px;
-        }
-        p {
-            font-size: 14px;
-            line-height: 21px;
-        }
-    }
-}
-
-.order-card {
-    display: flex;
-
-    &:not(:last-child) {
-        margin-bottom: 30px;
-    }
-
-    .order-products {
-        padding: 20px;
-    }
-
-    .product-row:not(:last-child) {
-        border-bottom: 1px solid var(--gray-50);
-        margin-bottom: 20px;
-    }
-
-    .prd-info {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-    }
-
-    .prd-img {
-        height: 80px;
-        width: 80px;
-        object-fit: contain;
-    }
-
-    .order-info {
-        width: 170px;
-        padding: 20px;
-        border-right: 1px solid var(--gray-50);
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .shipping-info {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--gray-50);
-        margin-bottom: 20px;
-
-        .ti-truck {
-            font-size: 20px;
-        }
-    }
-
-    @media (max-width: 768px) {
-        display: block;
-        .order-info {
-            width: 100%;
-            flex-direction: row;
-            gap: 0;
-            flex-wrap: wrap;
-            row-gap: 20px;
-            border: 0px;
-
-            > div {
-                width: 50%;
-            }
-        }
-        .order-products {
-            display: flex;
-            flex-direction: column-reverse;
-        }
-        .shipping-info {
-            border: 0px;
-            margin-bottom: 0px;
-            padding-bottom: 0px;
-            padding-top: 20px;
-        }
-        .product-row {
-            border-bottom: 1px solid var(--gray-50);
-
-            &:first-child {
-                padding-top: 20px;
-                border-top: 1px solid var(--gray-50);
-            }
-        }
-    }
-}
-
-.user-profile-wrapper {
-    position: relative;
-    display: flex;
-}
-
-.account-side-bar-card {
-    display: flex;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    position: relative;
-    --acount-bar-width: 300px;
-    --sidebar-gap: 40px;
-
-    .side-bar {
-        width: var(--acount-bar-width);
-
-        .side-bar-inner {
-            border: 1px solid var(--gray-50);
-
-            a {
-                display: flex;
-                padding: 16px 12px;
-                font-size: 16px;
-                font-weight: 500;
-                line-height: 23px;
-                text-decoration: none;
-                color: var(--body-text-primary);
-                align-items: center;
-                gap: 6px;
-                margin-bottom: 8px;
-
-                i {
-                    font-size: 22px;
-                }
-
-                &.active {
-                    background-color: #F9F9F9;
-                    color: var(--tblr-primary)
-                }
-
-                &:hover, &:focus {
-                    color: var(--tblr-primary)
-                }
-            }
-
-        }
-    }
-
-    .content-section {
-        width: calc(100% - var(--acount-bar-width));
-        padding-left: var(--sidebar-gap);
-    }
-
-    @media (max-width: 1082px) {
-        --acount-bar-width: 260px;
-        --sidebar-gap: 20px;
-    }
-    @media (max-width: 768px) {
-        display: block;
-        --acount-bar-width: 100%;
-        --sidebar-gap: 0px;
-        .content-section {
-            width: 100%;
-            padding-left: 0px;
-        }
-        .side-bar {
-            position: fixed;
-            bottom: 0px;
-            background: white;
-            left: 0px;
-
-            .side-bar-inner {
-                display: flex;
-                justify-content: space-between;
-                border: 0px;
-                padding: 0px 16px;
-
-                a {
-                    flex-direction: column;
-                    font-size: 12px;
-
-                    span {
-                        display: none;
-                    }
-                }
-
-
-            }
-        }
-    }
 }

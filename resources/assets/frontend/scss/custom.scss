@@ -1,6 +1,7 @@
 :root, body {
-    font-family: 'NunitoSans', sans-serif;
-    font-weight: 400;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 300;
+    color: var(--violet-light)
 }
 
 
@@ -23,7 +24,7 @@ ul {
 }
 
 .container-fluid {
-    max-width: 1320px;
+    max-width: 1520px;
 
 }
 
@@ -153,8 +154,19 @@ ul {
     padding: 20px 0px;
 }
 
+.form-control:not(textarea), .input-group-text {
+    height: 52px;
+    --tblr-border-color: var(--violet-nude);
+    box-shadow: none;
+}
+
 .form-control {
     background: white;
+
+    &::placeholder {
+        color: var(--violet-nude)
+    }
+
 }
 
 .form-control:focus {
@@ -179,12 +191,37 @@ ul {
     --tblr-btn-disabled-border-color: var(--gray-100);
 }
 
+.btn-white {
+    color: var(--violet-hard);
+    --tblr-btn-active-bg: var(--gray-10);
+
+    &:hover {
+        color: var(--violet-light)
+    }
+}
+
 .text-dark {
     color: var(--text-black)
 }
 
 .text-star {
     color: var(--star-color)
+}
+
+.text-gold {
+    color: var(--gold)
+}
+
+.text-violet-medium {
+    color: var(--violet-medium)
+}
+
+.text-violet-hard {
+    color: var(--violet-hard)
+}
+
+.text-gray {
+    color: var(--gray-100)
 }
 
 .border-bottom {
@@ -345,7 +382,21 @@ ul {
 }
 
 
-// Product card
+.no-result {
+    .no-result-title {
+        font-family: 'Romelio Sans', sans-serif;
+        color: var(--violet-light);
+        font-weight: normal;
+        line-height: 36px;
+    }
+
+    .no-result-subtitle {
+
+    }
+}
+
+
+// product big card
 .product-card {
     max-width: 400px;
     position: relative;
@@ -512,6 +563,47 @@ ul {
     }
 }
 
+// Horizontal product card for listing
+.product-list-card {
+    display: flex;
+    gap: 12px;
+    background: var(--gray-10);
+    padding: 4px;
+
+    img {
+        height: 110px;
+        width: 110px;
+    }
+
+    .title {
+        margin-bottom: 14px;
+        color: var(--violet-medium);
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .descriptions {
+        padding-right: 6px;
+        flex: 1
+    }
+
+    .price {
+        color: var(--gold);
+        font-weight: normal;
+    }
+
+    .remove-btn {
+        color: var(--violet-light);
+        box-shadow: none;
+
+        &:hover {
+            background: transparent;
+            color: var(--gold)
+        }
+    }
+}
+
+
 .rateit-font {
     font-size: 14px;
     line-height: 1em;
@@ -526,8 +618,9 @@ ul {
 
 
     .breadcrumb-item + .breadcrumb-item::before {
-        content: "\ea61";
+        content: "\fb2c";
         font-family: "tabler-icons" !important;
+        color: var(--gray-100)
     }
 
     .breadcrumb-item {
@@ -572,7 +665,7 @@ ul {
 
 
         h2 {
-            font-family: Romelio;
+            font-family: 'Romelio Sans', sans-serif;
             font-size: 24px;
             font-weight: 400;
             line-height: 36px;
@@ -815,3 +908,5 @@ ul {
         }
     }
 }
+
+

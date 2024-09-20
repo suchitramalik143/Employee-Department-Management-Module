@@ -16,7 +16,7 @@
     --red-800: #7a1613;
     --red-900: #5d110e;
 
-    --violet-nude: #E8E4EC;
+    --violet-nude: #e0dbe5;
     --violet-light: #9079A3;
     --violet-medium: #6A5573;
     --violet-hard: #482E5B;
@@ -25,7 +25,7 @@
 
     --tblr-primary: var(--violet-light);
     --tblr-primary-rgb: 144, 121, 163;
-    --tblr-primary-hover:var(--violet-hard);
+    --tblr-primary-hover: var(--violet-hard);
     --tblr-body-color: #666666;
 
     --text-black: #1A1A1A;
@@ -34,7 +34,10 @@
 
 
     --tblr-breadcrumb-item-active-color: var(--tblr-primary);
-    --tblr-body-line-height: 21px;
+    --tblr-body-line-height: 22px;
     --tblr-page-padding-y: var(--tblr-spacer-3);
     --star-color: #FFAD33;
+
+    --tblr-font-sans-serif: 'Nunito Sans', sans-serif;
+    --tblr-btn-font-weight: 400
 }
