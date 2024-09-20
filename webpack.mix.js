@@ -11,6 +11,9 @@ let mix = require('laravel-mix');
  | file for the application as well as bundling up all the JS files.
  |
  */
+mix.js('resources/assets/admin/app.js', 'public/admin/js').vue()
+    .sass('resources/assets/admin/app.scss', 'public/admin/css')
+    .version();
 
 
 mix.js('resources/assets/frontend/app.js', 'public/frontend/js').vue()

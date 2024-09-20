@@ -238,60 +238,6 @@ body.fixed-body {
     max-width: 30rem;
 }
 
-#app-loader {
-    background: #00000087;
-    position: fixed;
-    top: 0px;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    .loading {
-        padding: 20px;
-        border-radius: 10px;
-        background: white;
-
-        &.has-img {
-            padding: 10px;
-            border-radius: 7px;
-        }
-
-        img {
-            height: 50px;
-            margin-bottom: 2px;
-        }
-
-        i {
-            font-size: 26px;
-        }
-    }
-}
-
-#toast-container {
-    .toast {
-        background-color: #030303;
-    }
-
-    .toast-success {
-        background-color: #51a351;
-    }
-
-    .toast-error {
-        background-color: #bd362f;
-    }
-
-    .toast-info {
-        background-color: #2f96b4;
-    }
-
-    .toast-warning {
-        background-color: #f89406;
-    }
-}
 
 .no-result {
     min-height: 300px;
