@@ -1,0 +1,801 @@
+@extends('admin.layouts.app')
+
+@section('template_title')
+    Support Request
+@endsection
+
+@section('head')
+@endsection
+@section('style')
+    <style>
+        .two-part-card {
+            --small-card-width: 350px;
+            display: flex;
+        }
+
+        .two-part-card .primary-card {
+            flex: 1;
+        }
+
+        .two-part-card .secondary-card {
+            width: var(--small-card-width);
+        }
+
+        @media (max-width: 892px) {
+            .two-part-card {
+                flex-direction: column;
+            }
+
+            .two-part-card .secondary-card {
+                flex: 1;
+                width: 100%;
+            }
+        }
+
+        .ffp {
+            font-family: Poppins;
+
+        }
+
+        .mb20 {
+            margin-bottom: 20px;
+        }
+
+        .badge-default {
+            background-color: transparent;
+            color: #576278;
+            font-size: 14px;
+            font-weight: 400;
+            padding: 6px 12px;
+            border-radius: 14px;
+            display: block;
+            border: 1px solid #e2e1e1;
+        }
+
+        .action-dropdown .dropdown-toggle {
+            border-radius: 50%;
+            box-shadow: none;
+        }
+
+
+
+        .nav.nav-tabs .tab-btn {
+            border: none;
+            background-color: transparent;
+            box-shadow: none;
+            border-radius: 0;
+            color: #909090;
+            font-size: 16px;
+        }
+
+        .nav.nav-tabs .tab-btn.active {
+            border-bottom: 2px solid #4038CA;
+            background-color: transparent;
+            box-shadow: none;
+            color: #4038CA;
+            font-size: 16px;
+        }
+
+        .list-inline-dots .list-inline-item+.list-inline-item {
+            padding-left: 13px;
+            position: relative;
+
+            &:before {
+                margin-inline-end: 0.5rem;
+                height: 4px;
+                width: 4px;
+                border-radius: 50%;
+                background: #cecfd1;
+                content: " ";
+                /* border: 2px solid #000; */
+                display: block;
+                position: absolute;
+                left: 0px;
+                top: 50%;
+                margin-top: -2px;
+            }
+        }
+
+        .basic-detail-listing .list-items {
+            margin-bottom: 20px;
+        }
+
+        .attachment-item {
+            padding: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 4px;
+
+            img {
+                width: 30px;
+            }
+        }
+
+        .rounded-circle-btn {
+            border-radius: 50% !important;
+            height: 20px;
+            width: 20px;
+        }
+
+        .update-dropdown .update-dropdown-toggle {
+            border-radius: 14px;
+            padding: 4px 12px;
+        }
+
+        .steps-vertical {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .icon-wrapper {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+        }
+        .unresolved{
+            border-radius: 14px;
+            padding: 4px 12px;
+        }
+    </style>
+@endsection
+
+@section('breadcrumb')
+@endsection
+
+@section('content')
+    <div class="page page-center full-height-page">
+        <div class="container-xl ">
+            <div class="row">
+                <div class="col-md-8 mb20">
+                    <div class="card mb20">
+                        <div class="card-body">
+                            <div class="mb20">
+                                <a href="#" class="text-decoration-none text-muted"> <i
+                                        class="ti ti-arrow-left me-2"></i>Support Request
+                                </a>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="">
+                                    <div class="fs-3 lh15 fw5 ffp mb-1">TEJ-2923833939-01 <i
+                                            class="ti ti-chevrons-up text-danger ms-1"></i></div>
+                                    <div class="ffp">
+                                        <div class="fs-5 fw4">Last updated-Few mins ago</div>
+
+                                    </div>
+                                </div>
+                                <div class="align-items-center d-flex gap-4">
+                                    <div class="dropdown update-dropdown">
+                                        <button type="button"
+                                            class="btn btn-primary fs-5 fw5 text-white update-dropdown-toggle"
+                                            data-bs-toggle="dropdown">
+                                            Update status <i class="ti ti-chevron-down ms-1"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a href="#" class="dropdown-item" data-url="">Mark active</a>
+                                        </div>
+                                    </div>
+
+                                    <button type="button"
+                                    class="btn btn-outline-primary fs-5 unresolved"><i
+                                        class="ti ti-check me-1"></i>Mark as resolved</button>
+
+                                    <div class=" dropdown action-dropdown">
+                                        <button type="button" data-bs-toggle="dropdown" class="btn dropdown-toggle border">
+                                            <i class="ti ti-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a href="#" class="dropdown-item " data-url="">
+                                                Mark
+                                                active </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fw-normal ffp fs-4 mb20">
+                                We need to change the router because it has some issue in that so I suggest to change that
+                                so that we can able to sort all the problem We need to change the router because it has some
+                                issue in that so I suggest to change that so that we can able to sort all the problem
+                            </div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <div>
+                                    <span class="badge badge-default "> <i
+                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of Router.pdf</span>
+                                </div>
+                                <div>
+                                    <span class="badge badge-default"> <i
+                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of Router.pdf</span>
+                                </div>
+                                <div>
+                                    <span class="badge badge-default"> <i
+                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of Router.pdf</span>
+                                </div>
+                                <div>
+                                    <span class="badge badge-default"> <i
+                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of Router.pdf</span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="nav nav-tabs main-tab gap-2 mb20 " data-bs-toggle="tabs">
+                                <a href="#internalTab" class="btn tab-btn br0 active " data-bs-toggle="tab">
+                                    Internal
+                                </a>
+                                <a href="#customerTab" class="btn  tab-btn br0  " data-bs-toggle="tab">
+                                    Customer
+                                </a>
+                                <a href="#activityTab" class="btn  tab-btn br0  " data-bs-toggle="tab">
+                                    Activity
+                                </a>
+
+                            </div>
+                            <div class="tab-content page-tab-content">
+                                <div class="tab-pane active" id="internalTab" role="tabpanel">
+                                    <div class=" mw1 mb20 border-bottom">
+                                        <div class="d-flex align-items-center gap-2 mb20">
+                                            <img src="/images/admin/user.png" alt=""
+                                                class="avatar avatar-md rounded-circle ">
+                                            <div class="col mw1">
+                                                <input type="text" class="form-control" name="example-text-input"
+                                                    placeholder="Input placeholder" fdprocessedid="h6my1">
+                                            </div>
+                                            <div class="col-auto text-muted d-flex align-items-center gap-2 ms-2">
+                                                <i class="ti ti-paperclip fs-2"></i>
+                                                <button type="button" class="btn btn-primary   ">
+                                                    <i class="ti ti-send fs-5"></i>
+
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @for ($i = 0; $i <= 9; $i++)
+                                        <div class="mb30">
+                                            <div class=" mw1 mb20">
+                                                <div class="d-flex align-items-center gap-2 mb-2">
+                                                    <img src="" alt=""
+                                                        class="avatar avatar-sm rounded-circle">
+                                                    <div class="col mw1">
+                                                        <div class="text-black   text-ellipsis ">
+                                                            <a href=""
+                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                Brad simmons
+                                                            </a>
+                                                        </div>
+                                                        <div class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                            <div class="list-inline-item">
+                                                                IDFGHJS66545
+                                                            </div>
+                                                            <div class="list-inline-item">
+                                                                South
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                        30/09/2024
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="fs-4 fw-normal ffp mb-3">
+                                                We need to change the router because it has some issue in that so I suggest
+                                                to
+                                                change that so that we can able to sort all the problem
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <div>
+                                                    <span class="badge badge-default "> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+                                                <div>
+                                                    <span class="badge badge-default"> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    @endfor
+
+
+                                </div>
+                                {{-- customer --}}
+                                <div class="tab-pane " id="customerTab" role="tabpanel">
+                                    <div class=" mw1 mb20 border-bottom">
+                                        <div class="d-flex align-items-center gap-2 mb20">
+                                            <img src="/images/admin/user.png" alt=""
+                                                class="avatar avatar-md rounded-circle ">
+                                            <div class="col mw1">
+                                                <input type="text" class="form-control" name="example-text-input"
+                                                    placeholder="Input placeholder" fdprocessedid="h6my1">
+                                            </div>
+                                            <div class="col-auto text-muted d-flex align-items-center gap-2 ms-2">
+                                                <i class="ti ti-paperclip fs-2"></i>
+                                                <button type="button"
+                                                    class="btn  avatar avatar-sm bg-primary rounded-circle text-white  ">
+                                                    <i class="ti ti-send fs-5"></i>
+
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @for ($i = 0; $i <= 4; $i++)
+                                        <div class="mb30">
+                                            <div class=" mw1 mb20">
+                                                <div class="d-flex align-items-center gap-2 mb-2">
+                                                    <img src="" alt=""
+                                                        class="avatar avatar-sm rounded-circle">
+                                                    <div class="col mw1">
+                                                        <div class="text-black   text-ellipsis ">
+                                                            <a href=""
+                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                Brad simmons
+                                                            </a>
+                                                        </div>
+                                                        {{-- <div class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                            <div class="list-inline-item">
+                                                                IDFGHJS66545
+                                                            </div>
+                                                            <div class="list-inline-item">
+                                                                South
+                                                            </div>
+                                                        </div> --}}
+                                                    </div>
+                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                        30/09/2024
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="fs-4 fw-normal ffp mb-3">
+                                                We need to change the router because it has some issue in that so I suggest
+                                                to
+                                                change that so that we can able to sort all the problem
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <div>
+                                                    <span class="badge badge-default "> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+                                                <div>
+                                                    <span class="badge badge-default"> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="mb30">
+                                            <div class=" mw1 mb20">
+                                                <div class="d-flex align-items-center gap-2 mb-2">
+                                                    <img src="/images/admin/bsnl.png" alt=""
+                                                        class="avatar avatar-sm rounded-circle">
+                                                    <div class="col mw1">
+                                                        <div class="text-black   text-ellipsis ">
+                                                            <a href=""
+                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                Enrique Botsford
+                                                            </a>
+                                                        </div>
+                                                        <div
+                                                            class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                            <div class="list-inline-item">
+                                                                IDFGHJS66545
+                                                            </div>
+                                                            <div class="list-inline-item">
+                                                                South
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                        30/09/2024
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="fs-4 fw-normal ffp mb-3">
+                                                We need to change the router because it has some issue in that so I suggest
+                                                to
+                                                change that so that we can able to sort all the problem
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <div>
+                                                    <span class="badge badge-default "> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+                                                <div>
+                                                    <span class="badge badge-default"> <i
+                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                        Router.pdf</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    @endfor
+                                </div>
+                                {{-- activity --}}
+                                <div class="tab-pane " id="activityTab" role="tabpanel">
+                                    <ul class="steps steps-vertical">
+                                        <li class="step-item">
+                                            <div class="icon-wrapper">
+                                                <i class="ti ti-paperclip step-icon fs-2"></i>
+                                            </div>
+                                            <div class="mb30">
+                                                <div class=" mw1 mb20">
+                                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                                        {{-- <img src="/images/admin/bsnl.png" alt=""
+                                                            class="avatar avatar-sm rounded-circle"> --}}
+                                                        <div class="col mw1">
+                                                            <div class="text-black   text-ellipsis ">
+                                                                <a href=""
+                                                                    class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                    Enrique Botsford
+                                                                </a>
+                                                            </div>
+                                                            <div
+                                                                class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                                <div class="list-inline-item">
+                                                                    IDFGHJS66545
+                                                                </div>
+                                                                <div class="list-inline-item">
+                                                                    South
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-auto fs-5 fw-normal text-muted">
+                                                            30/09/2024
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="fs-4 fw-normal ffp mb-3">
+                                                    We need to change the router because it has some issue in that so I suggest
+                                                    to
+                                                    change that so that we can able to sort all the problem
+                                                </div>
+                                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                    <div>
+                                                        <span class="badge badge-default "> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                            Router.pdf</span>
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge badge-default"> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                            Router.pdf</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="step-item">
+                                            <div class="h4 m-0">Order processed</div>
+                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
+                                        </li>
+                                        <li class="step-item active">
+                                            <div class="h4 m-0">Out for delivery</div>
+                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
+                                        </li>
+                                        <li class="step-item">
+                                            <div class="h4 m-0">Finalized</div>
+                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
+                                        </li>
+                                    </ul>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-4 ">
+                    <div class="card mb20">
+                        <div class="card-body pb-0">
+                            <div class="accordion " id="accordion-example">
+                                <div class="accordion-item border-0 ">
+                                    <h2 class="accordion-header mb-2 " id="heading-1">
+                                        <button class="accordion-button fs-3 fw5 mb-3 p-0" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#basicDetail" aria-expanded="true">
+                                            Basic Details </button>
+                                    </h2>
+                                    <div id="basicDetail" class="accordion-collapse collapse show border-top"
+                                        data-bs-parent="#accordion-example" style="">
+                                        <div class="accordion-body pt-3 p-0">
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-briefcase"></i> <span>Project</span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">624 Railroad Avenue</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-user"></i> <span>Assigned With</span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="badge badge-default fs-5"><span>Lindsay Treutel</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-wave-saw-tool"></i> <span>Status</span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="badge badge-default fs-5 bg-info-lt text-primary border-0">
+                                                        <span>In prgress</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-activity"></i> <span>Priority </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">High
+                                                        Priority</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-map-pin"></i> <span>Node Location </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Chennai, India</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-subtask"></i> <span>Node Number </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Node 02</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-plug"></i> <span>Power Line </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">L53</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-user-circle"></i> <span>Client</span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">BSNL</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-plug"></i> <span>Working Line </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">L23</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-calendar"></i> <span>Incident type </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">30/06/24</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-calendar"></i> <span>Incident date </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">30/06/24</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-calendar"></i> <span>Requested On </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Infra</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-info-circle"></i> <span>Issue Severity </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Yes</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-settings"></i> <span>Support warranty </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Yes</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-settings"></i> <span>Service affected </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">Active</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-box"></i> <span>RMA No </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">978-1-75479-324-0</div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb20 ">
+                                                <div class="col text-muted">
+                                                    <i class="ti ti-box"></i> <span>RMA Allocation on </span>
+                                                </div>
+                                                <div class="col-auto ">
+                                                    <div class="">31/06/24</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb20">
+                        <div class="card-body pb-0">
+                            <div class="accordion " id="accordion-example-2">
+                                <div class="accordion-item border-0 ">
+                                    <h2 class="accordion-header mb-2 ">
+                                        <button class="accordion-button fs-3 fw5 mb-3 p-0" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#shippingDetail"
+                                            aria-expanded="true">
+                                            Shipping details </button>
+                                    </h2>
+                                    <div id="shippingDetail" class="accordion-collapse border-top "
+                                        data-bs-parent="#accordion-example-2" style="">
+                                        <div class="accordion-body pt-4 p-0 ">
+                                            <div class="mb20">
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        Shipped on
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        30/06/24
+
+                                                    </div>
+                                                </div>
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        Courier Name
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        Blue Dart
+                                                    </div>
+                                                </div>
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        Tracking ID
+
+
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        978-1-75479-324-0
+
+                                                    </div>
+                                                </div>
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        Shipping to
+
+
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        Node 43
+
+                                                    </div>
+                                                </div>
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        No of items
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        43
+                                                    </div>
+                                                </div>
+                                                <div class="row mb20">
+                                                    <div class="col text-muted">
+                                                        Status
+                                                    </div>
+                                                    <div class="col-auto ">
+                                                        <div class="list-items"><span
+                                                                class="badge badge-default text-success bg-success-lt fs-5 border-0">Received</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="attachment-item bg-muted-lt mb20">
+                                                <div class="d-flex gap-2">
+                                                    <img src="{{ asset('/images/admin/formats.png') }}" alt="" />
+                                                    <div>
+                                                        <div class="fs-4 fw5">Invoice of shipping</div>
+                                                        <div class="fs-4">313 KB.</div>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-transparent btn-sm">
+                                                    <i class="ti ti-download text-muted"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb20">
+                        <div class="card-body pb-0">
+                            <div class="accordion " id="accordion-example-3">
+                                <div class="accordion-item border-0 ">
+                                    <h2 class="accordion-header mb-2 ">
+                                        <button class="accordion-button fs-3 fw5 mb-3 p-0" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#itemDetail" aria-expanded="true">
+                                            Item Details (3) </button>
+                                    </h2>
+                                    <div id="itemDetail" class="accordion-collapse border-top "
+                                        data-bs-parent="#accordion-example-3" style="">
+                                        <div class="accordion-body py-4 p-0 ">
+                                            <table class="table table-vcenter  table-striped border-0">
+                                                <tbody class="border-0">
+                                                    @for ($i = 0; $i <= 4; $i++)
+                                                        <tr>
+                                                            <td>Al-2022-10-0157</td>
+                                                            <td class="text-secondary">
+                                                                RAM
+                                                            </td>
+                                                            <td class="text-secondary">
+                                                                1:2
+                                                            </td>
+
+                                                        </tr>
+                                                    @endfor
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+@endsection
+
+
+@section('script')
+    <script></script>
+@endsection
