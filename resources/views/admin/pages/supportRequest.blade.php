@@ -32,7 +32,7 @@
             }
         }
 
-        .ffp {
+        . {
             font-family: Poppins;
 
         }
@@ -57,6 +57,7 @@
             box-shadow: none;
         }
 
+        . {}
 
 
         .nav.nav-tabs .tab-btn {
@@ -123,6 +124,31 @@
             padding: 4px 12px;
         }
 
+        .steps-vertical .step-item:before {
+            content: none;
+            /* Removes the dot */
+            display: none;
+            /* Ensures it's not rendered */
+        }
+
+        .steps-vertical {
+            --tblr-steps-dot-offset: 28px;
+            flex-direction: column;
+        }
+
+        .steps {
+            --tblr-steps-color: var(--tblr-primary);
+            --tblr-steps-inactive-color: var(--tblr-border-color);
+            --tblr-steps-dot-size: 1.5rem;
+            --tblr-steps-border-width: 2px;
+            display: flex;
+            flex-wrap: nowrap;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
         .steps-vertical {
             list-style: none;
             padding-left: 0;
@@ -135,17 +161,32 @@
 
         .icon-wrapper {
             position: absolute;
-            left: 0;
-            top: 0;
+            left: -3px;
+            top: -4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #DBE0FF;
+            color: #1F57C3
         }
 
-        .step-icon {
-            width: 30px;
-            height: 30px;
+
+
+        .mb60 {
+            margin-bottom: 60px;
         }
-        .unresolved{
+
+        .unresolved {
             border-radius: 14px;
             padding: 4px 12px;
+        }
+
+        .steps-vertical .step-item:before,
+        .steps-vertical .step-item:after {
+            content: '';
+            position: absolute;
+            opacity: 0.3;
+            background-color: #E4E5EB;
         }
     </style>
 @endsection
@@ -167,9 +208,9 @@
                             </div>
                             <div class="d-flex align-items-center justify-content-between mb-3">
                                 <div class="">
-                                    <div class="fs-3 lh15 fw5 ffp mb-1">TEJ-2923833939-01 <i
+                                    <div class="fs-3 lh15 fw5  mb-1">TEJ-2923833939-01 <i
                                             class="ti ti-chevrons-up text-danger ms-1"></i></div>
-                                    <div class="ffp">
+                                    <div class="">
                                         <div class="fs-5 fw4">Last updated-Few mins ago</div>
 
                                     </div>
@@ -186,9 +227,8 @@
                                         </div>
                                     </div>
 
-                                    <button type="button"
-                                    class="btn btn-outline-primary fs-5 unresolved"><i
-                                        class="ti ti-check me-1"></i>Mark as resolved</button>
+                                    <button type="button" class="btn btn-outline-primary fs-5 unresolved"><i
+                                            class="ti ti-check me-1"></i>Mark as resolved</button>
 
                                     <div class=" dropdown action-dropdown">
                                         <button type="button" data-bs-toggle="dropdown" class="btn dropdown-toggle border">
@@ -202,7 +242,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="fw-normal ffp fs-4 mb20">
+                            <div class="   mb20 lh1625">
                                 We need to change the router because it has some issue in that so I suggest to change that
                                 so that we can able to sort all the problem We need to change the router because it has some
                                 issue in that so I suggest to change that so that we can able to sort all the problem
@@ -232,7 +272,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="nav nav-tabs main-tab gap-2 mb20 " data-bs-toggle="tabs">
-                                <a href="#internalTab" class="btn tab-btn br0 active " data-bs-toggle="tab">
+                                <a href="#internalTab" class="btn tab-btn br0 active ps-1 " data-bs-toggle="tab">
                                     Internal
                                 </a>
                                 <a href="#customerTab" class="btn  tab-btn br0  " data-bs-toggle="tab">
@@ -271,11 +311,11 @@
                                                     <div class="col mw1">
                                                         <div class="text-black   text-ellipsis ">
                                                             <a href=""
-                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                class="text-black text-decoration-none link-highlight  ">
                                                                 Brad simmons
                                                             </a>
                                                         </div>
-                                                        <div class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                        <div class="list-inline list-inline-dots text-muted  fs-5">
                                                             <div class="list-inline-item">
                                                                 IDFGHJS66545
                                                             </div>
@@ -284,12 +324,12 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                    <div class="col-auto fs-5  text-muted">
                                                         30/09/2024
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="fs-4 fw-normal ffp mb-3">
+                                            <div class="lh1625   mb-3">
                                                 We need to change the router because it has some issue in that so I suggest
                                                 to
                                                 change that so that we can able to sort all the problem
@@ -341,11 +381,11 @@
                                                     <div class="col mw1">
                                                         <div class="text-black   text-ellipsis ">
                                                             <a href=""
-                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                class="text-black text-decoration-none link-highlight  ">
                                                                 Brad simmons
                                                             </a>
                                                         </div>
-                                                        {{-- <div class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                        {{-- <div class="list-inline list-inline-dots text-muted  fs-5">
                                                             <div class="list-inline-item">
                                                                 IDFGHJS66545
                                                             </div>
@@ -354,12 +394,12 @@
                                                             </div>
                                                         </div> --}}
                                                     </div>
-                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                    <div class="col-auto fs-5  text-muted">
                                                         30/09/2024
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="fs-4 fw-normal ffp mb-3">
+                                            <div class="lh1625   mb-3">
                                                 We need to change the router because it has some issue in that so I suggest
                                                 to
                                                 change that so that we can able to sort all the problem
@@ -386,12 +426,11 @@
                                                     <div class="col mw1">
                                                         <div class="text-black   text-ellipsis ">
                                                             <a href=""
-                                                                class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                class="text-black text-decoration-none link-highlight  ">
                                                                 Enrique Botsford
                                                             </a>
                                                         </div>
-                                                        <div
-                                                            class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                        <div class="list-inline list-inline-dots text-muted  fs-5">
                                                             <div class="list-inline-item">
                                                                 IDFGHJS66545
                                                             </div>
@@ -400,12 +439,12 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-auto fs-5 fw-normal text-muted">
+                                                    <div class="col-auto fs-5  text-muted">
                                                         30/09/2024
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="fs-4 fw-normal ffp mb-3">
+                                            <div class="lh1625   mb-3">
                                                 We need to change the router because it has some issue in that so I suggest
                                                 to
                                                 change that so that we can able to sort all the problem
@@ -430,23 +469,39 @@
                                 <div class="tab-pane " id="activityTab" role="tabpanel">
                                     <ul class="steps steps-vertical">
                                         <li class="step-item">
-                                            <div class="icon-wrapper">
-                                                <i class="ti ti-paperclip step-icon fs-2"></i>
+                                            <div class="icon-wrapper avatar avatar-sm  rounded-circle">
+                                                <i class="ti ti-clipboard-text step-icon fs-2 "></i>
                                             </div>
-                                            <div class="mb30">
+                                            <div class="d-flex align-items-center gap-2 mb60">
+
+                                                <div class="col mw1">
+                                                    <div class="text-black   text-ellipsis ">
+                                                        Support request was created
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-auto fs-5  text-muted">
+                                                    30/09/2024
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="step-item">
+                                            <div class="icon-wrapper avatar avatar-sm  rounded-circle">
+                                                <img src="/images/admin/bsnl.png" alt=""
+                                                    class="avatar avatar-sm rounded-circle step-icon">
+                                            </div>
+                                            <div class="mb60">
                                                 <div class=" mw1 mb20">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
-                                                        {{-- <img src="/images/admin/bsnl.png" alt=""
-                                                            class="avatar avatar-sm rounded-circle"> --}}
+
                                                         <div class="col mw1">
                                                             <div class="text-black   text-ellipsis ">
                                                                 <a href=""
-                                                                    class="text-black text-decoration-none link-highlight fw-normal fs-4">
+                                                                    class="text-black text-decoration-none link-highlight  ">
                                                                     Enrique Botsford
                                                                 </a>
                                                             </div>
-                                                            <div
-                                                                class="list-inline list-inline-dots text-muted fw-normal fs-5">
+                                                            <div class="list-inline list-inline-dots text-muted  fs-5">
                                                                 <div class="list-inline-item">
                                                                     IDFGHJS66545
                                                                 </div>
@@ -455,25 +510,28 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-auto fs-5 fw-normal text-muted">
+                                                        <div class="col-auto fs-5  text-muted">
                                                             30/09/2024
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="fs-4 fw-normal ffp mb-3">
-                                                    We need to change the router because it has some issue in that so I suggest
+                                                <div class="lh1625   mb-3">
+                                                    We need to change the router because it has some issue in that so I
+                                                    suggest
                                                     to
                                                     change that so that we can able to sort all the problem
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                                     <div>
                                                         <span class="badge badge-default "> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
                                                             Router.pdf</span>
                                                     </div>
                                                     <div>
                                                         <span class="badge badge-default"> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
                                                             Router.pdf</span>
                                                     </div>
 
@@ -481,16 +539,121 @@
                                             </div>
                                         </li>
                                         <li class="step-item">
-                                            <div class="h4 m-0">Order processed</div>
-                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
-                                        </li>
-                                        <li class="step-item active">
-                                            <div class="h4 m-0">Out for delivery</div>
-                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
+                                            <div class="icon-wrapper avatar avatar-sm  rounded-circle">
+                                                <i class="ti ti-corner-right-down step-icon fs-2 "></i>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 mb60">
+
+                                                <div class="col mw1">
+                                                    <div class="text-black   text-ellipsis ">
+                                                        Support request came to us
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-auto fs-5  text-muted">
+                                                    30/09/2024
+                                                </div>
+                                            </div>
                                         </li>
                                         <li class="step-item">
-                                            <div class="h4 m-0">Finalized</div>
-                                            <div class="text-secondary">Lorem ipsum dolor sit amet.</div>
+                                            <div class="icon-wrapper avatar avatar-sm  rounded-circle">
+                                                <img src="/images/admin/bsnl.png" alt=""
+                                                    class="avatar avatar-sm rounded-circle step-icon">
+                                            </div>
+                                            <div class="mb60">
+                                                <div class=" mw1 mb20">
+                                                    <div class="d-flex align-items-center gap-2 mb-2">
+
+                                                        <div class="col mw1">
+                                                            <div class="text-black   text-ellipsis ">
+                                                                <a href=""
+                                                                    class="text-black text-decoration-none link-highlight  ">
+                                                                    Enrique Botsford
+                                                                </a>
+                                                            </div>
+                                                            <div class="list-inline list-inline-dots text-muted  fs-5">
+                                                                <div class="list-inline-item">
+                                                                    IDFGHJS66545
+                                                                </div>
+                                                                <div class="list-inline-item">
+                                                                    South
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-auto fs-5  text-muted">
+                                                            30/09/2024
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="lh1625   mb-3">
+                                                    We need to change the router because it has some issue in that so I
+                                                    suggest
+                                                    to
+                                                    change that so that we can able to sort all the problem
+                                                </div>
+                                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                    <div>
+                                                        <span class="badge badge-default "> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span>
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge badge-default"> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="step-item active">
+                                            <div class="icon-wrapper avatar avatar-sm  rounded-circle">
+                                                <i class="ti ti-packages step-icon fs-2 "></i>
+                                            </div>
+                                            <div class="mb60">
+                                                <div class=" mw1 mb20">
+                                                    <div class="d-flex align-items-center gap-2 mb-2">
+
+                                                        <div class="col mw1">
+                                                            <div class="text-black text-ellipsis mb20">
+                                                                <a href=""
+                                                                    class="text-black text-decoration-none link-highlight  ">
+                                                                    RMA Products has delivered to Node 43
+                                                                </a>
+                                                            </div>
+                                                            <div class="d-flex align-items-center gap-5 text-muted  fs-5">
+                                                                <div class="list-inline-item">
+                                                                    No of items
+                                                                </div>
+                                                                <div class="list-inline-item">
+                                                                    03
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-auto fs-5  text-muted">
+                                                            30/09/2024
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <table class="table table-vcenter  table-striped border-0">
+                                                    <tbody class="border-0  ">
+                                                        @for ($i = 0; $i <= 4; $i++)
+                                                            <tr>
+                                                                <td>Al-2022-10-0157</td>
+                                                                <td class="text-secondary">
+                                                                    RAM
+                                                                </td>
+                                                                <td class="text-secondary">
+                                                                    1:2
+                                                                </td>
+
+                                                            </tr>
+                                                        @endfor
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </li>
                                     </ul>
 
@@ -536,7 +699,7 @@
                                                     <i class="ti ti-wave-saw-tool"></i> <span>Status</span>
                                                 </div>
                                                 <div class="col-auto ">
-                                                    <div class="badge badge-default fs-5 bg-info-lt text-primary border-0">
+                                                    <div class="badge badge-default fs-5  text-primary border-0">
                                                         <span>In prgress</span>
                                                     </div>
                                                 </div>
@@ -737,8 +900,8 @@
                                                 <div class="d-flex gap-2">
                                                     <img src="{{ asset('/images/admin/formats.png') }}" alt="" />
                                                     <div>
-                                                        <div class="fs-4 fw5">Invoice of shipping</div>
-                                                        <div class="fs-4">313 KB.</div>
+                                                        <div class=" fw5">Invoice of shipping</div>
+                                                        <div class="">313 KB.</div>
                                                     </div>
                                                 </div>
                                                 <button class="btn btn-transparent btn-sm">
