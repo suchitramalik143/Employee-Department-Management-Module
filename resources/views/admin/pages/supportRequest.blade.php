@@ -234,10 +234,23 @@
                                         <button type="button" data-bs-toggle="dropdown" class="btn dropdown-toggle border">
                                             <i class="ti ti-dots-vertical"></i>
                                         </button>
-                                        <div class="dropdown-menu">
-                                            <a href="#" class="dropdown-item " data-url="">
-                                                Mark
-                                                active </a>
+                                        <div class="dropdown-menu p-0 ">
+                                            <a class="dropdown-item text-muted fw5 p-3" href="#"
+                                                data-bs-toggle="modal" data-bs-target="#shippingDetailModal">
+                                                Update shipping details
+                                            </a>
+                                            <div class="border-bottom"></div>
+
+                                            <a class="dropdown-item text-muted fw5 p-3" href="#"  data-bs-toggle="modal" data-bs-target="#updateRMADetailModal">
+                                                Update RMA details
+                                            </a>
+                                            <div class="border-bottom"></div>
+
+                                            <a class="dropdown-item text-muted fw5 p-3" href="#">
+                                                Revalidate the request
+                                            </a>
+                                            <div class="border-bottom"></div>
+                                            <a class="dropdown-item text-muted fw5 p-3" href="#">Discard Request</a>
                                         </div>
                                     </div>
                                 </div>
@@ -955,6 +968,98 @@
 
             </div>
         </div>
+        {{-- modal section start --}}
+        {{-- shipping details --}}
+        <div class="modal modal-blur fade" id="shippingDetailModal" tabindex="-1" style="display: none;"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Update Shipping details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Tracking ID / Waybill No</label>
+                                    <input type="text" name="tracking_id" class="form-control" placeholder="Enter Tracking ID / Waybill No">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Courier name</label>
+                                    <input type="text" name="courier_name" class="form-control" placeholder="Enter Courier name">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div>
+                                    <label class="form-label">Remarks</label>
+                                    <textarea rows="3" name="remarks" class="form-control no-resize" rows="3" placeholder="Enter Remarks"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer text-end">
+                        <a href="#" class="btn btn-link link-secondary me-2 text-decoration-none"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </a>
+                        <a href="#" class="btn btn-primary " type="button">
+
+                            Update
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{-- RMA details --}}
+        <div class="modal modal-blur fade" id="updateRMADetailModal" tabindex="-1" style="display: none;"
+        aria-hidden="true">
+        <div class="modal-dialog  modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update RMA details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="mb-3">
+                                <label class="form-label">RMA requested no</label>
+                                <input type="text" name="rma_req_no" class="form-control" placeholder="Enter RMA requested no">
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="mb-3">
+                                <label class="form-label">Attachments</label>
+                                <input type="file" name="image" class="form-control" placeholder="Insert Attachments" >
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div>
+                                <label class="form-label">Additional Info</label>
+                                <textarea rows="3" name="additional_info" class="form-control no-resize" rows="3" placeholder="Enter Additional Information"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer text-end">
+                    <a href="#" class="btn btn-link link-secondary me-2 text-decoration-none"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </a>
+                    <a href="#" class="btn btn-primary " type="button">
+
+                        Update
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+        {{-- modal end --}}
     </div>
 @endsection
 

@@ -11,4 +11,7 @@ class SupportRequestController extends Controller
     public function index(){
         return view('admin.pages.supportRequest');
     }
+    public function list(){
+        return view('admin.pages.list');
+    }
 }

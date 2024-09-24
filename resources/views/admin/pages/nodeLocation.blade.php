@@ -54,28 +54,29 @@
             }
         }
 
+        .mb20 {
+            margin-bottom: 20px;
+        }
+
         .nodegrid {
             display: grid;
             grid-gap: 20px;
             grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
         }
 
-        .datagrid-item {
+        .nodegrid-item {
             position: relative;
+            padding-right: 20px;
         }
 
-        .datagrid-item:not(:first-child) {
-            padding-left: 40px;
-        }
-
-        .datagrid-item:nth-child(n+2)::before {
+        .nodegrid-item:not(:last-child)::after {
             content: "";
             position: absolute;
             top: 0;
-            left: -10px;
+            right: 18px;
             bottom: 0;
             width: 1px;
-            background-color: #ddd;
+            background-color: #e0e0e0;
         }
 
         .text-muted-lt {
@@ -93,31 +94,87 @@
 
 
 
-        /* .card-progress:after {
-            content: attr(aria-valuenow) "% Complete";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-top: 5px;
 
-        } */
-        .towers-2 {
-            position: relative;
-
-        }
-        .card-progress-warning {
+        .tower-wrapper {
+            display: flex;
             position: relative;
         }
 
-        .towers-2.card-progress-warning:before {
+        .tower:first-child {
+            justify-content: flex-start
+        }
+
+        .tower:last-child {
+            justify-content: flex-end
+        }
+
+        .tower-wrapper:before {
             content: "";
+            height: 2px;
+            width: 100%;
             position: absolute;
-            top: -20px;
-            left: 50%;
-            z-index: 1;
+            background: #02472b;
+            bottom: 10%;
+            z-index: 0;
         }
 
+        .tower>div {
+            background: white;
+        }
 
+        .tower:after {
+            content: "L26";
+            position: absolute;
+            color: hsl(253deg 3.66% 37.07%);
+            background: white;
+            bottom: 16%;
+            left: 50%;
+            font-size: 12px;
+            transform: translate(-50%, -50%);
+            padding: 10px;
+        }
+
+        .tower:before {
+            content: "L26";
+            position: absolute;
+            color: hsl(253deg 3.66% 37.07%);
+            background: white;
+            top: 88%;
+            left: 50%;
+            font-size: 12px;
+            transform: translate(-50%, -50%);
+            padding: 10px;
+        }
+
+        .tower-wrapper:after {
+            content: "";
+            height: 2px;
+            width: 100%;
+            position: absolute;
+            background: red;
+            top: 50%;
+            z-index: 0;
+        }
+
+        .tower {
+            display: flex;
+            flex: 1 1 auto;
+            z-index: 3;
+        }
+
+        .offcanvas.offcanvas-end {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .offcanvas-footer {
+            position: sticky;
+        }
+
+        .update-btn {
+            border-radius: 24px;
+            font-weight: 500;
+        }
     </style>
 @endsection
 
@@ -135,15 +192,21 @@
                                 class="ti ti-arrow-left me-2 fs-2"></i>Nodes
                             location
                         </a>
-                        <a href="#" class="col-auto btn btn-outline-primary br-14 fs-5 fw5 px-2 py-1"> <i
-                                class="ti ti-file-export me-2 text-primary"></i>Export
-                        </a>
+                        <div class="col-auto align-items-center d-flex gap-2">
+                            <a href="#" class=" btn btn-outline-secondary br-14 fs-5 fw5 px-2 py-1"> <i
+                                    class="ti ti-file-export me-2 text-primary"></i>Export
+                            </a>
+                            <a class=" btn btn-outline-primary br-14 fs-5 fw5 px-2 py-1" data-bs-toggle="offcanvas"
+                                href="#offcanvasEnd" role="button" aria-controls="offcanvasEnd"> <i
+                                    class="ti ti-refresh-dot me-1 text-primary fs-2"></i>Update details
+                            </a>
+                        </div>
                     </div>
                     <div class="row mb20">
-                        <div class="col-md-8">
+                        <div class="col">
                             <div class="fs-3 fw5">SZ_CHENNAI_NGM_01</div>
                         </div>
-                        <div class="col-md-4 ">
+                        <div class="col-auto  ">
                             <div class="align-items-center d-flex float-md-end float-start ">
                                 <div class="fs-5 text-muted align-items-center d-flex">
                                     Current Stage:
@@ -160,58 +223,55 @@
 
                         </div>
                     </div>
-                    <div class="nodegrid mb20">
-                        <div class="datagrid-item ">
+                    <div class="nodegrid list-inline list-inline-dots mb20">
+                        <div class="nodegrid-item">
                             <div class="mb-1 text-muted">Node Location</div>
                             <div class="text-dark fw5 mb-3">
                                 <i class="ti ti-map-pin text-muted-lt"></i> Chennai, India
                             </div>
                         </div>
-                        <div class="datagrid-item ">
+                        <div class="nodegrid-item ">
                             <div class="datagrid-item-list mb-1 text-muted">Project</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">94468 Crystel Cliff</div>
                         </div>
-                        <div class="datagrid-item  ">
+                        <div class="nodegrid-item  ">
                             <div class="datagrid-item-list mb-1 text-muted">Client</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">BSNL</div>
                         </div>
-                        <div class="datagrid-item  ">
+                        <div class="nodegrid-item  ">
                             <div class="datagrid-item-list mb-1 text-muted">Circle</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">Chennai, India</div>
                         </div>
 
-                        <div class="datagrid-item ">
+                        <div class="nodegrid-item ">
                             <div class="datagrid-item-list mb-1 text-muted fs-5">State</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">Tamilnadu</div>
                         </div>
-                    </div>
-                    <div class="nodegrid">
-                        <div class="datagrid-item  ">
+                        <div class="nodegrid-item  ">
                             <div class="mb-1 text-muted">Node manger</div>
                             <div class="text-dark fw5 mb-3">
                                 Node manger
                             </div>
                         </div>
-                        <div class="datagrid-item   ">
+                        <div class="nodegrid-item   ">
                             <div class="datagrid-item-list mb-1 text-muted">Router ID</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">978-1-75479-324-0</div>
                         </div>
-                        <div class="datagrid-item  ">
+                        <div class="nodegrid-item  ">
                             <div class="datagrid-item-list mb-1 text-muted">IP Address</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">600-385-1369 x23789</div>
                         </div>
-                        <div class="datagrid-item ">
+                        <div class="nodegrid-item ">
                             <div class="datagrid-item-list mb-1 text-muted">Power available</div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">Yes</div>
                         </div>
 
-                        <div class="datagrid-item ">
+                        <div class="nodegrid-item ">
                             <div class="datagrid-item-list mb-1 text-muted fs-5">MCB Availability </div>
                             <div class="datagrid-item-list text-dark fw5 mb-3">No</div>
                         </div>
-
-
                     </div>
+
                 </div>
             </div>
             <div class="row">
@@ -363,51 +423,19 @@
                             <div class=" border-bottom mb20">
                                 <div class="fs-3 fw5 mb-3">Installation Details </div>
                             </div>
-                            <div class="d-flex align-items-center justify-content-between  mb20 ">
-                                <div class=" d-flex align-items-center">
-                                    <div class="">
+                            <div class=" tower-wrapper  mb20 ">
+                                <div class="tower">
+                                    <div class="text-center">
                                         <div class="fs-5 mb-3">Chennai FNF</div>
                                         <img src="/images/admin/towers.png" alt="">
                                     </div>
-                                    <div class="progress card-progress" style="width: 120px;">
-                                        <div class="progress-bar bg-primary" style="width: 100%;" role="progressbar"
-                                            aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"
-                                            aria-label="76% Complete"></div>
-                                    </div>
-                                    <div class="px-4">L67</div>
-                                    <div class="progress card-progress" style="width: 120px;">
-                                        <div class="progress-bar bg-primary" style="width: 152%;" role="progressbar"
-                                            aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"
-                                            aria-label="20% Complete">
-                                            <span class="visually-hidden">20% Complete</span>
-                                        </div>
-                                    </div>
                                 </div>
-
-                                <div class="card-progress-warning d-flex align-items-center">
-                                    <div class=" d-flex align-items-center pt-0 ">
-                                        <div class="progress card-progress " style="width: 120px;">
-                                            <div class="progress-bar bg-yellow" style="width: 100%;" role="progressbar"
-                                                aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"
-                                                aria-label="76% Complete">
-                                            </div>
-                                        </div>
-                                        <div class="px-4">L67</div>
-                                        <div class="progress card-progress" style="width: 120px;">
-                                            <div class="progress-bar bg-yellow" style="width: 152%;" role="progressbar"
-                                                aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"
-                                                aria-label="20% Complete">
-                                                <span class="visually-hidden">20% Complete</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="towers-2">
+                                <div class="tower">
+                                    <div class="text-center">
                                         <div class="fs-5 mb-3">Kolkata FNF</div>
                                         <img src="/images/admin/towers.png" alt="">
                                     </div>
                                 </div>
-
-
                             </div>
 
                             <div class="row mb20 ">
@@ -491,9 +519,270 @@
 
         </div>
     </div>
+    {{-- offcanvas --}}
+    <div class="offcanvas offcanvas-end " tabindex="-1" id="offcanvasEnd" aria-labelledby="offcanvasEndLabel"
+        aria-modal="true" role="dialog">
+        <div class="offcanvas-header">
+            <div class=" fw5">Update node details </div>
+            <button type="button" class="btn-close fs-5" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body pb-0">
+            <div class="border-bottom mb20">
+                <div class="fw5 mb20 ">Configuration Details</div>
+                <div class="row mb-2 ">
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Software version</label>
+                            <input type="text" class="form-control" placeholder="Enter Software version"
+                                name="software_version">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">IP address</label>
+                            <input type="text" class="form-control" placeholder="Enter IP address" name="ip_address">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Router IP</label>
+                            <input type="text" class="form-control" name="router_ip" placeholder="Enter Router IP">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Power Line</label>
+                            <input type="text" class="form-control" name="power_line" placeholder="Enter Power Line"
+                                name="">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Working Line</label>
+                            <input type="text" class="form-control" name="working_line"
+                                placeholder="Enter Working Line">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-bottom mb20">
+                <div class="fw5 mb20 ">Shipment Information</div>
+                <div class="row mb-2 ">
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Shipment Number</label>
+                            <input type="text" class="form-control" placeholder="Enter Shipment Number"
+                                name="shipment_order_number">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Supplied Location</label>
+                            <input type="text" class="form-control" placeholder="Enter Supplied Location"
+                                name="supplied_location">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Supplied date</label>
+                            <input type="date" class="form-control" name="supplied_date"
+                                placeholder="Enter Supplied date">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-bottom mb20">
+                <div class="fw5 mb20 ">Infrastructure details</div>
+                <div class="row mb-2 ">
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">Power Availabilty</label>
+                            <input type="text" class="form-control" placeholder="Enter Power Availabilty"
+                                name="power_available">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label class="form-label">MCB Availabilty</label>
+                            <input type="text" class="form-control" placeholder="Enter MCB Availabilty"
+                                name="mcb_availability">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="fw5 mb-3 ">Installation / Commissioning deatils</div>
+
+            <div class="row mb-2 ">
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Rack installation date</label>
+                        <input type="date" class="form-control" name="rack_installation_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">OTN installation date</label>
+                        <input type="date" class="form-control" name="otn_installed_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Integration date / Issue during integration(Optional)</label>
+                        <input type="date" class="form-control" name="integration_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Power on date </label>
+                        <input type="date" class="form-control" name="power_on_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Issue during IC </label>
+                        <input type="text" class="form-control" placeholder="Enter Issue during IC  "
+                            name="issue_during_ic">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Issues making link through </label>
+                        <input type="text" class="form-control" placeholder="Enter Issues making link through "
+                            name="issues_making_link_through">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At offered date </label>
+                        <input type="date" class="form-control" name="at_offered_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At assigned date </label>
+                        <input type="date" class="form-control" name="at_assigned_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Days taken to assign ATO </label>
+                        <input type="number" class="form-control" placeholder="Enter Days taken to assign ATO "
+                            name="days_taken_to_assign_ato">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Issues during at </label>
+                        <input type="text" class="form-control" placeholder="Enter Issues during at "
+                            name="issue_during_at">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At start date </label>
+                        <input type="date" class="form-control" name="at_start_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Stability date </label>
+                        <input type="date" class="form-control" name="stability_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Number of stability failed </label>
+                        <input type="number" class="form-control" name="no_stability_failed"
+                            placeholder="Enter Number of stability failed ">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At completion date </label>
+                        <input type="date" class="form-control" name="at_completion_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At completion date with statbilty</label>
+                        <input type="date" class="form-control" name="at_completion_date_with_stability">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">At completion date </label>
+                        <input type="date" class="form-control" name="at_completion_date">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">ATC number </label>
+                        <input type="number" class="form-control" name="atc_number" placeholder="Enter ATC number ">
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">ATC received date </label>
+                        <input type="date" class="form-control" name="atc_received_date">
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class=" mb20 ">
+                <div class="mb-3">
+                    <label class="form-label">OTN Supplied Date</label>
+                    <div class="input-icon mb-2">
+                        <input class="form-control  " placeholder="Select a date" id="litepicker"
+                            fdprocessedid="qgq5bj">
+                        <span class="input-icon-addon"><!-- Download SVG icon from http://tabler-icons.io/i/calendar -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z">
+                                </path>
+                                <path d="M16 3v4"></path>
+                                <path d="M8 3v4"></path>
+                                <path d="M4 11h16"></path>
+                                <path d="M11 15h1"></path>
+                                <path d="M12 15v3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Rack Supplied Date</label>
+                    <input class="form-control " placeholder="Placeholder" value="" type="date">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Installation Date</label>
+                    <input class="form-control " placeholder="Placeholder" value="" type="date">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Powered On date</label>
+                    <input class="form-control " placeholder="Placeholder" value="" type="date">
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="offcanvas-footer text-end p-3">
+            <button type="button" class="btn btn-outline-secondary border-0 fw5 me-2 shadow-none ">Cancel</button>
+            <button type="button" class="btn btn-primary ">Save Updates</button>
+        </div>
+    </div>
 @endsection
 
 
-@section('script')
-    <script></script>
+@section('additional_scripts')
+    <script>
+       const picker = new Litepicker({
+    element: document.getElementById('litepicker')
+  });
+    </script>
 @endsection
