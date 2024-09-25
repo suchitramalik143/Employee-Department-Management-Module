@@ -11,7 +11,9 @@
         .br-14 {
             border-radius: 14px;
         }
-
+        .no-cursor {
+            pointer-events: none;
+        }
         .badge-default {
             background-color: transparent;
             color: #576278;
@@ -305,7 +307,7 @@
                                     <div class=" text-dark fw5 "> Cliff</div>
                                 </div>
                                 <div class="configuration-grid-item fs-5 ">
-                                    <div class=" mb-1 text-muted">Protective Path</div>
+                                    <div class=" mb-1 text-muted">Protected Path</div>
                                     <div class=" text-dark fw5 ">L25</div>
                                 </div>
                             </div>
@@ -371,7 +373,7 @@
                                 </div>
                             </div>
                             @for ($i = 0; $i <= 4; $i++)
-                                <div class="mb30">
+                                <div class="mb-4">
                                     <div class=" mw1 mb20">
                                         <div class="d-flex align-items-center gap-2 mb-2">
                                             <img src="" alt="" class="avatar avatar-sm rounded-circle">
@@ -396,7 +398,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="mb-3 lh1625">
+                                    <div class="mb-2 lh1625">
                                         We need to change the router because it has some issue in that so I suggest
                                         to
                                         change that so that we can able to sort all the problem
@@ -509,7 +511,7 @@
                                                 <div class="">313 KB.</div>
                                             </div>
                                         </div>
-                                        <button class="btn btn-transparent btn-sm">
+                                        <button class="btn btn-transparent btn-sm bg-transparent">
                                             <i class="ti ti-download text-muted fs-2"></i>
                                         </button>
                                     </div>
@@ -555,15 +557,15 @@
                     </div>
                     <div class="col-6">
                         <div class="mb-3">
-                            <label class="form-label">Power Line</label>
-                            <input type="text" class="form-control" name="power_line" placeholder="Enter Power Line"
+                            <label class="form-label">Main path</label>
+                            <input type="text" class="form-control" name="main_path" placeholder="Enter Power Line"
                                 name="">
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="mb-3">
-                            <label class="form-label">Working Line</label>
-                            <input type="text" class="form-control" name="working_line"
+                            <label class="form-label">Protected Path</label>
+                            <input type="text" class="form-control" name="protected_path"
                                 placeholder="Enter Working Line">
                         </div>
                     </div>
@@ -579,13 +581,7 @@
                                 name="shipment_order_number">
                         </div>
                     </div>
-                    <div class="col-6">
-                        <div class="mb-3">
-                            <label class="form-label">Supplied Location</label>
-                            <input type="text" class="form-control" placeholder="Enter Supplied Location"
-                                name="supplied_location">
-                        </div>
-                    </div>
+
                     <div class="col-6">
                         <div class="mb-3">
                             <label class="form-label">Supplied date</label>
@@ -595,6 +591,13 @@
                                     <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
                                     </span>
                                 </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label class="form-label">Supplied Location</label>
+                            <input type="text" class="form-control" placeholder="Enter Supplied Location"
+                                name="supplied_location">
                         </div>
                     </div>
                 </div>
@@ -644,7 +647,7 @@
                 </div>
                 <div class="col-6">
                     <div class="mb-3">
-                        <label class="form-label">Integration date / Issue during integration(Optional)</label>
+                        <label class="form-label">Integration date</label>
                         <div class="input-icon mb-2">
                             <input class="form-control litepicker " placeholder="Select a date" name="integration_date">
                             <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
@@ -662,18 +665,18 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6">
+                <div class="col-12">
                     <div class="mb-3">
-                        <label class="form-label">Issue during IC </label>
-                        <input type="text" class="form-control" placeholder="Enter Issue during IC  "
-                            name="issue_during_ic">
+                        <label class="form-label">Issue during IC(Optional) </label>
+                        <textarea rows="3" type="text" class="form-control no-resize" placeholder="Issue during integration(Optional)  "
+                            name="issue_during_ic"></textarea>
                     </div>
                 </div>
-                <div class="col-6">
+                <div class="col-12">
                     <div class="mb-3">
                         <label class="form-label">Issues making link through </label>
-                        <input type="text" class="form-control" placeholder="Enter Issues making link through "
-                            name="issues_making_link_through">
+                        <textarea rows="3" type="text" class="form-control no-resize" placeholder="Enter Issues making link through "
+                            name="issues_making_link_through"></textarea>
                     </div>
                 </div>
                 <div class="col-6">
@@ -705,44 +708,9 @@
                 </div>
                 <div class="col-6">
                     <div class="mb-3">
-                        <label class="form-label">Issues during at </label>
-                        <input type="text" class="form-control" placeholder="Enter Issues during at "
-                            name="issue_during_at">
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="mb-3">
                         <label class="form-label">At start date </label>
                         <div class="input-icon mb-2">
                             <input class="form-control litepicker " placeholder="Select a date" name="at_start_date">
-                            <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="mb-3">
-                        <label class="form-label">Stability date </label>
-
-                        <div class="input-icon mb-2">
-                            <input class="form-control litepicker " placeholder="Select a date" name="stability_date">
-                            <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="mb-3">
-                        <label class="form-label">Number of stability failed </label>
-                        <input type="number" class="form-control" name="no_stability_failed"
-                            placeholder="Enter Number of stability failed ">
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="mb-3">
-                        <label class="form-label">At completion date </label>
-                        <div class="input-icon mb-2">
-                            <input class="form-control litepicker " placeholder="Select a date" name="at_completion_date">
                             <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
                             </span>
                         </div>
@@ -769,6 +737,34 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-12">
+                    <div class="mb-3">
+                        <label class="form-label">Issues during at </label>
+                        <textarea rows="3" type="text" class="form-control no-resize" placeholder="Enter Issues during at "
+                            name="issue_during_at"></textarea>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Stability date </label>
+
+                        <div class="input-icon mb-2">
+                            <input class="form-control litepicker " placeholder="Select a date" name="stability_date">
+                            <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Number of stability failed </label>
+                        <input type="number" class="form-control" name="no_stability_failed"
+                            placeholder="Enter Number of stability failed ">
+                    </div>
+                </div>
+
+
                 <div class="col-6">
                     <div class="mb-3">
                         <label class="form-label">ATC number </label>
@@ -786,45 +782,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-
-
-
-            <div class=" mb20 ">
-                <div class="mb-3">
-                    <label class="form-label">OTN Supplied Date</label>
-                    <div class="input-icon mb-2">
-                        <input class="form-control litepicker " placeholder="Select a date" name="otn_supplied_date">
-                        <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                        </span>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Rack Supplied Date</label>
-                    <div class="input-icon mb-2">
-                        <input class="form-control litepicker " placeholder="Select a date" name="rack_supplied_date">
-                        <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                        </span>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Installation Date</label>
-                    <div class="input-icon mb-2">
-                        <input class="form-control litepicker " placeholder="Select a date" name="installation_date">
-                        <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                        </span>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Powered On date</label>
-                    <div class="input-icon mb-2">
-                        <input class="form-control litepicker " placeholder="Select a date" name="power_on_date">
-                        <span class="input-icon-addon"> <i class="ti ti-calendar fs-2"></i>
-                        </span>
-                    </div>
-                </div>
-
-
             </div>
 
         </div>

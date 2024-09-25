@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\NodeController;
 use App\Http\Controllers\Admin\SupportRequestController;
+use App\Http\Controllers\Terriano\SupportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,4 +12,12 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('/list', [SupportRequestController::class, 'list'])->name('admin.list');
     Route::get('/support-request', [SupportRequestController::class, 'index'])->name('admin.support.request');
     Route::get('/nodes-location', [NodeController::class, 'index'])->name('admin.node.location');
+});
+
+// terriano
+Route::group(['prefix' => 'support'], function () {
+    Route::get('/faq', [SupportController::class, 'faq'])->name('support.faq');
+    Route::get('/about-us', [SupportController::class, 'aboutUs'])->name('support.about.us');
+    Route::get('/contact-us', [SupportController::class, 'contactUs'])->name('support.contact.us');
+
 });

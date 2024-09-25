@@ -97,6 +97,10 @@
             }
         }
 
+        .no-cursor {
+            pointer-events: none;
+        }
+
         .basic-detail-listing .list-items {
             margin-bottom: 20px;
         }
@@ -241,7 +245,8 @@
                                             </a>
                                             <div class="border-bottom"></div>
 
-                                            <a class="dropdown-item text-muted fw5 p-3" href="#"  data-bs-toggle="modal" data-bs-target="#updateRMADetailModal">
+                                            <a class="dropdown-item text-muted fw5 p-3" href="#"
+                                                data-bs-toggle="modal" data-bs-target="#updateRMADetailModal">
                                                 Update RMA details
                                             </a>
                                             <div class="border-bottom"></div>
@@ -316,7 +321,7 @@
                                         </div>
                                     </div>
                                     @for ($i = 0; $i <= 9; $i++)
-                                        <div class="mb30">
+                                        <div class="mb-4">
                                             <div class=" mw1 mb20">
                                                 <div class="d-flex align-items-center gap-2 mb-2">
                                                     <img src="" alt=""
@@ -342,21 +347,25 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="lh1625   mb-3">
+                                            <div class="lh1625   mb-2">
                                                 We need to change the router because it has some issue in that so I suggest
                                                 to
                                                 change that so that we can able to sort all the problem
                                             </div>
                                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                                 <div>
-                                                    <span class="badge badge-default "> <i
-                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
-                                                        Router.pdf</span>
+                                                    <a href="#" class="text-decoration-none"> <span
+                                                            class="badge badge-default "> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span></a>
                                                 </div>
                                                 <div>
-                                                    <span class="badge badge-default"> <i
-                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
-                                                        Router.pdf</span>
+                                                    <a href="#" class="text-decoration-none"> <span
+                                                            class="badge badge-default"> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span></a>
                                                 </div>
 
                                             </div>
@@ -386,7 +395,7 @@
                                         </div>
                                     </div>
                                     @for ($i = 0; $i <= 4; $i++)
-                                        <div class="mb30">
+                                        <div class="mb-4">
                                             <div class=" mw1 mb20">
                                                 <div class="d-flex align-items-center gap-2 mb-2">
                                                     <img src="" alt=""
@@ -412,21 +421,25 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="lh1625   mb-3">
+                                            <div class="lh1625   mb-2">
                                                 We need to change the router because it has some issue in that so I suggest
                                                 to
                                                 change that so that we can able to sort all the problem
                                             </div>
                                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                                 <div>
-                                                    <span class="badge badge-default "> <i
-                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
-                                                        Router.pdf</span>
+                                                    <a href="#" class="text-decoration-none"> <span
+                                                            class="badge badge-default "> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span></a>
                                                 </div>
                                                 <div>
-                                                    <span class="badge badge-default"> <i
-                                                            class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice of
-                                                        Router.pdf</span>
+                                                    <a href="#" class="text-decoration-none"> <span
+                                                            class="badge badge-default"> <i
+                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                            of
+                                                            Router.pdf</span></a>
                                                 </div>
 
                                             </div>
@@ -485,7 +498,7 @@
                                             <div class="icon-wrapper avatar avatar-sm  rounded-circle">
                                                 <i class="ti ti-clipboard-text step-icon fs-2 "></i>
                                             </div>
-                                            <div class="d-flex align-items-center gap-2 mb60">
+                                            <div class="d-flex align-items-center gap-2 mb-4">
 
                                                 <div class="col mw1">
                                                     <div class="text-black   text-ellipsis ">
@@ -503,7 +516,7 @@
                                                 <img src="/images/admin/bsnl.png" alt=""
                                                     class="avatar avatar-sm rounded-circle step-icon">
                                             </div>
-                                            <div class="mb60">
+                                            <div class="mb-4">
                                                 <div class=" mw1 mb20">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
 
@@ -528,7 +541,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="lh1625   mb-3">
+                                                <div class="lh1625   mb-2">
                                                     We need to change the router because it has some issue in that so I
                                                     suggest
                                                     to
@@ -536,16 +549,18 @@
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                                     <div>
-                                                        <span class="badge badge-default "> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
-                                                            of
-                                                            Router.pdf</span>
+                                                        <a href="#" class="text-decoration-none"> <span
+                                                                class="badge badge-default "> <i
+                                                                    class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                                of
+                                                                Router.pdf</span></a>
                                                     </div>
                                                     <div>
-                                                        <span class="badge badge-default"> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
-                                                            of
-                                                            Router.pdf</span>
+                                                        <a href="#" class="text-decoration-none"> <span
+                                                                class="badge badge-default"> <i
+                                                                    class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                                of
+                                                                Router.pdf</span></a>
                                                     </div>
 
                                                 </div>
@@ -555,7 +570,7 @@
                                             <div class="icon-wrapper avatar avatar-sm  rounded-circle">
                                                 <i class="ti ti-corner-right-down step-icon fs-2 "></i>
                                             </div>
-                                            <div class="d-flex align-items-center gap-2 mb60">
+                                            <div class="d-flex align-items-center gap-2 mb-4">
 
                                                 <div class="col mw1">
                                                     <div class="text-black   text-ellipsis ">
@@ -573,7 +588,7 @@
                                                 <img src="/images/admin/bsnl.png" alt=""
                                                     class="avatar avatar-sm rounded-circle step-icon">
                                             </div>
-                                            <div class="mb60">
+                                            <div class="mb-4">
                                                 <div class=" mw1 mb20">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
 
@@ -598,7 +613,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="lh1625   mb-3">
+                                                <div class="lh1625   mb-2">
                                                     We need to change the router because it has some issue in that so I
                                                     suggest
                                                     to
@@ -606,16 +621,18 @@
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                                     <div>
-                                                        <span class="badge badge-default "> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
-                                                            of
-                                                            Router.pdf</span>
+                                                        <a href="#" class="text-decoration-none"> <span
+                                                                class="badge badge-default "> <i
+                                                                    class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                                of
+                                                                Router.pdf</span></a>
                                                     </div>
                                                     <div>
-                                                        <span class="badge badge-default"> <i
-                                                                class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
-                                                            of
-                                                            Router.pdf</span>
+                                                        <a href="#" class="text-decoration-none"> <span
+                                                                class="badge badge-default"> <i
+                                                                    class="ti ti-paperclip text-primary fs-5 me-1 "></i>Invoice
+                                                                of
+                                                                Router.pdf</span></a>
                                                     </div>
 
                                                 </div>
@@ -625,7 +642,7 @@
                                             <div class="icon-wrapper avatar avatar-sm  rounded-circle">
                                                 <i class="ti ti-packages step-icon fs-2 "></i>
                                             </div>
-                                            <div class="mb60">
+                                            <div class="mb-4">
                                                 <div class=" mw1 mb20">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
 
@@ -917,8 +934,8 @@
                                                         <div class="">313 KB.</div>
                                                     </div>
                                                 </div>
-                                                <button class="btn btn-transparent btn-sm">
-                                                    <i class="ti ti-download text-muted"></i>
+                                                <button class="btn btn-transparent btn-sm bg-transparent ">
+                                                    <i class="ti ti-download text-muted fs-2"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -984,13 +1001,15 @@
                             <div class="col-lg-6">
                                 <div class="mb-3">
                                     <label class="form-label">Tracking ID / Waybill No</label>
-                                    <input type="text" name="tracking_id" class="form-control" placeholder="Enter Tracking ID / Waybill No">
+                                    <input type="text" name="tracking_id" class="form-control"
+                                        placeholder="Enter Tracking ID / Waybill No">
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="mb-3">
                                     <label class="form-label">Courier name</label>
-                                    <input type="text" name="courier_name" class="form-control" placeholder="Enter Courier name">
+                                    <input type="text" name="courier_name" class="form-control"
+                                        placeholder="Enter Courier name">
                                 </div>
                             </div>
                             <div class="col-lg-12">
@@ -1016,49 +1035,52 @@
         </div>
         {{-- RMA details --}}
         <div class="modal modal-blur fade" id="updateRMADetailModal" tabindex="-1" style="display: none;"
-        aria-hidden="true">
-        <div class="modal-dialog  modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Update RMA details</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
+            aria-hidden="true">
+            <div class="modal-dialog  modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Update RMA details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
 
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="mb-3">
-                                <label class="form-label">RMA requested no</label>
-                                <input type="text" name="rma_req_no" class="form-control" placeholder="Enter RMA requested no">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="mb-3">
+                                    <label class="form-label">RMA requested no</label>
+                                    <input type="text" name="rma_req_no" class="form-control"
+                                        placeholder="Enter RMA requested no">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-12">
-                            <div class="mb-3">
-                                <label class="form-label">Attachments</label>
-                                <input type="file" name="image" class="form-control" placeholder="Insert Attachments" >
+                            <div class="col-lg-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Attachments</label>
+                                    <input type="file" name="image" class="form-control"
+                                        placeholder="Insert Attachments">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-12">
-                            <div>
-                                <label class="form-label">Additional Info</label>
-                                <textarea rows="3" name="additional_info" class="form-control no-resize" rows="3" placeholder="Enter Additional Information"></textarea>
+                            <div class="col-lg-12">
+                                <div>
+                                    <label class="form-label">Additional Info</label>
+                                    <textarea rows="3" name="additional_info" class="form-control no-resize" rows="3"
+                                        placeholder="Enter Additional Information"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer text-end">
-                    <a href="#" class="btn btn-link link-secondary me-2 text-decoration-none"
-                        data-bs-dismiss="modal">
-                        Cancel
-                    </a>
-                    <a href="#" class="btn btn-primary " type="button">
+                    <div class="modal-footer text-end">
+                        <a href="#" class="btn btn-link link-secondary me-2 text-decoration-none"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </a>
+                        <a href="#" class="btn btn-primary " type="button">
 
-                        Update
-                    </a>
+                            Update
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
         {{-- modal end --}}
     </div>
 @endsection
