@@ -7,17 +7,51 @@
 @section('head')
 @endsection
 @section('style')
+    <link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
+
     <style>
+        .btn-gold {
+            background-color: #D7B56D;
+            color: hsl(0, 12%, 95%);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-gold:hover {
+            background-color: #C1A257;
+            color: hsl(0, 12%, 95%);
+        }
+
+        .btn-outline-gold {
+            background-color: #F7F8F8;
+            color: #D7B56D;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-outline-gold:hover {
+            background-color: #D7B56D;
+            color: #FFFFFF;
+        }
+
         .mb98 {
             margin-bottom: 98px;
         }
 
-        .mb64 {
-            margin-bottom: 64px;
-        }
-
         .ps-5-5 {
-            padding-left: 2.5rem !important;
+            padding-left: 3.5rem !important;
         }
 
         .bg-gold {
@@ -32,62 +66,26 @@
             color: #D7B56D;
         }
 
-        .full-height-page {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
+
+        .faq-section {
+            width: 640px;
         }
 
-        .container-xl {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 0 15px;
-        }
-
-        .faq-card {
-            width: 1520px;
-            margin-bottom: 30px;
-        }
-
-        /* .delivery::after {
-            content: "";
-            height: 2px;
-            width: 22%;
-            position: absolute;
-            background: #E8E4EC;
-            top: 71%;
-            right: 24%;
-            z-index: 0;
-        }
-
-        .delivery::before {
-            content: "";
-            height: 2px;
-            width: 22%;
-            position: absolute;
-            background: #E8E4EC;
-            bottom: 29%;
-            left: 24%;
-            z-index: 0;
-        } */
-
-        @media (max-width: 1520px) {
+        @media (max-width: 768px) {
             .faq-card {
                 width: 100%;
                 padding: 20px;
             }
 
             .ps-5-5 {
-                padding-left: 1rem !important;
+                padding-left: 2.5rem !important;
             }
 
             .mb98 {
                 margin-bottom: 40px;
             }
 
-            .mb64 {
+            .mb-3 {
                 margin-bottom: 32px;
             }
 
@@ -113,7 +111,7 @@
             }
 
             .ps-5-5 {
-                padding-left: 0.5rem !important;
+                padding-left: 2.5rem !important;
             }
 
             .avatar {
@@ -130,6 +128,82 @@
                 width: 50%;
             }
         }
+
+        .banner-section {
+            height: 360px;
+            background-image: url("/images/frontend/about_us_banner.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position-x: 40px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .banner-title {
+            font-size: 28px;
+            font-weight: 400;
+        }
+
+
+
+        .mb80 {
+            margin-bottom: 80px;
+        }
+
+        .fw3 {
+            font-weight: 300;
+        }
+
+        .overlay-text {
+            color: #9079A3;
+            max-width: 25%;
+            font-size: 1.5rem;
+
+        }
+
+        @media (max-width: 1550px) {
+            .banner-section {
+                height: 360px;
+                padding: 10px;
+                background-position-x: 79%;
+            }
+
+            .overlay-text {
+                max-width: 50%;
+                font-size: 1.2rem;
+                padding-right: 46px;
+            }
+        }
+
+        @media (max-width: 1046px) {
+            .banner-section {
+                height: 360px;
+                padding: 10px;
+                background-position-x: 82%;
+            }
+
+            .overlay-text {
+                max-width: 60%;
+                font-size: 1.2rem;
+                padding-right: 46px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-section {
+                height: 339px;
+                padding: 10px;
+                background-position-x: 86%;
+            }
+
+            .overlay-text {
+                max-width: 58%;
+                font-size: 12px;
+                padding-bottom: 26px;
+            }
+
+        }
     </style>
 @endsection
 
@@ -139,17 +213,25 @@
 @section('content')
     <div class="page  full-height-page">
         <div class="container-xl ">
-            <div class=" mb98 px-200">
-                <img class="" src="{{ asset('images/frontend/terriano_about_us.png') }}" />
 
+            <div class="banner-section">
+                <div class="overlay-text ">
+                    <h2 class="banner-title ffr">About us</h2>
+                    <p class="fs-4 ">
+                        Because jewelry is an expression of self, and how you show up in the world should have no limits.
+                        That’s why we work with trusted suppliers across the globe, using high-quality, responsibly-sourced
+                        materials to create pieces.
+                    </p>
+                </div>
             </div>
-            <div class="faq-card border-0 mb64">
-                <div class="row align-items-center mb-4">
+
+            <div class="row justify-content-center">
+                <div class="row align-items-center mb-3">
                     <div class="col">
                         <div class="border-bottom"></div>
                     </div>
                     <div class="col-auto">
-                        <div class="fs-2 px-2 ">
+                        <div class="fs-2 ffr">
                             Our story
                         </div>
                     </div>
@@ -157,9 +239,8 @@
                         <div class="border-bottom"></div>
                     </div>
                 </div>
-                <div class="mb20 text-center">
-                    <div class=" fw3 lh1625">
-                        Jewelry from this collection embodies elegance and classic style. They can be decorated with
+                <div class="row">
+                    <div class="lh1625">Jewelry from this collection embodies elegance and classic style. They can be decorated with
                         beautiful stones, beads, pearls and other elements. Thanks to this, we offer unique bracelets in
                         Ukraine that look harmoniously with different looks and are suitable for a variety of celebrations -
                         from a wedding to a romantic dinner in a restaurant. Given the attractive price of Pandora Timeless
@@ -168,8 +249,7 @@
                         distinctive feature of the jewelry in this collection is the base in the form of large chain links.
                         They symbolize resilience, strength of spirit and reliability. By choosing bracelets through our
                         jewelry catalog, you can reflect a close relationship with another person or emphasize a strong
-                        connection with a significant moment or event.
-                    </div>
+                        connection with a significant moment or event.</div>
                 </div>
 
             </div>

@@ -420,7 +420,7 @@ Node location
                     @endfor
                 </div>
             </div>
-        </div>s
+        </div>
         <div class="col-md-5 d-none d-md-block">
             @include('admin.pages.nodeDetail')
         </div>
