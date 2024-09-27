@@ -7,131 +7,17 @@
 @section('head')
 @endsection
 @section('style')
-<link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
 
     <style>
-        .btn-gold {
-            background-color: #D7B56D;
-            color: hsl(0, 12%, 95%);
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .btn-gold:hover {
-            background-color: #C1A257;
-            color: hsl(0, 12%, 95%);
-        }
-
-        .btn-outline-gold {
-            background-color: #F7F8F8;
-            color: #D7B56D;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .btn-outline-gold:hover {
-            background-color: #D7B56D;
-            color: #FFFFFF;
-        }
-
-        .mb98 {
-            margin-bottom: 98px;
-        }
-
-        .ps-5-5 {
-            padding-left: 3.5rem !important;
-        }
-
-        .bg-gold {
-            background-color: #D7B56D;
-        }
-
-        .bg-light-gray {
-            background-color: #F7F8F8;
-        }
-
-        .text-gold {
-            color: #D7B56D;
-        }
-
-
         .faq-section {
-            width: 640px;
+            max-width: 640px;
+            margin: 0 auto;
+            margin-bottom: 64px;
         }
-
-        @media (max-width: 768px) {
-            .faq-card {
-                width: 100%;
-                padding: 20px;
-            }
-
-            .ps-5-5 {
-                padding-left: 2.5rem !important;
-            }
-
-            .mb98 {
-                margin-bottom: 40px;
-            }
-
-            .mb-3 {
-                margin-bottom: 32px;
-            }
-
-            .fs-2 {
-                font-size: 1.5rem;
-            }
-
-            .container-xl {
-                padding: 0 10px;
-            }
-
-            .delivery::after,
-            .delivery::before {
-                width: 40%;
-                top: 65%;
-                bottom: 35%;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .fs-2 {
-                font-size: 1.25rem;
-            }
-
-            .ps-5-5 {
-                padding-left: 2.5rem !important;
-            }
-
-            .avatar {
-                width: 32px;
-                height: 32px;
-            }
-
-            .faq-card {
-                padding: 15px;
-            }
-
-            .delivery::after,
-            .delivery::before {
-                width: 50%;
-            }
-        }
-
         .banner-section {
-            height: 360px;
-            background-image: url("/images/frontend/faq_banner.png");
+            padding: 120px 60px;
+            background-image: url("/images/frontend/faq_banner.webp");
             background-size: cover;
             background-repeat: no-repeat;
             background-position-x: 40px;
@@ -139,13 +25,6 @@
             align-items: center;
             margin-bottom: 80px;
         }
-
-        .banner-title {
-            font-size: 28px;
-            font-weight: 400;
-        }
-
-
 
         .mb80 {
             margin-bottom: 80px;
@@ -156,52 +35,96 @@
         }
 
         .overlay-text {
-            color: #9079A3;
             max-width: 25%;
-            font-size: 1.5rem;
-
         }
 
         @media (max-width: 1550px) {
             .banner-section {
-                height: 360px;
-                padding: 10px;
                 background-position-x: 79%;
             }
 
-            .overlay-text {
-                max-width: 25%;
-                font-size: 1.2rem;
-                padding-right: 46px;
-            }
+
         }
 
         @media (max-width: 1046px) {
             .banner-section {
-                height: 360px;
-                padding: 10px;
                 background-position-x: 82%;
             }
 
-            .overlay-text {
-                max-width: 25%;
-                font-size: 1.2rem;
-                padding-right: 46px;
-            }
+
         }
 
         @media (max-width: 768px) {
             .banner-section {
-                height: 382px;
-                padding: 10px;
+                padding: 50px 13px;
                 background-position-x: 83%;
             }
 
             .overlay-text {
-                max-width: 66%;
-                font-size: 1.2rem;
-                padding-bottom: 197px;
+                max-width: 46%;
+                padding-right: 34px;
             }
+        }
+
+        .faq-header-section {
+            position: relative;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .faq-header-section span {
+            padding: 0 24px;
+            background-color: white;
+            z-index: 2;
+        }
+
+        .faq-header-section::after {
+            content: "";
+            position: absolute;
+            background-color: #E8E4EC;
+            height: 2px;
+            width: 100%;
+            top: 50%;
+            z-index: 1;
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+
+        }
+
+        .accordion-body {
+            margin-left: 56px;
+            margin-bottom: 20px;
+
+        }
+
+        .faq-button[aria-expanded="true"] {
+            background-color: var(--gold);
+            color: white;
+        }
+
+        .faq-button[aria-expanded="true"] .ti::before {
+            content: "\eaf2";
+        }
+
+        .faq-button {
+            height: 44px;
+            width: 44px;
+            border-radius: 50%;
+            background-color: var(--gray-10);
+            color: var(--gold);
+            border: none;
+        }
+
+        .ti::before {
+            content: "\eb0b";
         }
     </style>
 @endsection
@@ -212,557 +135,326 @@
 @section('content')
     <div class="page  full-height-page">
         <div class="container-xl ">
-            {{-- <div class=" mb98 px-200">
-                <img class="" src="{{ asset('images/frontend/faq_banner.png') }}" />
-
-            </div> --}}
             <div class="banner-section">
                 <div class="overlay-text ">
-                    <h2 class="banner-title ffr">FAQ</h2>
-                    <p class="fs-4">
+                    <div class="heading1 mb-3 ">FAQ</div>
+                    <div class="text-violet-medium">
                         The FAQ section will help you find answers to all your questions. If your question is not in the
                         list, please contact the support chat room.
-                    </p>
+                    </div>
                 </div>
             </div>
-
-            <div class="row justify-content-center mb-3">
-                <div class="faq-section">
-                    <div class="row align-items-center mb-4">
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="fs-2 ffr">
-                                Delivery
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
+            <div class="faq-section">
+                <div class="heading3 faq-header-section mb-4">
+                    <span>Delivery</span>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-label="Expand FAQ item"
+                            aria-expanded="true">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">Why should I buy online? </div>
                     </div>
-                    <div class="mb20">
-                        <div class="accordion-item border-0">
-                            <div class="row  mb-3 align-items-center  ">
-                                <div class="col-auto">
-                                    <button class="btn btn-gold " type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq1" aria-expanded="true">
-                                        <i class="ti ti-minus fs-3"></i>
-                                    </button>
-                                </div>
-                                <div class="col">
-                                    <div class="ffr ">Why should I buy online? </div>
-                                </div>
-                            </div>
-                            <div id="faq1" class="accordion-collapse collapse show mb-3">
-                                <div class="accordion-body pt-0">
-                                    <div class="ps-5-5 fw3 lh1625">
-                                        You can order easily using our online platform. When you find a product you
-                                        need,
-                                        you can
-                                        add it
-                                        to cart, login and go through the ordering process. After the order is ready,
-                                        you
-                                        will
-                                        receive
-                                        order summary to your email. Order summary will also be stored to your account.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0">
-                            <div class="row mb20 align-items-center">
-                                <div class="col-auto">
-                                    <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#faq2" aria-expanded="true">
-                                        <i class="ti ti-plus fs-3"></i>
-                                    </button>
-                                </div>
-                                <div class="col">
-                                    <div class="ffr">
-                                        How can I order?
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                                <div class="accordion-body pt-0">
-                                    <div class="ps-5-5 fw3 lh1625">
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                        vero
-                                        aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                        Architecto incidunt saepe asperiores illo sit?
-                                        Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                        veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                        sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                        Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                        nam
-                                        non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                        nulla voluptatem praesentium omnis.
-                                    </div>
-                                </div>
+                    <div id="faq1" class="accordion-collapse collapse show">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq3" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    What information should I input when ordering?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti  fs-3"></i>
+                        </button>
+                        <div class="heading4 ">How can I order? </div>
+                    </div>
+                    <div id="faq2" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq4" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    Can I use pro-forma invoice?
-                                </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">What information should I input when ordering? </div>
+                    </div>
+                    <div id="faq3" class="accordion-collapse collapse  ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
-                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                    </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti  fs-3"></i>
+                        </button>
+                        <div class="heading4 ">Can I use pro-forma invoice?</div>
+                    </div>
+                    <div id="faq4" class="accordion-collapse collapse">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row justify-content-center mb-3">
-                <div class="faq-section">
-                    <div class="row align-items-center mb-4">
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="fs-2 ffr">
-                                Payment </div>
-                        </div>
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
+            <div class="faq-section">
+                <div class="heading3 faq-header-section mb-4">
+                    <span>Payment</span>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">What should I do if the payment is not accepted?  </div>
                     </div>
-
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq5" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    What should I do if the payment is not accepted?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq6" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    How can I change delivery address?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq7" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    What are the terms and conditions?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                    <div id="faq5" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row justify-content-center mb-3">
-                <div class="faq-section">
-                    <div class="row align-items-center mb-4">
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="fs-2 ffr ">
-                                Refund </div>
-                        </div>
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti  fs-3"></i>
+                        </button>
+                        <div class="heading4 ">How can I change delivery address?  </div>
                     </div>
-
-
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq8" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    Do you have the product in stock?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                    <div id="faq6" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq9" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    How to contact customer service?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 "> What are the terms and conditions?  </div>
+                    </div>
+                    <div id="faq7" class="accordion-collapse collapse  ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
                 </div>
 
             </div>
-            <div class="row justify-content-center mb-3">
-                <div class="faq-section">
-                    <div class="row align-items-center mb-4">
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="fs-2 ffr ">
-                                Exchange </div>
-                        </div>
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
+            <div class="faq-section">
+                <div class="heading3 faq-header-section mb-4">
+                    <span>Exchange</span>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">How do I change my personal details or email address?</div>
                     </div>
-
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq10" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    How do I change my personal details or email address?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                    <div id="faq8" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq11" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    How do create an account?
-                                </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti  fs-3"></i>
+                        </button>
+                        <div class="heading4 ">How do create an account?   </div>
+                    </div>
+                    <div id="faq9" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
-                        <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-section">
+                <div class="heading3 faq-header-section mb-4">
+                    <span>Quality</span>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">Changing the shipping address? </div>
+                    </div>
+                    <div id="faq10" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">Do I have to order online?    </div>
+                    </div>
+                    <div id="faq11" class="accordion-collapse collapse ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item ">
+                    <div class="accordion-header  ">
+                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-label="Expand FAQ item"
+                            aria-expanded="false">
+                            <i class="ti fs-3"></i>
+                        </button>
+                        <div class="heading4 ">What information should I input when ordering?  </div>
+                    </div>
+                    <div id="faq12" class="accordion-collapse collapse  ">
+                        <div class="accordion-body ">
+                            <div class="">
+                                You can order easily using our online platform. When you find a product you
+                                need,
+                                you can
+                                add it
+                                to cart, login and go through the ordering process. After the order is ready,
+                                you
+                                will
+                                receive
+                                order summary to your email. Order summary will also be stored to your account.
                             </div>
                         </div>
                     </div>
                 </div>
 
             </div>
-            <div class="row justify-content-center mb-3">
-                <div class="faq-section">
-                    <div class="row align-items-center mb-4">
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                        <div class="col-auto">
-                            <div class="fs-2 ffr ">
-                                Quality </div>
-                        </div>
-                        <div class="col">
-                            <div class="border-bottom"></div>
-                        </div>
-                    </div>
 
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq12" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    Changing the shipping address?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq13" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    Do I have to order online?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq13" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item border-0">
-                        <div class="row mb20 align-items-center">
-                            <div class="col-auto">
-                                <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#faq14" aria-expanded="true">
-                                    <i class="ti ti-plus fs-3"></i>
-                                </button>
-                            </div>
-                            <div class="col">
-                                <div class="ffr">
-                                    What information should I input when ordering?
-                                </div>
-                            </div>
-                        </div>
-                        <div id="faq14" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
-                            <div class="accordion-body pt-0">
-                                <div class="ps-5-5 fw3 lh1625">
-                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
-                                    vero
-                                    aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                    Architecto incidunt saepe asperiores illo sit?
-                                    Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                    veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
-                                    sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                    Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
-                                    nam
-                                    non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
-                                    nulla voluptatem praesentium omnis.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
     </div>
 @endsection
 

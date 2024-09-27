@@ -10,40 +10,40 @@
     <link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
 
     <style>
-        .btn-gold {
-            background-color: #D7B56D;
-            color: hsl(0, 12%, 95%);
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+          .btn-gold {
+            --tblr-btn-border-color: var(--gray-10);
+            --tblr-btn-hover-border-color: var(--gray-10);
+            --tblr-btn-active-border-color: transparent;
+            --tblr-btn-color: var(--tblr-yellow-fg);
+            --tblr-btn-bg: var(--gold);
+            --tblr-btn-hover-color: var(--gold);
+            --tblr-btn-hover-bg: rgba(var(--gold), .8);
+            --tblr-btn-active-color: var(--tblr-yellow-fg);
+            --tblr-btn-active-bg: rgba(var(--gold));
+            --tblr-btn-disabled-bg: var(--gold);
+            --tblr-btn-disabled-color: var(--tblr-yellow-fg);
+            --tblr-btn-box-shadow: var(--tblr-box-shadow-input);
+            height: 44px;
+            width: 44px;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
         }
 
-        .btn-gold:hover {
-            background-color: #C1A257;
-            color: hsl(0, 12%, 95%);
-        }
+
 
         .btn-outline-gold {
-            background-color: #F7F8F8;
-            color: #D7B56D;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+            --tblr-btn-color: var(--gold);
+            --tblr-btn-bg: var(--gray-10);
+            --tblr-btn-hover-color: var(--gold);
+            --tblr-btn-hover-border-color: transparent;
+            --tblr-btn-hover-bg: var(--gold);
+            --tblr-btn-active-color: var(--tblr-yellow-fg);
+            --tblr-btn-active-bg: var(--gold);
+            --tblr-btn-disabled-color: var(--gold);
+            --tblr-btn-disabled-border-color: var(--gold);
+            height: 44px;
+            width: 44px;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .btn-outline-gold:hover {
-            background-color: #D7B56D;
-            color: #FFFFFF;
+            border: none;
         }
 
         .mb98 {
@@ -80,28 +80,10 @@
             color: white;
         }
 
-        @media (max-width: 576px) {
-            .fs-2 {
-                font-size: 1.25rem;
-            }
 
-            .ps-5-5 {
-                padding-left: 2.5rem !important;
-            }
 
-            .avatar {
-                width: 32px;
-                height: 32px;
-            }
-
-            .faq-card {
-                padding: 15px;
-            }
-
-            .delivery::after,
-            .delivery::before {
-                width: 50%;
-            }
+        .pt20 {
+            padding-top: 20px;
         }
 
         .banner-section {
@@ -112,7 +94,7 @@
             background-position-x: -7px;
             display: flex;
             align-items: center;
-            margin-bottom: 80px;
+            margin-bottom: 20px;
         }
 
         .banner-title {
@@ -149,16 +131,10 @@
 
             .overlay-text {
                 max-width: 25%;
-                font-size: 1.2rem;
                 padding-right: 46px;
             }
-            .tab-content {
-                padding-top: 52px;
-            }
 
-            .contact-us-grid {
-                grid-template-columns: repeat(auto-fill, minmax(364px, 1fr)) !important;
-            }
+
         }
 
         @media (max-width: 1046px) {
@@ -170,17 +146,10 @@
 
             .overlay-text {
                 max-width: 40%;
-                font-size: 1.2rem;
                 padding-right: 46px;
             }
 
-            .tab-content {
-                padding-top: 52px;
-            }
 
-            .contact-us-grid {
-                grid-template-columns: repeat(auto-fill, minmax(267px, 1fr)) !important;
-            }
         }
 
         @media (max-width: 768px) {
@@ -192,18 +161,10 @@
 
             .overlay-text {
                 max-width: 55%;
-                font-size: 12px;
                 padding-bottom: 41px;
                 padding-left: 13px;
             }
 
-            .tab-content {
-                padding-top: 352px;
-            }
-
-            .contact-us-grid {
-                grid-template-columns: repeat(auto-fill, minmax(267px, 1fr)) !important;
-            }
 
         }
 
@@ -215,16 +176,30 @@
         }
 
         .dropdown-toggles:after {
-            content: "";
             display: inline-block;
-            vertical-align: 0.306em;
-            width: 0.36em;
-            height: 0.36em;
-            border-bottom: 1px var(--tblr-border-style);
-            border-left: 1px var(--tblr-border-style);
+            margin-left: .255em;
+            vertical-align: .255em;
+            content: "";
+            border-top: .3em solid;
+            border-right: .3em solid transparent;
+            border-bottom: 0;
+            border-left: .3em solid transparent;
             margin-right: 0.1em;
-            margin-left: 0.4em;
-            transform: rotate(230deg);
+            margin-left: 1.4em;
+            transform: rotate(269deg);
+        }
+
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: .255em;
+            vertical-align: .255em;
+            content: "";
+            border-top: .3em solid;
+            border-right: .3em solid transparent;
+            border-bottom: 0;
+            margin-left: 1.4em;
+            border-left: .3em solid transparent;
+            transform: rotate(3deg);
         }
 
         .nav-tabs .nav-link.active,
@@ -271,166 +246,162 @@
 
             <div class="banner-section">
                 <div class="overlay-text ">
-                    <h2 class="banner-title ffr">Contact with us</h2>
-                    <p class="fs-4">
+                    <div class="heading1 mb-3">Contact with us</div>
+                    <p class="fs-4 paragraph">
                         FAQ section will help you find answers to all your questions, if your question is not in the list,
                         please contact the support chat room.
                     </p>
                 </div>
             </div>
 
-            <ul class="nav flex-column mb20" data-bs-toggle="tabs" role="tablist">
-
-                <div class="contact-us-grid">
-                    <li class="nav-item " role="presentation">
-                        <div class="card border">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center ffr mb-2">
-                                    <div class="fs-2 ffr">
-                                        Where we are
+            <ul class="nav " data-bs-toggle="tabs" role="tablist">
+                <div class="row  mb20">
+                    <div class="col-md-4 col-sm-6 mb-md-0 mb-4 ">
+                        <li class="nav-item " role="presentation">
+                            <div class="card border br1">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center ffr mb10">
+                                        <div class="heading3">
+                                            Where we are
+                                        </div>
+                                        <i class="ti ti-route text-gold fs-2"></i>
                                     </div>
-                                    <i class="ti ti-route text-gold fs-2"></i>
-                                </div>
-                                <div class="mb-2">
-                                    Find out where we are located and our hours of operation and customer service.
-                                </div>
-                                <div class="mb-2">
-                                    <a href="#mapTab" data-bs-toggle="tab" aria-selected="true" role="tab"
-                                        class="shadow-none dropdown-toggle nav-link active">
-                                        Go to map
-                                    </a>
+                                    <div class="mb-3 paragraph">
+                                        Find out where we are located and our hours of operation and customer service.
+                                    </div>
+                                    <div class="w-auto d-inline-block">
+                                        <a href="#mapTab" data-bs-toggle="tab" aria-selected="true" role="tab"
+                                            class="shadow-none dropdown-toggle nav-link active fs-4 fw3">
+                                            Go to map
+                                        </a>
+                                    </div>
+
                                 </div>
                             </div>
-                        </div>
-                    </li>
-                    <li class="nav-item " role="presentation">
-                        <div class="card border">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center ffr mb-2">
-                                    <div class="fs-2 ffr">
-                                        Contact form
+                        </li>
+                    </div>
+                    <div class="col-md-4 col-sm-6  mb-md-0 mb-4">
+                        <li class="nav-item " role="presentation">
+                            <div class="card border br1">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center ffr mb10">
+                                        <div class="heading3">
+                                            Contact form
+                                        </div>
+                                        <i class="ti ti-messages text-gold fs-2"></i>
                                     </div>
-                                    <i class="ti ti-messages text-gold fs-2"></i>
-                                </div>
-                                <div class="mb-2">
-                                    You can email our friendly customer service team for any other issues or queries.
-                                </div>
-                                <div class="mb-2">
-                                    <a href="#contactTab" data-bs-toggle="tab" aria-selected="true" role="tab"
-                                        class="shadow-none dropdown-toggles nav-link">
-                                        Go to chat with us
-                                    </a>
+                                    <div class="mb-3 paragraph">
+                                        You can email our friendly customer service team for any other issues or queries.
+                                    </div>
+                                    <div class=" w-auto d-inline-block">
+                                        <a href="#contactTab" data-bs-toggle="tab" aria-selected="true" role="tab"
+                                            class="shadow-none dropdown-toggles nav-link fs-4 fw3">
+                                            Go to chat with us
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </li>
-                    <li class="nav-item " role="presentation">
-                        <div class="card border">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center ffr mb-2">
-                                    <div class="fs-2 ffr">
-                                        Main question
+                        </li>
+                    </div>
+                    <div class="col-md-4 col-sm-6 mb-md-0 mb-1">
+                        <li class="nav-item " role="presentation">
+                            <div class="card border br1">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center ffr mb10">
+                                        <div class="heading3">
+                                            Main question
+                                        </div>
+                                        <i class="ti ti-help text-gold fs-2"></i>
                                     </div>
-                                    <i class="ti ti-help text-gold fs-2"></i>
-                                </div>
-                                <div class="mb-2">
-                                    Search and read about any issue or question you have, with immediate solutions.
-                                </div>
-                                <div class="mb-2">
-                                    <a href="#discoverTab" data-bs-toggle="tab" aria-selected="true" role="tab"
-                                        class="shadow-none dropdown-toggles nav-link">
-                                        Discover
-                                    </a>
+                                    <div class="mb-3 paragraph">
+                                        Search and read about any issue or question you have, with immediate solutions.
+                                    </div>
+                                    <div class="w-auto d-inline-block">
+                                        <a href="#discoverTab" data-bs-toggle="tab" aria-selected="true" role="tab"
+                                            class="shadow-none dropdown-toggles nav-link fs-4 fw3">
+                                            Discover
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </li>
-                </div>
-
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane active show" id="mapTab" role="tabpanel">
-                    <div class="card border">
-                        <div class="card-header">
-                            <div class="card-title">Map view</div>
-                        </div>
-                        <div class="card-body">
-
-                        </div>
+                        </li>
                     </div>
                 </div>
-                {{-- contact tab --}}
-                <div class="tab-pane " id="contactTab" role="tabpanel">
-                    <div class="row justify-content-center">
+            </ul>
+            <div class="row ">
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="mapTab" role="tabpanel">
+                        <div class="card border br1">
+                            <div class="card-header">
+                                <div class="card-title">Map view</div>
+                            </div>
+                            <div class="card-body">
 
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr">
-                                        Any questions or suggestions?
+                            </div>
+                        </div>
+                    </div>
+                    {{-- contact tab --}}
+                    <div class="tab-pane pt20 " id="contactTab" role="tabpanel">
+                        <div class="row justify-content-center">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="heading3">
+                                            Any questions or suggestions?
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                <div class="row gy-3">
+                                    <div class="col-md-6">
                                         <label class="text-light-gray">First name</label>
                                         <input type="text" class="form-control" name="first_name"
                                             placeholder="Enter first name">
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
+                                    <div class="col-md-6">
                                         <label class="text-light-gray">Second name</label>
                                         <input type="text" class="form-control" name="last_name"
                                             placeholder="Enter last name">
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="mb-3">
+                                    <div class="col-md-12">
                                         <label class="text-light-gray">Email</label>
                                         <input type="text" class="form-control" name="email" placeholder="Enter Email">
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="mb-3">
+                                    <div class="col-md-12">
                                         <label class="text-light-gray">Address</label>
                                         <textarea rows="4" type="text" class="form-control no-resize" name="address" placeholder="Enter Address"></textarea>
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn send-btn full-width">Send</button>
+                                    <div class="col-md-12">
+                                        <button class="btn send-btn full-width">Send</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                {{-- discover tab --}}
+                    {{-- discover tab --}}
 
-                <div class="tab-pane " id="discoverTab" role="tabpanel">
-                    <div class="row justify-content-center mb-3">
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr">
-                                        Delivery
+                    <div class="tab-pane pt20" id="discoverTab" role="tabpanel">
+                        <div class="row justify-content-center mb60">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="heading3">
+                                            Delivery
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                            </div>
-                            <div class="mb20">
-                                <div class="accordion-item border-0">
+                                <div class="accordion-item border-0 mb-3">
                                     <div class="row  mb-3 align-items-center  ">
                                         <div class="col-auto">
                                             <button class="btn btn-gold " type="button" data-bs-toggle="collapse"
@@ -439,592 +410,521 @@
                                             </button>
                                         </div>
                                         <div class="col">
-                                            <div class="ffr ">Why should I buy online? </div>
+                                            <div class="heading4  p-2  p-2 ">Why should I buy online? </div>
                                         </div>
                                     </div>
-                                    <div id="faq1" class="accordion-collapse collapse show mb-3">
+                                    <div id="faq1" class="accordion-collapse collapse show ">
                                         <div class="accordion-body pt-0">
-                                            <div class="ps-5-5 fw3 lh1625">
+                                            <div class="ps-5-5 paragraph">
                                                 You can order easily using our online platform. When you find a product you
                                                 need,
                                                 you can
                                                 add it
-                                                to cart, login and go through the ordering process. After the order is
-                                                ready,
+                                                to cart, login and go through the ordering process. After the order is ready,
                                                 you
                                                 will
                                                 receive
-                                                order summary to your email. Order summary will also be stored to your
-                                                account.
+                                                order summary to your email. Order summary will also be stored to your account.
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accordion-item border-0">
-                                    <div class="row mb20 align-items-center">
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
                                         <div class="col-auto">
-                                            <button class="btn btn-outline-gold " type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="true">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq2" aria-expanded="true">
                                                 <i class="ti ti-plus fs-3"></i>
                                             </button>
                                         </div>
                                         <div class="col">
-                                            <div class="ffr">
+                                            <div class="heading4  p-2  p-2">
                                                 How can I order?
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="faq2" class="accordion-collapse collapse"
-                                        data-bs-parent="#accordion-example">
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
                                         <div class="accordion-body pt-0">
-                                            <div class="ps-5-5 fw3 lh1625">
-                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                                beatae
+                                            <div class="ps-5-5  paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
                                                 vero
-                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero
-                                                ad.
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
                                                 Architecto incidunt saepe asperiores illo sit?
-                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi
-                                                fugiat
-                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo
-                                                provident! Rem
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
                                                 sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                                cumque
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
                                                 nam
-                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque
-                                                porro nobis
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq3" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                What information should I input when ordering?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq4" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                Can I use pro-forma invoice?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
                                                 nulla voluptatem praesentium omnis.
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
+                        </div>
+                        <div class="row justify-content-center mb60">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
                                     <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq3" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
+                                        <div class="heading3">
+                                            Payment </div>
                                     </div>
                                     <div class="col">
-                                        <div class="ffr">
-                                            What information should I input when ordering?
+                                        <div class="border-bottom"></div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq5" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                What should I do if the payment is not accepted?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div id="faq3" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
+
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq6" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                How can I change delivery address?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq4" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            Can I use pro-forma invoice?
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq7" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                What are the terms and conditions?
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div id="faq4" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
+                                    <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row justify-content-center mb-3">
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
+                        <div class="row justify-content-center mb60">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="heading3 ">
+                                            Refund </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
                                 </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr">
-                                        Payment </div>
+
+
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq8" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                Do you have the product in stock?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq9" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                How to contact customer service?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
+                        </div>
+                        <div class="row justify-content-center mb60">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
                                     <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq5" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
+                                        <div class="heading3 ">
+                                            Exchange </div>
                                     </div>
                                     <div class="col">
-                                        <div class="ffr">
-                                            What should I do if the payment is not accepted?
-                                        </div>
+                                        <div class="border-bottom"></div>
                                     </div>
                                 </div>
-                                <div id="faq5" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq6" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq10" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                How do I change my personal details or email address?
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            How can I change delivery address?
+                                    <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div id="faq6" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq11" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                How do create an account?
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq7" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            What are the terms and conditions?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq7" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
+                                    <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row justify-content-center mb-3">
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
+                        <div class="row justify-content-center mb80">
+                            <div class="faq-section">
+                                <div class="row align-items-center mb-4">
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="heading3 ">
+                                            Quality </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="border-bottom"></div>
+                                    </div>
                                 </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr ">
-                                        Refund </div>
+
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq12" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                Changing the shipping address?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
+                                <div class="accordion-item border-0 mb-3">
+                                    <div class="row mb20 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq13" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                Do I have to order online?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq13" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0">
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#faq14" aria-expanded="true">
+                                                <i class="ti ti-plus fs-3"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="heading4  p-2  p-2">
+                                                What information should I input when ordering?
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="faq14" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+                                        <div class="accordion-body pt-0">
+                                            <div class="ps-5-5 paragraph">
+                                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt beatae
+                                                vero
+                                                aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
+                                                Architecto incidunt saepe asperiores illo sit?
+                                                Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
+                                                veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident! Rem
+                                                sapiente consequatur expedita earum odio provident unde. Laboriosam!
+                                                Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto, cumque
+                                                nam
+                                                non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro nobis
+                                                nulla voluptatem praesentium omnis.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq8" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            Do you have the product in stock?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq8" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq9" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            How to contact customer service?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq9" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
-
                     </div>
-                    <div class="row justify-content-center mb-3">
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr ">
-                                        Exchange </div>
-                                </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                            </div>
 
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq10" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            How do I change my personal details or email address?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq10" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq11" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            How do create an account?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq11" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
-                    </div>
-                    <div class="row justify-content-center mb-3">
-                        <div class="faq-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="fs-2 ffr ">
-                                        Quality </div>
-                                </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                            </div>
 
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq12" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            Changing the shipping address?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq12" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq13" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            Do I have to order online?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq13" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item border-0">
-                                <div class="row mb20 align-items-center">
-                                    <div class="col-auto">
-                                        <button class="btn btn-outline-gold " type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#faq14" aria-expanded="true">
-                                            <i class="ti ti-plus fs-3"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col">
-                                        <div class="ffr">
-                                            What information should I input when ordering?
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="faq14" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordion-example">
-                                    <div class="accordion-body pt-0">
-                                        <div class="ps-5-5 fw3 lh1625">
-                                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore deserunt
-                                            beatae
-                                            vero
-                                            aliquam, cupiditate, quidem ex fugit tempore amet voluptas aut fuga, libero ad.
-                                            Architecto incidunt saepe asperiores illo sit?
-                                            Iure perspiciatis ab ex illo cum ipsum? Facere nobis praesentium commodi fugiat
-                                            veritatis beatae quasi rerum dignissimos incidunt? Inventore, illo provident!
-                                            Rem
-                                            sapiente consequatur expedita earum odio provident unde. Laboriosam!
-                                            Soluta error rerum eaque iusto blanditiis labore numquam possimus. In iusto,
-                                            cumque
-                                            nam
-                                            non reprehenderit id, enim cum a officiis amet pariatur veritatis eaque porro
-                                            nobis
-                                            nulla voluptatem praesentium omnis.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
-
-
-
             </div>
-
         </div>
     </div>
 @endsection
