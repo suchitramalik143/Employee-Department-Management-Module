@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\NodeController;
+use App\Http\Controllers\Admin\SizeChartController;
 use App\Http\Controllers\Admin\SupportRequestController;
 use App\Http\Controllers\Terriano\SupportController;
 use Illuminate\Support\Facades\Route;
@@ -19,5 +20,15 @@ Route::group(['prefix' => 'support'], function () {
     Route::get('/faq', [SupportController::class, 'faq'])->name('support.faq');
     Route::get('/about-us', [SupportController::class, 'aboutUs'])->name('support.about.us');
     Route::get('/contact-us', [SupportController::class, 'contactUs'])->name('support.contact.us');
+
+});
+// size chart
+
+Route::group(['prefix' => 'size-charts'], function () {
+    Route::get('/', [SizeChartController::class, 'index'])->name('size.chart');
+    Route::post('/create', [SizeChartController::class, 'store'])->name('store.size.chart');
+    Route::get('/edit/{id}', [SizeChartController::class, 'edit'])->name('edit.size.chart');
+    Route::post('/update/{id}', [SizeChartController::class, 'update'])->name('update.size.chart');
+    Route::post('/delete/{id}', [SizeChartController::class, 'delete'])->name('delete.size.chart');
 
 });

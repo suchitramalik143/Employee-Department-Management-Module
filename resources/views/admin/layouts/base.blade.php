@@ -43,6 +43,11 @@
 
 {{-- Scripts --}}
 <script src="{{ mix('/admin/js/app.js') }}"></script>
+@include('scripts.delete-modal-script')
+@include('scripts.save-modal-script')
+@include('scripts.tooltips')
+@include('scripts.ajaxModel-script')
+
 
 @yield('additional_scripts')
 @yield('footer_scripts')

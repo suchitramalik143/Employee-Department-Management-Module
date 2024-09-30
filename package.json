@@ -17,6 +17,7 @@
     "dependencies": {
         "@popperjs/core": "^2.11.8",
         "@tabler/core": "^1.0.0-beta21",
+        "@tabler/icons": "^3.19.0",
         "axios": "^1.7.2",
         "bootstrap": "^5.3.3",
         "jquery": "^3.7.1",
