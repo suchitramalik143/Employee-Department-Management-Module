@@ -40,14 +40,14 @@
                             <a class="dropdown-item " href="{{ route('admin.support.request') }}">
                                 Support request
                             </a>
-                            <a class="dropdown-item  href="{{ route('admin.node.location') }}">
+                            <a class="dropdown-item " href="{{ route('admin.node.location') }}">
                                 Node location
                             </a>
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-diamond i19 nav-link-icon"></i>
@@ -56,7 +56,7 @@
                             Terriano
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
                             <a class="dropdown-item " href="{{ route('support.faq') }}">
                                 Faq
@@ -98,7 +98,7 @@
                             Currency
                         </span>
                     </a>
-                    <div class="dropdown-menu">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
                             <a class="dropdown-item " href="{{ route('currency') }}">
                                 Lists
@@ -106,7 +106,7 @@
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {">
+                <li class="nav-item dropdown ">
                     <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
