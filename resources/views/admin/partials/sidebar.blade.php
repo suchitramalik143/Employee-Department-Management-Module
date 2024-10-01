@@ -10,7 +10,7 @@
         </h1>
         <div class="collapse navbar-collapse" id="navbar-menu-vertical">
             <ul class="navbar-nav pt-lg-3">
-                <li class="nav-item {{ isActiveRoute('admin.list') }}">
+                <li class="nav-item ">
                     <a class="nav-link" href="{{ route('admin.list') }}">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-home i19 nav-link-icon"></i>
@@ -22,8 +22,8 @@
                 </li>
 
 
-                <li class="nav-item dropdown {{ isActiveRoute(['admin.list','admin.support.request','admin.node.location'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['admin.list','admin.support.request','admin.node.location'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-user i19 nav-link-icon"></i>
@@ -32,22 +32,22 @@
                            Admin
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['admin.list','admin.support.request','admin.node.location'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item {{isActiveRoute('admin.list')}}" href="{{ route('admin.list') }}">
+                            <a class="dropdown-item " href="{{ route('admin.list') }}">
                                 Listing
                             </a>
-                            <a class="dropdown-item {{isActiveRoute('admin.support.request')}}" href="{{ route('admin.support.request') }}">
+                            <a class="dropdown-item " href="{{ route('admin.support.request') }}">
                                 Support request
                             </a>
-                            <a class="dropdown-item {{isActiveRoute('admin.node.location')}}" href="{{ route('admin.node.location') }}">
+                            <a class="dropdown-item " href="{{ route('admin.node.location') }}">
                                 Node location
                             </a>
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-diamond i19 nav-link-icon"></i>
@@ -56,22 +56,22 @@
                             Terriano
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['support.faq','support.about.us','support.contact.us'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item {{isActiveRoute('support.faq')}}" href="{{ route('support.faq') }}">
+                            <a class="dropdown-item ">
                                 Faq
                             </a>
-                            <a class="dropdown-item {{isActiveRoute('support.about.us')}}" href="{{ route('support.about.us') }}">
+                            <a class="dropdown-item }">
                                 About us
                             </a>
-                            <a class="dropdown-item {{isActiveRoute('support.contact.us')}}" href="{{ route('support.contact.us') }}">
+                            <a class="dropdown-item ">
                                 Contact us
                             </a>
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {{ isActiveRoute(['size.chart'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['size.chart'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-chart-pie i19 nav-link-icon"></i>
@@ -80,16 +80,16 @@
                             Size Charts
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['size.chart'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item {{isActiveRoute('size.chart')}}" href="{{ route('size.chart') }}">
+                            <a class="dropdown-item ">
                                 Lists
                             </a>
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {{ isActiveRoute(['currency'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['currency'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-coins i19 nav-link-icon"></i>
@@ -98,16 +98,16 @@
                             Currency
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['currency'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item {{isActiveRoute('currency')}}" href="{{ route('currency') }}">
+                            <a class="dropdown-item ">
                                 Lists
                             </a>
                         </div>
                     </div>
                 </li>
-                <li class="nav-item dropdown {{ isActiveRoute(['materials'], true) }}">
-                    <a class="nav-link dropdown-toggle {{ isActiveRoute(['materials'], true, [], 'show open-active') }}"
+                <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle "
                        href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="false">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
                             <i class="ti ti-sitemap i19 nav-link-icon"></i>
@@ -116,9 +116,9 @@
                             Materials
                         </span>
                     </a>
-                    <div class="dropdown-menu {{ isActiveRoute(['materials'], true, [], 'show open-active') }}">
+                    <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item {{isActiveRoute('materials')}}" href="{{ route('materials') }}">
+                            <a class="dropdown-item ">
                                 Lists
                             </a>
                         </div>
