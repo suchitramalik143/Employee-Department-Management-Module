@@ -13,7 +13,7 @@ class SizeChartController extends Controller
 {
     public function index()
     {
-        $data['lists'] = SizeChart::with('details')->withCount('details')->paginate(20);
+        $data['lists'] = SizeChart::with('details')->paginate(20);
         return view('admin.pages.sizeList', $data);
     }
     public function store(Request $request)
@@ -21,8 +21,8 @@ class SizeChartController extends Controller
         $chart = $request->validate([
             'name' => 'required|max:100',
             'size' => 'required|array',
-            'size.*.internal_dia' => 'nullable|numeric',
-            'size.*.circumference' => 'nullable|numeric',
+            'size.*.internal_dia' => 'required|numeric',
+            'size.*.circumference' => 'required|numeric',
         ]);
 
         try {
@@ -39,8 +39,8 @@ class SizeChartController extends Controller
             foreach ($chart['size'] as $size) {
                 SizeChartDetail::create([
                     'size_chart_id' => $sizeChart->id,
-                    'internal_dia' => $size['internal_dia'] ?: 0,
-                    'circumference' => $size['circumference'] ?: 0,
+                    'internal_dia' => $size['internal_dia'] ,
+                    'circumference' => $size['circumference'] ,
                 ]);
             }
 
@@ -63,10 +63,9 @@ class SizeChartController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'size' => 'required|array',
-            'size.*.internal_dia' => 'nullable|numeric',
-            'size.*.circumference' => 'nullable|numeric',
-            'size.*.id' => 'nullable|integer',
-            'remove_ids' => 'nullable|string',
+            'size.*.internal_dia' => 'required|numeric',
+            'size.*.circumference' => 'required|numeric',
+            'size.*.id' => 'nullable|numeric',
         ]);
 
         try {
@@ -86,24 +85,26 @@ class SizeChartController extends Controller
                 'slug' => $slug,
             ]);
 
-            foreach ($data['size'] as $size) {
-                if (!empty($size['id'])) {
-                    $detail = SizeChartDetail::findOrFail($size['id']);
-                    $detail->update([
-                        'internal_dia' => $size['internal_dia'] ?? $detail->internal_dia,
-                        'circumference' => $size['circumference'] ?? $detail->circumference,
-                    ]);
+            $sizeIds = collect($data['size'])->filter(fn($size) => isset($size['id']))->pluck('id')->toArray();
+
+            SizeChartDetail::where('size_chart_id', $id)->whereNotIn('id', $sizeIds)->delete();
+
+            foreach ($data['size'] as $sizeData) {
+                if (isset($sizeData['id'])) {
+                    $sizeDetail = SizeChartDetail::find($sizeData['id']);
+                    if ($sizeDetail) {
+                        $sizeDetail->update([
+                            'internal_dia' => $sizeData['internal_dia'],
+                            'circumference' => $sizeData['circumference']
+                        ]);
+                    }
                 } else {
-                    $chart->details()->create([
-                        'internal_dia' => $size['internal_dia'] ?? 0,
-                        'circumference' => $size['circumference'] ?? 0,
+                    SizeChartDetail::create([
+                        'size_chart_id' => $chart->id,
+                        'internal_dia' => $sizeData['internal_dia'],
+                        'circumference' => $sizeData['circumference']
                     ]);
                 }
-            }
-
-            if (!empty($data['remove_ids'])) {
-                $removeIds = explode(',', $data['remove_ids']);
-                SizeChartDetail::whereIn('id', $removeIds)->delete();
             }
 
             return redirect()->route('size.chart')->with('success', 'Size chart updated successfully.');

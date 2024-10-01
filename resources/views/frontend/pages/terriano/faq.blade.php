@@ -10,7 +10,7 @@
     <link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
 
     <style>
-        .faq-section {
+        .terriano-section {
             max-width: 640px;
             margin: 0 auto;
             margin-bottom: 64px;
@@ -66,7 +66,7 @@
             }
         }
 
-        .faq-header-section {
+        .terriano-header-section {
             position: relative;
             background-color: white;
             display: flex;
@@ -75,13 +75,13 @@
             text-align: center;
         }
 
-        .faq-header-section span {
+        .terriano-header-section span {
             padding: 0 24px;
             background-color: white;
             z-index: 2;
         }
 
-        .faq-header-section::after {
+        .terriano-header-section::after {
             content: "";
             position: absolute;
             background-color: #E8E4EC;
@@ -144,8 +144,8 @@
                     </div>
                 </div>
             </div>
-            <div class="faq-section">
-                <div class="heading3 faq-header-section mb-4">
+            <div class="terriano-section">
+                <div class="heading3 terriano-header-section mb-4">
                     <span>Delivery</span>
                 </div>
                 <div class="accordion-item ">
@@ -245,8 +245,8 @@
                     </div>
                 </div>
             </div>
-            <div class="faq-section">
-                <div class="heading3 faq-header-section mb-4">
+            <div class="terriano-section">
+                <div class="heading3 terriano-header-section mb-4">
                     <span>Payment</span>
                 </div>
                 <div class="accordion-item ">
@@ -323,8 +323,8 @@
                 </div>
 
             </div>
-            <div class="faq-section">
-                <div class="heading3 faq-header-section mb-4">
+            <div class="terriano-section">
+                <div class="heading3 terriano-header-section mb-4">
                     <span>Exchange</span>
                 </div>
                 <div class="accordion-item ">
@@ -376,8 +376,8 @@
                     </div>
                 </div>
             </div>
-            <div class="faq-section">
-                <div class="heading3 faq-header-section mb-4">
+            <div class="terriano-section">
+                <div class="heading3 terriano-header-section mb-4">
                     <span>Quality</span>
                 </div>
                 <div class="accordion-item ">
