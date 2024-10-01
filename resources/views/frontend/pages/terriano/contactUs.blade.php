@@ -106,14 +106,7 @@
 
         }
 
-        .terriano-button[aria-expanded="true"] {
-            background-color: var(--gold);
-            color: white;
-        }
 
-        .terriano-button[aria-expanded="true"] .ti::before {
-            content: "\eaf2";
-        }
 
         .terriano-button {
             height: 44px;
@@ -132,6 +125,9 @@
         .faq-button[aria-expanded="true"] .ti::before {
             content: "\eaf2";
         }
+        .faq-button[aria-expanded="false"] .ti::before {
+            content: "\eb0b";
+        }
 
         .faq-button {
             height: 44px;
@@ -142,9 +138,6 @@
             border: none;
         }
 
-        .ti::before {
-            content: "\eb0b";
-        }
 
         .card:has(.nav-link.active) {
             border-color: #D7B56D !important;
