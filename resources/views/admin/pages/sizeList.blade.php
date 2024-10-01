@@ -200,11 +200,9 @@
             const newChartContainer = `
                 <div class="row mb-3 chart-container">
                     <div class="col">
-                        <label class="form-label">Internal diameter <em class="text-danger">*</em></label>
                         <input type="number" autocomplete="off" step="0.1" name="size[${newIndex}][internal_dia]" class="form-control" placeholder="Enter Internal diameter values" required>
                     </div>
                     <div class="col">
-                        <label class="form-label">Circumference <em class="text-danger">*</em></label>
                         <input type="number" autocomplete="off" step="0.1" name="size[${newIndex}][circumference]" class="form-control" placeholder="Enter Circumference values" required>
                     </div>
                     <div class="col-auto text-center pt-1">
