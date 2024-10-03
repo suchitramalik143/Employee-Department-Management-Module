@@ -255,21 +255,21 @@
                             </div>
                             <div class="row gy-3">
                                 <div class="col-md-6">
-                                    <label class="text-light-gray">First name</label>
+                                    <label class="text-gray">First name</label>
                                     <input type="text" class="form-control" name="first_name"
                                         placeholder="Enter first name">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="text-light-gray">Second name</label>
+                                    <label class="text-gray">Second name</label>
                                     <input type="text" class="form-control" name="last_name"
                                         placeholder="Enter last name">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="text-light-gray">Email</label>
+                                    <label class="text-gray">Email</label>
                                     <input type="text" class="form-control" name="email" placeholder="Enter Email">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="text-light-gray">Address</label>
+                                    <label class="text-gray">Address</label>
                                     <textarea rows="4" type="text" class="form-control no-resize" name="address" placeholder="Enter Address"></textarea>
                                 </div>
                                 <div class="col-md-12">
