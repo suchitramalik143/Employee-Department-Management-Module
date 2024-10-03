@@ -21,7 +21,6 @@
             background-image: url("/images/frontend/contact_us_banner.webp");
             background-size: cover;
             background-repeat: no-repeat;
-            background-position-x: 10%;
             display: flex;
             align-items: center;
             margin-bottom: 20px;
@@ -32,7 +31,7 @@
         }
 
         .fw3 {
-            font-weight: 300;
+            font-weight: 300px;
         }
 
         .overlay-text {
@@ -41,7 +40,6 @@
 
         @media (max-width: 1550px) {
             .banner-section {
-                background-position-x: 79%;
             }
 
 
@@ -49,8 +47,8 @@
 
         @media (max-width: 1046px) {
             .banner-section {
-                background-position-x: 82%;
-            }
+                background-position-x: 50%;
+             }
 
 
         }
@@ -58,7 +56,6 @@
         @media (max-width: 768px) {
             .banner-section {
                 padding: 50px 13px;
-                background-position-x: 83%;
             }
 
             .overlay-text {
@@ -125,6 +122,7 @@
         .faq-button[aria-expanded="true"] .ti::before {
             content: "\eaf2";
         }
+
         .faq-button[aria-expanded="false"] .ti::before {
             content: "\eb0b";
         }
@@ -153,6 +151,48 @@
             display: grid;
             grid-gap: 20px;
             grid-template-columns: repeat(auto-fill, minmax(358px, 1fr));
+        }
+
+        .map-view {
+            width: 100%;
+            height: 640px;
+        }
+
+        .map-info-card {
+            padding: 20px;
+            background-color: #9079A3 !important;
+            max-width: 648px !important;
+            max-height: 469px !important;
+            color: #E8E4EC;
+            font-family: 'Nunito Sans';
+        }
+
+        .gm-style-iw-d {
+            overflow: hidden !important;
+        }
+
+        .gm-style-iw-chr {
+            display: none !important;
+
+        }
+        .gm-style-iw-c {
+            background-color: #9079A3 !important;
+
+        }
+        .gm-style .transit-container {
+            background-color: #9079A3 !important;
+        }
+        .gm-style .gm-style-iw-c {
+
+            left: -92px !important;
+        }
+
+        .gm-style .gm-style-iw-tc::after {
+            background: #9079A3 !important;
+
+        }
+        .gm-style-iw-chr {
+            display: none !important;
         }
 
     </style>
@@ -210,7 +250,7 @@
                     <div class="card border br1" data-target="#discoverTab">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center ffr mb10">
-                                <div class="heading3 text-violet-hard" >
+                                <div class="heading3 text-violet-hard">
                                     Main question
                                 </div>
                                 <i class="ti ti-help text-gold fs-2"></i>
@@ -227,32 +267,19 @@
             </div>
             <div class="tab-content">
                 <div class="tab-pane active show " id="mapTab" role="tabpanel">
-                    <div class="card border br1">
-                        <div class="card-header">
-                            <div class="card-title">Map view</div>
-                        </div>
-                        <div class="card-body">
-
-                        </div>
+                    <div class="card border br1 mb20">
+                        <div id="map" class="map-view"></div>
                     </div>
                 </div>
+
                 {{-- contact tab --}}
                 <div class="tab-pane pt20 " id="contactTab" role="tabpanel">
                     <div class="row justify-content-center">
                         <div class="terriano-section">
-                            <div class="row align-items-center mb-4">
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="heading3">
-                                        Any questions or suggestions?
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="border-bottom"></div>
-                                </div>
+                            <div class="heading3 terriano-header-section mb-4">
+                                <span>Any questions or suggestions?</span>
                             </div>
+
                             <div class="row gy-3">
                                 <div class="col-md-6">
                                     <label class="text-gray">First name</label>
@@ -603,6 +630,72 @@
 
     @section('script')
         <script>
+            //  function initMap() {
+            //     var options = {
+            //         zoom: 3,
+            //         center: { lat: 21.7679, lng: 78.8718 },
+            //     };
+            //     var map = new google.maps.Map(document.getElementById('map'), options);
+            //     var marker = new google.maps.Marker({
+            //         position: { lat: 21.7679, lng: 78.8718 },
+            //         map: map,
+            //         });
+            // }
+
+            function initMap() {
+                var location = {
+                    lat: 28.6139,
+                    lng: 77.2090
+                };
+
+                var mapOptions = {
+                    zoom: 15,
+                    center: location,
+                    disableDefaultUI: true,
+                    draggable: false,
+                    scrollwheel: false,
+                    disableDoubleClickZoom: true,
+                };
+
+                var map = new google.maps.Map(document.getElementById("map"), mapOptions);
+
+                const image = "/images/frontend/map_marker.png";
+
+                const beachMarker = new google.maps.Marker({
+                    position: location,
+                    map: map,
+                    icon: image,
+                });
+
+                var infoWindow = new google.maps.InfoWindow({
+                    content: `
+                  <div class="map-info-card">
+                  <div class="mb-2 fw3 fs-4">M-F:</div>
+                  <div class="mb-3 fs-4 fw5 ">(9am-5pm PST)</div>
+                  <div class="mb-3 fw3  fs-4">Location: </div>
+                  <div class="mb-3 fs-4 fw5">2685 California Street, Mountain View, CA 94040</div>
+                  </div>`
+                });
+
+                beachMarker.addListener('click', function() {
+                    infoWindow.open(map, beachMarker);
+                });
+
+                var panorama = new google.maps.StreetViewPanorama(document.getElementById("pano"), {
+                    position: location,
+                    pov: {
+                        heading: 34,
+                        pitch: 10,
+                    },
+                    zoom: 0,
+                    clickable: false,
+                });
+
+                map.setStreetView(panorama);
+            }
+
+            window.initMap = initMap;
+
             $(document).ready(function() {
                 $('.contact-us-grid .card').on('click', function() {
                     var target = $(this).data('target');
@@ -611,4 +704,7 @@
                 });
             });
         </script>
+
+        <script async defer
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA3ImGOSuWCN1oTapVxOySY7-yv7IlDbTU&callback=initMap"></script>
     @endsection

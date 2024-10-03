@@ -22,8 +22,6 @@
             font-weight: 500px;
             font-size: small;
         }
-
-
     </style>
 @endsection
 
@@ -38,8 +36,10 @@
                 <div class="card-body pt-0">
                     <div class="mb-5">
                         <div class="row mb-3">
-                            <a href="#" class="col text-decoration-none fs-2 fw5 text-dark">Support Request
-                            </a>
+                            <div class="col">
+                                <a href="#" class="text-decoration-none fs-2 fw5 text-dark">Support Request
+                                </a>
+                            </div>
                             <a href="#" class="col-auto btn btn-outline-primary br-14 fs-5 fw5 px-2 py-1"> <i
                                     class="ti ti-file-export me-2 text-primary"></i>Export
                             </a>
@@ -89,8 +89,9 @@
                     </div>
                     <div class="border-bottom"></div>
                     <div class="row mb-3 mt-5">
-                        <a href="#" class="col text-decoration-none fs-2 fw5 text-dark">Nodes Location
-                        </a>
+                        <div class="col"> <a href="#" class=" text-decoration-none fs-2 fw5 text-dark">Nodes
+                                Location
+                            </a></div>
                         <a href="#" class="col-auto btn btn-outline-primary br-14 fs-5 fw5 px-2 py-1"> <i
                                 class="ti ti-file-export me-2 text-primary"></i>Export
                         </a>

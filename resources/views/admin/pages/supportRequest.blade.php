@@ -192,6 +192,12 @@
             opacity: 0.3;
             background-color: #E4E5EB;
         }
+        .send-btn{
+            width: 32px;
+            height: 32px;
+            border-radius: 14px;
+
+        }
     </style>
 @endsection
 
@@ -313,7 +319,7 @@
                                             </div>
                                             <div class="col-auto text-muted d-flex align-items-center gap-2 ms-2">
                                                 <i class="ti ti-paperclip fs-2"></i>
-                                                <button type="button" class="btn btn-primary   ">
+                                                <button type="button" class="btn btn-primary send-btn  rounded-circle">
                                                     <i class="ti ti-send fs-5"></i>
 
                                                 </button>
@@ -387,7 +393,7 @@
                                             <div class="col-auto text-muted d-flex align-items-center gap-2 ms-2">
                                                 <i class="ti ti-paperclip fs-2"></i>
                                                 <button type="button"
-                                                    class="btn  avatar avatar-sm bg-primary rounded-circle text-white  ">
+                                                    class="btn btn-primary send-btn  rounded-circle">
                                                     <i class="ti ti-send fs-5"></i>
 
                                                 </button>
@@ -707,143 +713,143 @@
                                     <div id="basicDetail" class="accordion-collapse collapse show border-top"
                                         data-bs-parent="#accordion-example" style="">
                                         <div class="accordion-body pt-3 p-0">
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6 ">
                                                     <i class="ti ti-briefcase"></i> <span>Project</span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">624 Railroad Avenue</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted ">
+                                                <div class="col-6">
                                                     <i class="ti ti-user"></i> <span>Assigned With</span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="badge badge-default fs-5"><span>Lindsay Treutel</span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted ">
+                                                <div class="col-6 ">
                                                     <i class="ti ti-wave-saw-tool"></i> <span>Status</span>
                                                 </div>
-                                                <div class="col-auto ">
-                                                    <div class="badge badge-default fs-5  text-primary border-0">
+                                                <div class="col-6 ">
+                                                    <div class="badge badge-default bg-info-lt fs-5 fw5 text-primary border-0">
                                                         <span>In prgress</span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6 ">
                                                     <i class="ti ti-activity"></i> <span>Priority </span>
                                                 </div>
-                                                <div class="col-auto ">
-                                                    <div class="">High
+                                                <div class="col-6 ">
+                                                    <div class="text-danger"><i class="ti ti-chevrons-up fs-3"></i> High
                                                         Priority</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6 ">
                                                     <i class="ti ti-map-pin"></i> <span>Node Location </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Chennai, India</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-subtask"></i> <span>Node Number </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Node 02</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted ">
+                                                <div class="col-6">
                                                     <i class="ti ti-plug"></i> <span>Power Line </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">L53</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted ">
+                                                <div class="col-6">
                                                     <i class="ti ti-user-circle"></i> <span>Client</span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">BSNL</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-plug"></i> <span>Working Line </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">L23</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-calendar"></i> <span>Incident type </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">30/06/24</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-calendar"></i> <span>Incident date </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">30/06/24</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-calendar"></i> <span>Requested On </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Infra</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-info-circle"></i> <span>Issue Severity </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Yes</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted ">
+                                                <div class="col-6">
                                                     <i class="ti ti-settings"></i> <span>Support warranty </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Yes</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-settings"></i> <span>Service affected </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">Active</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-box"></i> <span>RMA No </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">978-1-75479-324-0</div>
                                                 </div>
                                             </div>
-                                            <div class="row mb20 ">
-                                                <div class="col text-muted">
+                                            <div class="row mb20 text-muted">
+                                                <div class="col-6">
                                                     <i class="ti ti-box"></i> <span>RMA Allocation on </span>
                                                 </div>
-                                                <div class="col-auto ">
+                                                <div class="col-6 ">
                                                     <div class="">31/06/24</div>
                                                 </div>
                                             </div>
@@ -868,58 +874,58 @@
                                         data-bs-parent="#accordion-example-2" style="">
                                         <div class="accordion-body pt-4 p-0 ">
                                             <div class="mb20">
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         Shipped on
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         30/06/24
 
                                                     </div>
                                                 </div>
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         Courier Name
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         Blue Dart
                                                     </div>
                                                 </div>
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         Tracking ID
 
 
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         978-1-75479-324-0
 
                                                     </div>
                                                 </div>
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         Shipping to
 
 
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         Node 43
 
                                                     </div>
                                                 </div>
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         No of items
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         43
                                                     </div>
                                                 </div>
-                                                <div class="row mb20">
-                                                    <div class="col text-muted">
+                                                <div class="row mb20 text-muted">
+                                                    <div class="col-6">
                                                         Status
                                                     </div>
-                                                    <div class="col-auto ">
+                                                    <div class="col-6 ">
                                                         <div class="list-items"><span
                                                                 class="badge badge-default text-success bg-success-lt fs-5 border-0">Received</span>
                                                         </div>

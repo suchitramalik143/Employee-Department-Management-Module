@@ -39,17 +39,21 @@
             grid-gap: 6px;
             grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
         }
+
         .configuration-grid-item {
             font-size: 12px;
         }
-        .configuration-grid-item .label{
+
+        .configuration-grid-item .label {
             color: gray;
             margin-bottom: 6px;
         }
-        .configuration-grid-item .value{
+
+        .configuration-grid-item .value {
             font-weight: 500;
 
         }
+
         .attachment-list {
             display: grid;
             grid-gap: 16px;
@@ -199,7 +203,8 @@
             color: gray;
             margin-bottom: 6px;
         }
-        .node-grid-item .value{
+
+        .node-grid-item .value {
             font-weight: 500;
 
         }
@@ -216,10 +221,10 @@
 
                 <div class="card-body">
                     <div class="row mb-3">
-                        <a href="#" class="col text-decoration-none text-muted"> <i
-                                class="ti ti-arrow-left me-2 fs-2"></i>Nodes
-                            location
-                        </a>
+                        <div class="col"><a href="#" class="text-decoration-none text-muted"> <i
+                            class="ti ti-arrow-left me-2 fs-2"></i>Nodes
+                        location
+                    </a></div>
                         <div class="col-auto align-items-center d-flex gap-2">
                             <a href="#" class=" btn btn-outline-secondary br-14 fs-5 fw5 px-2 py-1"> <i
                                     class="ti ti-file-export me-2 text-primary"></i>Export
@@ -368,31 +373,8 @@
                         </div>
                     </div>
                     <div class="d-block d-md-none">
-                    <div class="card mb20">
-                        <div class="card-body">
-                            <div class=" border-bottom mb20">
-                                <div class="fs-3 fw5 mb-3">Attachments </div>
-                            </div>
-                            <div class="attachment-list">
-                                @for ($i = 0; $i <= 4; $i++)
-                                    <div class="attachment-item bg-muted-lt ">
-                                        <div class="d-flex gap-2">
-                                            <img src="{{ asset('/images/admin/formats.png') }}" alt="" />
-                                            <div>
-                                                <div class=" fw5">Invoice of shipping</div>
-                                                <div class="">313 KB.</div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-transparent btn-sm bg-transparent">
-                                            <i class="ti ti-download text-muted fs-2"></i>
-                                        </button>
-                                    </div>
-                                @endfor
-                            </div>
-
-                        </div>
+                        @include('admin.pages.attachmentList')
                     </div>
-                </div>
                     <div class="card mb20">
                         <div class="card-body">
                             <div class=" border-bottom mb20">
@@ -469,37 +451,14 @@
                 </div>
                 <div class="col-md-5 d-none d-md-block">
                     @include('admin.pages.nodeDetail')
-                    <div class="card mb20">
-                        <div class="card-body">
-                            <div class=" border-bottom mb20">
-                                <div class="fs-3 fw5 mb-3">Attachments </div>
-                            </div>
-                            <div class="attachment-list">
-                                @for ($i = 0; $i <= 4; $i++)
-                                    <div class="attachment-item bg-muted-lt ">
-                                        <div class="d-flex gap-2">
-                                            <img src="{{ asset('/images/admin/formats.png') }}" alt="" />
-                                            <div>
-                                                <div class=" fw5">Invoice of shipping</div>
-                                                <div class="">313 KB.</div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-transparent btn-sm bg-transparent">
-                                            <i class="ti ti-download text-muted fs-2"></i>
-                                        </button>
-                                    </div>
-                                @endfor
-                            </div>
-
-                        </div>
-                    </div>
+                    @include('admin.pages.attachmentList')
                 </div>
             </div>
 
         </div>
 
     </div>
-    </div>
+
     {{-- offcanvas --}}
     <div class="offcanvas offcanvas-end " tabindex="-1" id="offcanvasEnd" aria-labelledby="offcanvasEndLabel"
         aria-modal="true" role="dialog">
@@ -582,15 +541,15 @@
                 <div class="row mb-2 ">
                     <div class="col-6">
                         <div class="mb-3">
-                            <label class="form-label">Power Availabilty</label>
-                            <input type="text" class="form-control" placeholder="Enter Power Availabilty"
+                            <label class="form-label">Power Availability</label>
+                            <input type="text" class="form-control" placeholder="Enter Power Availability"
                                 name="power_available">
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="mb-3">
-                            <label class="form-label">MCB Availabilty</label>
-                            <input type="text" class="form-control" placeholder="Enter MCB Availabilty"
+                            <label class="form-label">MCB Availability</label>
+                            <input type="text" class="form-control" placeholder="Enter MCB Availability"
                                 name="mcb_availability">
                         </div>
                     </div>
