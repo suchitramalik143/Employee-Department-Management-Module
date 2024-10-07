@@ -107,6 +107,7 @@
                 </div>
             </div>
         </div>
+    </div>
     @endsection
     {{-- pop up --}}
     <div class="modal modal-blur fade" id="sizeChart" tabindex="-1" aria-hidden="true" style="display: none;">

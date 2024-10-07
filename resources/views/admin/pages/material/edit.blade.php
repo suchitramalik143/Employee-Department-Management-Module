@@ -22,19 +22,18 @@
 @endsection
 
 @section('breadcrumb')
+<h3 class="card-title"> Edit Material</h3>
 @endsection
 
 @section('content')
     <div class="page page-center full-height-page">
         <div class="container-xl">
-            <form method="post" action="{{ route('update.materials', ['id' => $detail->id]) }}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('material.update', ['id' => $detail->id]) }}" enctype="multipart/form-data">
                 {{ csrf_field() }}
+                <input type="hidden" name="_method" value="put"/>
+
                 <div class="card border">
-                    <div class="card-header border-bottom-0">
-                        <h3 class="card-title"> Edit Material</h3>
-                        <div class="card-actions">
-                        </div>
-                    </div>
+
 
                     <div class="card-body">
                         <div class="row gy-3">
@@ -93,7 +92,7 @@
                         </div>
 
                     </div>
-                    <div class="card-footer bg-white">
+                    <div class="p-3 pt-0">
                         <button type="submit" class="btn btn-blue float-end">Update</button>
 
                     </div>
@@ -101,6 +100,7 @@
                 </div>
             </form>
         </div>
+    </div>
     @endsection
 
     @section('additional_scripts')

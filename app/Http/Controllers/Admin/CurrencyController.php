@@ -70,12 +70,12 @@ class CurrencyController extends Controller
             }
             $data['status'] = $request->has('status') ;
             $detail->update($data);
-            return redirect()->route('currency')->with('success', "Currency updated successfully.");
+            return redirect()->route('currency.index')->with('success', "Currency updated successfully.");
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
     }
-    public function delete(Request $request, $id)
+    public function destroy(Request $request, $id)
     {
 
         try {

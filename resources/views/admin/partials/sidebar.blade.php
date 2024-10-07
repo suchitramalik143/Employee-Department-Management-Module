@@ -100,7 +100,7 @@
                     </a>
                     <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item " href="{{ route('currency') }}">
+                            <a class="dropdown-item " href="{{ route('currency.index') }}">
                                 Lists
                             </a>
                         </div>
@@ -118,7 +118,7 @@
                     </a>
                     <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item " href="{{ route('materials') }}">
+                            <a class="dropdown-item " href="{{ route('material.index') }}">
                                 Lists
                             </a>
                         </div>

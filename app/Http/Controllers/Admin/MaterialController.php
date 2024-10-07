@@ -91,13 +91,13 @@ class MaterialController extends Controller
                 $data['image'] = $filePath;
             }
             $detail->update($data);
-            return redirect()->route('materials')->with('success', "Material updated successfully.");
+            return redirect()->route('material.index')->with('success', "Material updated successfully.");
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
     }
 
-    public function delete(Request $request, $id)
+    public function destroy(Request $request, $id)
     {
 
         try {

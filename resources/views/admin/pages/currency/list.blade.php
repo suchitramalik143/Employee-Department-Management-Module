@@ -20,24 +20,35 @@
         .text-transform-uppercase {
             text-transform: uppercase;
         }
+
+        .modal-header {
+            padding: 0 3.5rem 0 1rem !important;
+        }
+
+        .modal-body {
+            padding: 1rem !important;
+        }
     </style>
 @endsection
 
 @section('breadcrumb')
+    <div class="col">
+        Currency({{ $lists->total() }})
+    </div>
+@endsection
+
+@section('breadcrumb-action')
+    <div class="">
+        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#currencyModal">
+            <i class="ti ti-plus me-2"></i> Add
+        </a>
+    </div>
 @endsection
 
 @section('content')
     <div class="page page-center full-height-page">
         <div class="container-xl ">
             <div class="card">
-                <div class="card-header border-bottom-0">
-                    <h3 class="card-title"> Currency({{ $lists->total() }})</h3>
-                    <div class="card-actions">
-                        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#currencyModal">
-                            <i class="ti ti-plus me-2"></i> Add
-                        </a>
-                    </div>
-                </div>
 
                 <div class="card-body">
                     <div class="table-responsive ">
@@ -69,19 +80,19 @@
                                                     value="{{ $list->id }}">
                                             </td>
                                             <td><a class=" text-blue text-decoration-none "
-                                                    href="{{ route('edit.currency', ['id' => $list->id]) }}">
+                                                    href="{{ route('currency.edit', ['id' => $list->id]) }}">
                                                     {{ ucfirst($list->name) }}</a></td>
                                             <td class=""> {{ $list->code }}</td>
                                             <td> {{ $list->symbol }}</td>
                                             <td> {{ $list->conversion_rate }}</td>
-                                           {{-- <td> {{ getActiveStatusBadge($list->status) }}</td> --}}
-                                           <td>
-                                            @if ($list->status == true)
-                                                <i class="ti ti-circle-check-filled text-success"></i>
-                                            @else
-                                                <i class="ti ti-circle-x-filled text-danger"></i>
-                                            @endif
-                                        </td>
+                                            {{-- <td> {{ getActiveStatusBadge($list->status) }}</td> --}}
+                                            <td>
+                                                @if ($list->status == true)
+                                                    <i class="ti ti-circle-check-filled text-success"></i>
+                                                @else
+                                                    <i class="ti ti-circle-x-filled text-danger"></i>
+                                                @endif
+                                            </td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
                                             <td class="text-right w50">
@@ -93,13 +104,13 @@
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a type="button" class="dropdown-item "
-                                                            href="{{ route('edit.currency', ['id' => $list->id]) }}">
+                                                            href="{{ route('currency.edit', ['id' => $list->id]) }}">
                                                             Edit
                                                         </a>
                                                         <button class="dropdown-item text-danger delete-btn" type="button"
                                                             data-bs-toggle="modal" data-bs-target="#confirmDelete"
                                                             data-id="{{ $list->id }}"
-                                                            data-url="{{ route('delete.currency', ['id' => $list->id]) }}">
+                                                            data-url="{{ route('currency.destroy', ['id' => $list->id]) }}">
                                                             Delete
                                                         </button>
 
@@ -114,24 +125,27 @@
 
                                 </tbody>
                             @endif
-                            @if ($lists === null || count($lists) === 0)
-                                <no-result title="No Currency data are  available"
-                                    subtitle="Please add new Currency data or try changing the filters."></no-result>
-                            @endif
-                            <nav aria-label="Page navigation" class="center-pagination my-5">
-                                {{ $lists->appends(request()->except('page'))->links() }}
-                            </nav>
+
 
                         </table>
+                        @if ($lists === null || count($lists) === 0)
+                        <no-result title="No Currency data are  available"
+                            subtitle="Please add new Currency data or try changing the filters."></no-result>
+                    @endif
+                    <nav aria-label="Page navigation" class="center-pagination my-5">
+                        {{ $lists->appends(request()->except('page'))->links() }}
+                    </nav>
                     </div>
                 </div>
             </div>
         </div>
-    @endsection
+    </div>
+@endsection
+@section('popup')
     {{-- pop up --}}
     <div class="modal modal-blur fade" id="currencyModal" tabindex="-1" aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <form method="post" action="{{ route('store.currency') }}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('currency.store') }}" enctype="multipart/form-data">
                 {{ csrf_field() }}
                 <div class="modal-content">
                     <div class="modal-header">
@@ -174,7 +188,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="p-3 pt-0 text-end">
                         <button type="submit" class="btn btn-blue">Create</button>
                     </div>
                 </div>
@@ -196,23 +210,24 @@
                     <div class="modal-body">
                         <p>Are you sure you want to delete this item?</p>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <div class="p-3 text-end pt-0">
+                        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-danger">Delete</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
+@endsection
 
-    @section('additional_scripts')
-        <script>
-            $(document).ready(function() {
-                $('.delete-btn').on('click', function() {
-                    const id = $(this).data('id');
-                    const url = $(this).data('url');
-                    $('#currencyForm').attr('action', url);
-                });
+@section('additional_scripts')
+    <script>
+        $(document).ready(function() {
+            $('.delete-btn').on('click', function() {
+                const id = $(this).data('id');
+                const url = $(this).data('url');
+                $('#currencyForm').attr('action', url);
             });
-        </script>
-    @endsection
+        });
+    </script>
+@endsection

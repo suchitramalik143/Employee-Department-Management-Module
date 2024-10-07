@@ -16,18 +16,13 @@
 @endsection
 
 @section('breadcrumb')
+<h3 class="card-title"> Edit Size charts</h3>
 @endsection
 
 @section('content')
     <div class="page page-center full-height-page">
         <div class="container-xl">
             <div class="card">
-                <div class="card-header border-bottom-0">
-                    <h3 class="card-title"> Edit Size charts</h3>
-                    <div class="card-actions">
-
-                    </div>
-                </div>
 
                 <div class="card-body">
                     <form method="post" action="{{ route('update.size.chart', ['id' => $lists->id]) }}"
@@ -41,7 +36,7 @@
                             </div>
                             <div id="chartContainer">
                                 @foreach ($lists->details as $detail)
-                                    
+
                                     <div class="row mb-3 chart-container existing-container"
                                         data-index="{{ $loop->index }}" data-id="{{ $detail->id }}">
                                         <div class="col">
@@ -71,13 +66,14 @@
                                 <i class="ti ti-plus me-1"></i>Add
                             </button>
                         </div>
-                        <div class="modal-footer">
+                        <div class="p-3 pt-0 text-end">
                             <button type="submit" class="btn btn-blue">Update</button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
+    </div>
     @endsection
 
     @section('additional_scripts')
