@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class PriceLog extends Model
+class MaterialPriceLog extends Model
 {
     protected $table = 'price_logs';
     public $timestamps = true;

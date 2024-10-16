@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Material;
 use App\Models\MaterialAttribute;
-use App\Models\PriceLog;
+use App\Models\MaterialPriceLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
@@ -185,7 +185,7 @@ class MaterialController extends Controller
 
     private function logPrice($materialId, $attributeId, $price)
 {
-    PriceLog::create([
+    MaterialPriceLog::create([
         'material_id' => $materialId,
         'attribute_id' => $attributeId,
         'price' => $price,
