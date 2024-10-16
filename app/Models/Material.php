@@ -9,10 +9,15 @@ class Material extends Model
 {
     protected $table = 'materials';
     public $timestamps = true;
-    protected $fillable = array('title','slug','image','status','type');
-    
+    protected $fillable = array('title','slug','image','status','type','metal_type','code');
+
     public function attribute()
     {
         return $this->hasMany(MaterialAttribute::class, 'material_id', 'id');
     }
+    public function priceLogs()
+{
+    return $this->hasMany(PriceLog::class, 'material_id', 'id');
+}
+
 }

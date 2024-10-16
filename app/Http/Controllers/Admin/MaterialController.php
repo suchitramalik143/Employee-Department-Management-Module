@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Material;
 use App\Models\MaterialAttribute;
+use App\Models\PriceLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Export\ExportFromArrayExcel;
 
 class MaterialController extends Controller
 {
@@ -19,11 +22,11 @@ class MaterialController extends Controller
     }
     public function store(Request $request)
     {
-        // printData($request->toArray());
-        // die();
         $data = $request->validate([
             'title' => 'required|max:100',
             'type' => 'required',
+            'metal_type' => 'required',
+            'code' => 'min:1|max:10|unique:materials,code',
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
             'attributes' => 'required|array',
             'attributes.*.name' => 'required|max:100',
@@ -33,7 +36,6 @@ class MaterialController extends Controller
             'image.max' => 'Maximum 5MB file size exceeded.',
         ]);
 
-
         try {
             $slug = Str::slug($data['title']);
             $isExists = Material::where('slug', $slug)->first();
@@ -41,7 +43,7 @@ class MaterialController extends Controller
                 return redirect()->back()->with('error', "Material with the same name/slug already exists.")->withInput();
             }
             $data['slug'] = $slug;
-            $data['status'] = $request->has('status') ;
+            $data['status'] = $request->has('status');
 
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
@@ -49,19 +51,16 @@ class MaterialController extends Controller
                 $data['image'] = $filePath;
             }
 
-            $material= Material::create($data);
+            $material = Material::create($data);
 
             foreach ($data['attributes'] as $attributeData) {
-               $attribute = MaterialAttribute::create([
+                $attribute = MaterialAttribute::create([
                     'material_id' => $material->id,
                     'name' => $attributeData['name'],
                     'price' => $attributeData['price'],
                 ]);
-                Log::info('Attribute Price:', [
-                    'material_id' => $material->id,
-                    'id' =>   $attribute->id,
-                    'price' => $attributeData['price'],
-                ]);
+
+                $this->logPrice($material->id, $attribute->id, $attributeData['price']);
             }
             return redirect()->back()->with('success', "Material added successfully.");
 
@@ -69,6 +68,7 @@ class MaterialController extends Controller
             return back()->with('error', handleExceptionMessage($e))->withInput();
         }
     }
+
     public function edit($id)
     {
         try {
@@ -80,9 +80,13 @@ class MaterialController extends Controller
     }
     public function update(Request $request, $id)
     {
+        // printData($request->toArray());
+        // die();
         $data = $request->validate([
             'title' => 'required|max:100',
             'type' => 'required',
+            'metal_type' => 'required',
+            'code' => 'min:1|max:10|unique:materials,code,' . $id,
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
             'attributes' => 'required|array',
             'attributes.*.id' => 'sometimes|exists:material_attributes,id',
@@ -125,11 +129,7 @@ class MaterialController extends Controller
                             'name' => $attributeData['name'],
                             'price' => $attributeData['price'],
                         ]);
-                        Log::info('Attribute Price:', [
-                            'material_id' => $material->id,
-                            'id' =>    $attributeData['id'],
-                            'price' => $attributeData['price'],
-                        ]);
+                        $this->logPrice($material->id, $attributeData['id'], $attributeData['price']);
                     }
                 } else {
                     $attribute= MaterialAttribute::create([
@@ -137,24 +137,15 @@ class MaterialController extends Controller
                         'name' => $attributeData['name'],
                          'price' => $attributeData['price'],
                     ]);
-                    Log::info('Attribute Price:', [
-                        'material_id' => $material->id,
-                        'id' =>   $attribute->id,
-                        'price' => $attributeData['price'],
-                    ]);
+                    $this->logPrice($material->id, $attribute->id, $attributeData['price']);
                 }
             }
 
             return redirect()->route('material.index')->with('success', "Material updated successfully.");
         } catch (\Exception $e) {
-            return back()->with('error', handleExceptionMessage($e))->withInput();
+            return back()->with('error',  $e->getMessage())->withInput();
         }
     }
-
-
-
-
-
 
     public function destroy(Request $request, $id)
     {
@@ -167,5 +158,38 @@ class MaterialController extends Controller
             return redirect()->back()->with('error', handleExceptionMessage($e, true));
         }
     }
+    public function download(Request $request)
+    {
+        $query = MaterialAttribute::query();
+        if ($request->has('selected_ids') && !empty($request->get('selected_ids'))) {
+            $selectedIds = explode(',', $request->get('selected_ids'));
+            $query->whereIn('id', $selectedIds);
+        }
+        $order = $query->get();
+        $data[] = [
+            'order no',
+            'payment method',
+            'updated_at',
+            'created_at',
+        ];
+        foreach ($order as $row) {
+            $data[] = [
+                $row->order_no,
+                $row->payment_method,
+                convertDate($row->updated_at),
+                convertDate($row->created_at, 'Y-m-d'),
+            ];
+        }
+        return Excel::download(new ExportFromArrayExcel($data, "order_list", "B2"), 'order_list.xlsx');
+    }
+
+    private function logPrice($materialId, $attributeId, $price)
+{
+    PriceLog::create([
+        'material_id' => $materialId,
+        'attribute_id' => $attributeId,
+        'price' => $price,
+    ]);
+}
 
 }

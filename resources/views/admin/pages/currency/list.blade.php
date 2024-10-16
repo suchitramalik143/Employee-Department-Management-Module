@@ -33,15 +33,19 @@
 
 @section('breadcrumb')
     <div class="col">
-        Currency({{ $lists->total() }})
+        <div class="page-pretitle">
+            Currency management
+        </div>
+        <h2 class="page-title">
+            All currencies
+        </h2>
+        
     </div>
 @endsection
 
 @section('breadcrumb-action')
     <div class="">
-        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#currencyModal">
-            <i class="ti ti-plus me-2"></i> Add
-        </a>
+
     </div>
 @endsection
 
@@ -49,7 +53,14 @@
     <div class="page page-center full-height-page">
         <div class="container-xl ">
             <div class="card">
-
+                <div class="card-header border-bottom-0">
+                    <h3 class="card-title"> Currency({{ $lists->total() }})</h3>
+                    <div class="card-actions">
+                        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#currencyModal">
+                            <i class="ti ti-plus me-2"></i> Add
+                        </a>
+                    </div>
+                </div>
                 <div class="card-body">
                     <div class="table-responsive ">
                         <table class="table table-vcenter card-table table-striped">

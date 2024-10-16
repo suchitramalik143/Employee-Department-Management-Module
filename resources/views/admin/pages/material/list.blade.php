@@ -26,6 +26,12 @@
             height: 100px;
             object-fit: cover;
         }
+
+        .attributes-body {
+            max-height: 285px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
     </style>
 @endsection
 
@@ -86,7 +92,7 @@
                                             </td>
                                             <td><a class=" text-blue text-decoration-none "
                                                     href="{{ route('material.edit', ['id' => $list->id]) }}">
-                                                    {{ ucfirst($list->name) }}</a></td>
+                                                    {{ ucfirst($list->title) }}</a></td>
                                             <td class=""> <img src="{{ asset($list->image) }}" class=" material-img"
                                                     alt="Material Image">
                                             </td>
@@ -159,6 +165,20 @@
                                     placeholder="e.g. Gold,Diamond" required>
                             </div>
                             <div class="col-md-6">
+                                <label class="form-label">Metal type <em class="text-danger">*</em></label>
+                                <select name="metal_type" id="" class="form-control ">
+                                    <option value="">Select</option>
+                                    <option value="metal">Metal</option>
+                                    <option value="gems">Gems</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Code </em></label>
+                                <input type="text" name="code" autocomplete="off" class="form-control"
+                                    placeholder="Enter Code here" minlength="1" maxlength="10"
+                                    oninput="this.value = this.value.toUpperCase()">
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label">Type <em class="text-danger">*</em></label>
                                 <select name="type" id="" class="form-control ">
                                     <option value="">Select</option>
@@ -176,13 +196,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="">
+                        <div class="attributes-body">
                             <div class="form-label fs-3 ">Material attributes</div>
                             <div id="attributes-wrapper">
                                 <div class="attribute-container row gy-3 mb-3">
                                     <div class="col-md-6">
                                         <label class="form-label"> Purity <em class="text-danger">*</em></label>
-                                        <input type="number" step="0.001" name="attributes[0][name]"
+                                        <input type="text" step="0.001" name="attributes[0][name]"
                                             class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                     </div>
                                     <div class="col-md-5">
@@ -198,24 +218,23 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <a
-                                class="text-success btn btn-link text-decoration-none fw6 border-0 p-0 add-attribute text-start">
-                                <i class="ti ti-plus me-1"></i> Add more
-                            </a>
-
-                            <div class="col-md-6">
-                                <div class=" d-flex align-items-center pt-5">
-                                    <div class="form-label checkbox-label mb-0">Status</div>
-                                    <span class="">
-                                        <label class="form-check form-check-single form-switch">
-                                            <input class="form-check-input" type="checkbox" checked name="status">
-                                        </label>
-                                    </span>
-                                </div>
-                            </div>
-
                         </div>
+                        <a
+                            class="text-success btn btn-link text-decoration-none fw6 border-0 p-0 add-attribute text-start">
+                            <i class="ti ti-plus me-1"></i> Add more
+                        </a>
+
+                        <div class="col-md-6">
+                            <div class=" d-flex align-items-center pt-5">
+                                <div class="form-label checkbox-label mb-0">Status</div>
+                                <span class="">
+                                    <label class="form-check form-check-single form-switch">
+                                        <input class="form-check-input" type="checkbox" checked name="status">
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="p-3 pt-0 text-end">
                         <button type="submit" class="btn btn-blue">Create</button>
@@ -267,7 +286,7 @@
                 const newAttribute = `
             <div class="attribute-container row gy-3 mb-3">
                 <div class="col-md-6">
-                    <input type="number" step="0.001" name="attributes[${attributeIndex}][name]"
+                    <input type="text"  name="attributes[${attributeIndex}][name]"
                         class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                 </div>
                 <div class="col-md-5">

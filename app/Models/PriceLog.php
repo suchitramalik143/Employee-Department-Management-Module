@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PriceLog extends Model
+{
+    protected $table = 'price_logs';
+    public $timestamps = true;
+    protected $fillable = array('material_id','attribute_id','price');
+
+    public function material()
+    {
+        return $this->belongsTo(Material::class,'id','material_id');
+    }
+
+}
