@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('materials', function (Blueprint $table) {
             $table->id();
-            $table->string('name',100);
+            $table->string('title',100);
             $table->string('slug',100)->unique();
-            $table->string('unit',100);
-			$table->decimal('unit_price',10,2)->default(0);
+            $table->string('type',100);
             $table->string('image', 200)->nullable();
 			$table->boolean('status')->default(true);
             $table->timestamps();

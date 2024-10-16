@@ -6,11 +6,12 @@ return [
 
     'data' => [
         'unit' => [
-            'grams' => 'Gram',
-            'kilograms' => 'Kilogram',
-            'milligrams' => 'Milligram',
-            'carats' => 'Carat',
-            'pounds' => 'Pound',
+            'grams' => 'Gm',
+            'kilograms' => 'Kg',
+            'milligrams' => 'Mg',
+            'ct' => 'Ct',
+            'karat' => 'K',
+            'pounds' => 'Pd',
         ],
     ],
 
