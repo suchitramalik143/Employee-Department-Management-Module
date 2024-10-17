@@ -9,10 +9,11 @@ class MaterialAttribute extends Model
 {
     protected $table = 'material_attributes';
     public $timestamps = true;
-    protected $fillable = array('material_id','name','price');
-    
-    public function attribute()
+    protected $fillable = array('material_id','name','price','source');
+
+    public function material()
     {
-        return $this->belongsTo(Material::class, 'id', 'material_id');
+        return $this->belongsTo(Material::class, 'material_id', 'id');
     }
+
 }

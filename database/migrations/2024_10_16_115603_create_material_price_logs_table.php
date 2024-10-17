@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('price_logs', function (Blueprint $table) {
+        Schema::create('material_price_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('material_id')->constrained('materials')->onDelete('cascade');
             $table->foreignId('attribute_id')->constrained('material_attributes')->onDelete('cascade');
             $table->decimal('price', 10, 2);
+            $table->enum('source', ['manual','api', 'bulk_upload'])->default('manual');
             $table->timestamps();
         });
     }
@@ -25,11 +26,11 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('price_logs', function (Blueprint $table) {
+        Schema::table('material_price_logs', function (Blueprint $table) {
             $table->dropForeign(['material_id']);
             $table->dropForeign(['attribute_id']);
         });
 
-        Schema::dropIfExists('price_logs');
+        Schema::dropIfExists('material_price_logs');
     }
 };

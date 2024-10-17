@@ -32,6 +32,25 @@
             overflow-y: auto;
             overflow-x: hidden;
         }
+
+        .form-item-row {
+            margin-bottom: 20px;
+            max-width: 850px;
+        }
+
+        .upload-icon {
+            font-size: 50px;
+        }
+
+        .file-upload-holder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dotted var(--tblr-success);
+            flex-direction: column;
+            padding: 20px 13px;
+            border-radius: 10px;
+        }
     </style>
 @endsection
 
@@ -56,10 +75,14 @@
             <div class="card">
                 <div class="card-header border-bottom-0">
                     <h3 class="card-title"> Material({{ $lists->total() }})</h3>
-                    <div class="card-actions">
+                    <div class="card-actions ">
+                        <a href="" class="btn btn-sm btn-primary me-2" data-bs-toggle="modal"
+                            data-bs-target="#bulkAttrModal">
+                            <i class="ti ti-plus me-2"></i> Add bulk material details
+                        </a>
                         <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal"
                             data-bs-target="#MaterialModal">
-                            <i class="ti ti-plus me-2"></i> Add
+                            <i class="ti ti-plus ms-2"></i> Add
                         </a>
                     </div>
                 </div>
@@ -93,8 +116,13 @@
                                             <td><a class=" text-blue text-decoration-none "
                                                     href="{{ route('material.edit', ['id' => $list->id]) }}">
                                                     {{ ucfirst($list->title) }}</a></td>
-                                            <td class=""> <img src="{{ asset($list->image) }}" class=" material-img"
-                                                    alt="Material Image">
+
+                                            <td class="">
+                                                @if ($list->image)
+                                                    <img src="{{ asset($list->image) }}" class=" material-img"
+                                                        alt="Material Image">
+                                                @endif
+
                                             </td>
                                             <td>{!! getActiveStatusBadge($list->status) !!}</td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
@@ -173,11 +201,16 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Code </em></label>
+                                <label class="form-label">Code</label>
                                 <input type="text" name="code" autocomplete="off" class="form-control"
                                     placeholder="Enter Code here" minlength="1" maxlength="10"
                                     oninput="this.value = this.value.toUpperCase()">
+                                <small class="noteColor">
+                                    For code  reference, go through this URL:
+                                    <b><a href="https://metalpriceapi.com/currencies#india_gold" target="_blank" rel="noopener noreferrer">https://metalpriceapi.com/currencies#india_gold</a></b>
+                                </small>
                             </div>
+
                             <div class="col-md-6">
                                 <label class="form-label">Type <em class="text-danger">*</em></label>
                                 <select name="type" id="" class="form-control ">
@@ -206,7 +239,7 @@
                                             class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                     </div>
                                     <div class="col-md-5">
-                                        <label class="form-label"> Price <em class="text-danger">*</em></label>
+                                        <label class="form-label"> Price per unit<em class="text-danger">*</em></label>
                                         <input type="number" step="0.1" name="attributes[0][price]"
                                             autocomplete="off" class="form-control" placeholder="Enter metal price here"
                                             required>
@@ -238,6 +271,36 @@
                     </div>
                     <div class="p-3 pt-0 text-end">
                         <button type="submit" class="btn btn-blue">Create</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {{-- bulk add --}}
+    <div class="modal modal-blur fade" id="bulkAttrModal" tabindex="-1" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <form method="post" action="{{ route('bulk.data.update') }}" enctype="multipart/form-data">
+                {{ csrf_field() }}
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Add bulk material details</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body ">
+
+                        <div class="form-group mb-4">
+                            <input type="file" class="form-control" name="excel_file" id="file">
+                            <small class="noteColor">NOTE: Download excelsheet from below and upload it here after inserting data
+                              </small>
+                        </div>
+                        <a class="text-success text-decoration-underline fs-5" href="{{ route('download.excel.file') }}">
+                            Download excelsheet from here
+                        </a>
+
+                    </div>
+                    <div class="p-3 pt-0 text-end">
+                        <button type="submit" class="btn btn-blue">Upload</button>
                     </div>
                 </div>
             </form>
@@ -308,6 +371,19 @@
             $('#attributes-wrapper').on('click', '.remove-btn', function(e) {
                 e.preventDefault();
                 $(this).closest('.attribute-container').remove();
+            });
+            // excel file upload
+            $('#fileUploadInput').on('change', function() {
+                const file = this.files[0];
+                const filePreview = $('#filePreview');
+                filePreview.empty();
+
+                if (file) {
+                    const fileDiv = $('<div class="file-preview-item"></div>');
+                    fileDiv.text(file.name);
+
+                    filePreview.append(fileDiv);
+                }
             });
         });
     </script>

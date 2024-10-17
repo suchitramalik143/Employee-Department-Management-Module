@@ -43,3 +43,5 @@ Route::resource('currency', CurrencyController::class, [
 Route::resource('material', MaterialController::class, [
     'parameters' => ['material' => 'id'],
 ]);
+Route::get('/download', [MaterialController::class, 'download'])->name('download.excel.file');
+Route::post('/update/bulk-data', [MaterialController::class, 'updateBulkData'])->name('bulk.data.update');

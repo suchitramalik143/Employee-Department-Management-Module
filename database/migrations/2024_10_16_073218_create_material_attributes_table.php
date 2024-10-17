@@ -16,6 +16,7 @@ return new class extends Migration
             $table->bigInteger('material_id')->unsigned();
             $table->string('name', 100);
             $table->decimal('price', 10, 2)->default(0);
+            $table->enum('source', ['manual','api', 'bulk_upload'])->default('manual');
             $table->timestamps();
 
             $table->foreign('material_id')->references('id')->on('materials')->onDelete('cascade');

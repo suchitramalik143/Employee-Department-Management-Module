@@ -52,6 +52,10 @@
                                 <input type="text" name="code" autocomplete="off" class="form-control"
                                     placeholder="Enter Code here" minlength="1" maxlength="10" value="{{ $detail->code }}"
                                     oninput="this.value = this.value.toUpperCase()">
+                                    <small class="noteColor">
+                                        For code  reference, go through this URL:
+                                        <b><a href="https://metalpriceapi.com/currencies#india_gold" target="_blank" rel="noopener noreferrer">https://metalpriceapi.com/currencies#india_gold</a></b>
+                                    </small>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Unit <em class="text-danger">*</em></label>
@@ -93,7 +97,7 @@
                                                 <input type="text" step="0.001" name="attributes[{{ $index }}][name]" value="{{ $attribute->name }}" class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                             </div>
                                             <div class="col-md-5">
-                                                <label class="form-label"> Price <em class="text-danger">*</em></label>
+                                                <label class="form-label"> Price per unit <em class="text-danger">*</em></label>
                                                 <input type="number" step="0.1" name="attributes[{{ $index }}][price]" value="{{ $attribute->price }}" autocomplete="off" class="form-control" placeholder="Enter metal price here" required>
                                             </div>
                                             <div class="col-1">

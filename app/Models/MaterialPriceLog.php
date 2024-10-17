@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class MaterialPriceLog extends Model
 {
-    protected $table = 'price_logs';
+    protected $table = 'material_price_logs';
     public $timestamps = true;
-    protected $fillable = array('material_id','attribute_id','price');
+    protected $fillable = array('material_id','attribute_id','price','source');
 
     public function material()
     {

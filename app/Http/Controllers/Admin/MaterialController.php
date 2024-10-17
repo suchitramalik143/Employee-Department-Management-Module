@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Export\ExportFromArrayExcel;
+use App\Imports\MaterialImport;
 
 class MaterialController extends Controller
 {
@@ -30,6 +31,7 @@ class MaterialController extends Controller
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
             'attributes' => 'required|array',
             'attributes.*.name' => 'required|max:100',
+            'attributes.*.source' => 'sometimes',
             'attributes.*.price' => 'required|numeric',
         ], [
             'image.mimes' => 'Invalid file type. Only JPG, JPEG, and PNG files are allowed.',
@@ -58,9 +60,10 @@ class MaterialController extends Controller
                     'material_id' => $material->id,
                     'name' => $attributeData['name'],
                     'price' => $attributeData['price'],
+                    'source' => 'manual',
                 ]);
 
-                $this->logPrice($material->id, $attribute->id, $attributeData['price']);
+                $this->logPrice($material->id, $attribute->id, $attributeData['price'],'manual');
             }
             return redirect()->back()->with('success', "Material added successfully.");
 
@@ -90,6 +93,7 @@ class MaterialController extends Controller
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
             'attributes' => 'required|array',
             'attributes.*.id' => 'sometimes|exists:material_attributes,id',
+            'attributes.*.source' => 'sometimes',
             'attributes.*.name' => 'required|max:100',
             'attributes.*.price' => 'required|numeric',
         ], [
@@ -129,15 +133,16 @@ class MaterialController extends Controller
                             'name' => $attributeData['name'],
                             'price' => $attributeData['price'],
                         ]);
-                        $this->logPrice($material->id, $attributeData['id'], $attributeData['price']);
+                        $this->logPrice($material->id, $attributeData['id'], $attributeData['price'],'manual');
                     }
                 } else {
                     $attribute= MaterialAttribute::create([
                         'material_id' => $material->id,
                         'name' => $attributeData['name'],
                          'price' => $attributeData['price'],
+                         'source' => 'manual'
                     ]);
-                    $this->logPrice($material->id, $attribute->id, $attributeData['price']);
+                    $this->logPrice($material->id, $attribute->id, $attributeData['price'] ,'manual');
                 }
             }
 
@@ -160,36 +165,51 @@ class MaterialController extends Controller
     }
     public function download(Request $request)
     {
-        $query = MaterialAttribute::query();
-        if ($request->has('selected_ids') && !empty($request->get('selected_ids'))) {
-            $selectedIds = explode(',', $request->get('selected_ids'));
-            $query->whereIn('id', $selectedIds);
-        }
-        $order = $query->get();
+        $attr = MaterialAttribute::with('material')->get();
         $data[] = [
-            'order no',
-            'payment method',
-            'updated_at',
-            'created_at',
+            'id',
+            'metal ',
+            'purity',
+            'price per unit',
         ];
-        foreach ($order as $row) {
+        foreach ($attr as $row) {
             $data[] = [
-                $row->order_no,
-                $row->payment_method,
-                convertDate($row->updated_at),
-                convertDate($row->created_at, 'Y-m-d'),
+                $row->material_id,
+                $row->material->title,
+                $row->name,
+                $row->price
+
             ];
         }
-        return Excel::download(new ExportFromArrayExcel($data, "order_list", "B2"), 'order_list.xlsx');
+        return Excel::download(new ExportFromArrayExcel($data, "bulk_material_list", "B2"), 'bulk_material_list.xlsx');
+    }
+    public function updateBulkData(Request $request)
+    {
+        // printData($request->toArray());
+        // die();
+        $request->validate([
+            'excel_file' => 'required|mimes:xls,xlsx|max:5120',
+        ]);
+
+        try {
+            $filePath = $request->file('excel_file')->store('uploads');
+            $import = new MaterialImport();
+            Excel::import($import, $filePath);
+
+            return redirect()->back()->with('success', "Materials updated successfully.");
+        } catch (\Exception $e) {
+            return back()->with('error',  $e->getMessage())->withInput();
+        }
     }
 
-    private function logPrice($materialId, $attributeId, $price)
-{
-    MaterialPriceLog::create([
-        'material_id' => $materialId,
-        'attribute_id' => $attributeId,
-        'price' => $price,
-    ]);
-}
+    private function logPrice($materialId, $attributeId, $price, $source)
+    {
+        MaterialPriceLog::create([
+            'material_id' => $materialId,
+            'attribute_id' => $attributeId,
+            'price' => $price,
+            'source' => $source,
+        ]);
+    }
 
 }
