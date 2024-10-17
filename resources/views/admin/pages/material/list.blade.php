@@ -51,6 +51,10 @@
             padding: 20px 13px;
             border-radius: 10px;
         }
+        .attribute-list a:not(:last-child):after {
+            content: ", ";
+            margin-right: 2px;
+        }
     </style>
 @endsection
 
@@ -98,6 +102,8 @@
                                         </th>
                                         <th>Name</th>
                                         <th>Image</th>
+                                        <th>Type</th>
+                                        <th>Attributes</th>
                                         <th>Status</th>
                                         <th>Created On</th>
                                         <th>Updated On</th>
@@ -123,6 +129,21 @@
                                                         alt="Material Image">
                                                 @endif
 
+                                            </td>
+                                            <td>{{ $list->type }}</td>
+                                            <td>
+                                                @if ($list->attributes_count)
+                                                    <div class="attribute-list">
+                                                        @foreach ($list->attributes->take(10) as $value)
+                                                           <a href="#" class="text-dark text-decoration-none"> {{ $value['title'] }}</a>
+                                                        @endforeach
+                                                        @if ($list->attributes->count() > 10)
+                                                       <a href="#" class="text-dark text-decoration-none"> {{ $list->attributes_count - 10 }}</a>
+                                                        @endif
+                                                    </div>
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
                                             <td>{!! getActiveStatusBadge($list->status) !!}</td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
@@ -206,8 +227,9 @@
                                     placeholder="Enter Code here" minlength="1" maxlength="10"
                                     oninput="this.value = this.value.toUpperCase()">
                                 <small class="noteColor">
-                                    For code  reference, go through this URL:
-                                    <b><a href="https://metalpriceapi.com/currencies#india_gold" target="_blank" rel="noopener noreferrer">https://metalpriceapi.com/currencies#india_gold</a></b>
+                                    For code reference, go through this URL:
+                                    <b><a href="https://metalpriceapi.com/currencies#india_gold" target="_blank"
+                                            rel="noopener noreferrer">https://metalpriceapi.com/currencies#india_gold</a></b>
                                 </small>
                             </div>
 
@@ -291,8 +313,9 @@
 
                         <div class="form-group mb-4">
                             <input type="file" class="form-control" name="excel_file" id="file">
-                            <small class="noteColor">NOTE: Download excelsheet from below and upload it here after inserting data
-                              </small>
+                            <small class="noteColor">NOTE: Download excelsheet from below and upload it here after
+                                inserting data
+                            </small>
                         </div>
                         <a class="text-success text-decoration-underline fs-5" href="{{ route('download.excel.file') }}">
                             Download excelsheet from here

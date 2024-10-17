@@ -18,7 +18,7 @@ class MaterialController extends Controller
 {
     public function index()
     {
-        $data['lists'] = Material::with('attributes')->orderBy('created_at','desc')->paginate(20);
+        $data['lists'] = Material::with('attributes')->withCount('attributes')->orderBy('created_at','desc')->paginate(20);
         return view('admin.pages.material.list', $data);
     }
     public function store(Request $request)
