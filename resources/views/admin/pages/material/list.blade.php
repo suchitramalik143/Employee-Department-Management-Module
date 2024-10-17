@@ -138,7 +138,7 @@
                                                            <a href="#" class="text-dark text-decoration-none"> {{ $value['title'] }}</a>
                                                         @endforeach
                                                         @if ($list->attributes->count() > 10)
-                                                       <a href="#" class="text-dark text-decoration-none"> {{ $list->attributes_count - 10 }}</a>
+                                                       <a href="#" class="text-dark text-decoration-none"> <i class="ti ti-plus"></i> {{ $list->attributes_count - 10 }} more</a>
                                                         @endif
                                                     </div>
                                                 @else
