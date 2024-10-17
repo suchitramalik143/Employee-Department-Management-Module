@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('material_attributes', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('material_id')->unsigned();
-            $table->string('name', 100);
+            $table->string('title', 100);
             $table->decimal('price', 10, 2)->default(0);
             $table->enum('source', ['manual','api', 'bulk_upload'])->default('manual');
             $table->timestamps();

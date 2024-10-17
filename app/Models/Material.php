@@ -9,9 +9,9 @@ class Material extends Model
 {
     protected $table = 'materials';
     public $timestamps = true;
-    protected $fillable = array('title','slug','image','status','type','metal_type','code');
+    protected $fillable = array('title','slug','image','status','type','unit','code');
 
-    public function attribute()
+    public function attributes()
     {
         return $this->hasMany(MaterialAttribute::class, 'material_id', 'id');
     }

@@ -194,7 +194,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Metal type <em class="text-danger">*</em></label>
-                                <select name="metal_type" id="" class="form-control ">
+                                <select name="type" id="" class="form-control ">
                                     <option value="">Select</option>
                                     <option value="metal">Metal</option>
                                     <option value="gems">Gems</option>
@@ -212,8 +212,8 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Type <em class="text-danger">*</em></label>
-                                <select name="type" id="" class="form-control ">
+                                <label class="form-label">Unit <em class="text-danger">*</em></label>
+                                <select name="unit" id="" class="form-control ">
                                     <option value="">Select</option>
                                     @foreach (config('setting.data.unit') as $unitValue => $unitLabel)
                                         <option value="{{ $unitValue }}">{{ $unitLabel }}</option>
@@ -235,7 +235,7 @@
                                 <div class="attribute-container row gy-3 mb-3">
                                     <div class="col-md-6">
                                         <label class="form-label"> Purity <em class="text-danger">*</em></label>
-                                        <input type="text" step="0.001" name="attributes[0][name]"
+                                        <input type="text" step="0.001" name="attributes[0][title]"
                                             class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                     </div>
                                     <div class="col-md-5">
@@ -349,7 +349,7 @@
                 const newAttribute = `
             <div class="attribute-container row gy-3 mb-3">
                 <div class="col-md-6">
-                    <input type="text"  name="attributes[${attributeIndex}][name]"
+                    <input type="text"  name="attributes[${attributeIndex}][title]"
                         class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                 </div>
                 <div class="col-md-5">

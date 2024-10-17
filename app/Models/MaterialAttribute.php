@@ -9,7 +9,7 @@ class MaterialAttribute extends Model
 {
     protected $table = 'material_attributes';
     public $timestamps = true;
-    protected $fillable = array('material_id','name','price','source');
+    protected $fillable = array('material_id','title','price','source');
 
     public function material()
     {

@@ -41,10 +41,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Metal type <em class="text-danger">*</em></label>
-                                <select name="metal_type" id="" class="form-control ">
+                                <select name="type" id="" class="form-control ">
                                     <option value="">Select</option>
-                                    <option value="metal" {{ $detail->metal_type == 'metal' ? 'selected' : '' }}>Metal</option>
-                                    <option value="gems" {{ $detail->metal_type == 'gems' ? 'selected' : '' }}>Gems</option>
+                                    <option value="metal" {{ $detail->type == 'metal' ? 'selected' : '' }}>Metal</option>
+                                    <option value="gems" {{ $detail->type == 'gems' ? 'selected' : '' }}>Gems</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -59,10 +59,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Unit <em class="text-danger">*</em></label>
-                                <select name="type" id="" class="form-control">
+                                <select name="unit" id="" class="form-control">
                                     <option value="">Select</option>
                                     @foreach (config('setting.data.unit') as $unitValue => $unitLabel)
-                                        <option value="{{ $unitValue }}" {{ $detail->type == $unitValue ? 'selected' : '' }}>
+                                        <option value="{{ $unitValue }}" {{ $detail->unit == $unitValue ? 'selected' : '' }}>
                                             {{ $unitLabel }}
                                         </option>
                                     @endforeach
@@ -89,12 +89,12 @@
                             <div class="col-md-12">
                                 <div class="form-label fs-3">Material attributes</div>
                                 <div id="attributes-wrapper">
-                                    @foreach ($detail->attribute as $index => $attribute)
+                                    @foreach ($detail->attributes as $index => $attribute)
                                         <div class="attribute-container row gy-3 mb-3">
                                             <div class="col-md-6">
                                                 <label class="form-label"> Purity <em class="text-danger">*</em></label>
                                                 <input type="hidden" name="attributes[{{ $index }}][id]" value="{{ $attribute->id }}">
-                                                <input type="text" step="0.001" name="attributes[{{ $index }}][name]" value="{{ $attribute->name }}" class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
+                                                <input type="text" step="0.001" name="attributes[{{ $index }}][title]" value="{{ $attribute->title }}" class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                             </div>
                                             <div class="col-md-5">
                                                 <label class="form-label"> Price per unit <em class="text-danger">*</em></label>
@@ -138,7 +138,7 @@
 @section('additional_scripts')
     <script>
         $(document).ready(function() {
-            let attributeIndex = {{ count($detail->attribute) }};
+            let attributeIndex = {{ count($detail->attributes) }};
 
             $('.add-attribute').on('click', function(e) {
                 e.preventDefault();
@@ -146,7 +146,7 @@
                 const newAttribute = `
                     <div class="attribute-container row gy-3 mb-3">
                         <div class="col-md-6">
-                            <input type="text" step="0.001" name="attributes[${attributeIndex}][name]"
+                            <input type="text" step="0.001" name="attributes[${attributeIndex}][title]"
                                 class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                         </div>
                         <div class="col-md-5">
@@ -171,8 +171,8 @@
 
                 $('#attributes-wrapper .attribute-container').each(function(i) {
                     $(this).find('input[name^="attributes"]').each(function() {
-                        const name = $(this).attr('name').replace(/\[\d+\]/, `[${i}]`);
-                        $(this).attr('name', name);
+                        const name = $(this).attr('title').replace(/\[\d+\]/, `[${i}]`);
+                        $(this).attr('title', name);
                     });
 
                     $(this).find('.remove-btn').data('index', i);

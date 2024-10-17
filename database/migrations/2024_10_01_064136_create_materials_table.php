@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title',100);
             $table->string('slug',100)->unique();
-            $table->string('metal_type',100);
-            $table->string('code',10)->nullable();
             $table->string('type',100);
+            $table->string('code',10)->nullable();
+            $table->string('unit',100);
             $table->string('image', 200)->nullable();
 			$table->boolean('status')->default(true);
             $table->timestamps();

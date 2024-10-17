@@ -18,24 +18,29 @@ class MaterialController extends Controller
 {
     public function index()
     {
-        $data['lists'] = Material::with('attribute')->orderBy('created_at','desc')->paginate(20);
+        $data['lists'] = Material::with('attributes')->orderBy('created_at','desc')->paginate(20);
         return view('admin.pages.material.list', $data);
     }
     public function store(Request $request)
     {
+        // printData($request->toArray());
+        // die();
         $data = $request->validate([
             'title' => 'required|max:100',
+            'unit' => 'required',
             'type' => 'required',
-            'metal_type' => 'required',
             'code' => 'min:1|max:10|unique:materials,code',
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
-            'attributes' => 'required|array',
-            'attributes.*.name' => 'required|max:100',
-            'attributes.*.source' => 'sometimes',
-            'attributes.*.price' => 'required|numeric',
+
         ], [
             'image.mimes' => 'Invalid file type. Only JPG, JPEG, and PNG files are allowed.',
             'image.max' => 'Maximum 5MB file size exceeded.',
+        ]);
+        $attr= $request->validate([
+            'attributes' => 'required|array',
+            'attributes.*.title' => 'required|max:100',
+            'attributes.*.source' => 'sometimes',
+            'attributes.*.price' => 'required|numeric',
         ]);
 
         try {
@@ -55,10 +60,10 @@ class MaterialController extends Controller
 
             $material = Material::create($data);
 
-            foreach ($data['attributes'] as $attributeData) {
+            foreach ($attr['attributes'] as $attributeData) {
                 $attribute = MaterialAttribute::create([
                     'material_id' => $material->id,
-                    'name' => $attributeData['name'],
+                    'title' => $attributeData['title'],
                     'price' => $attributeData['price'],
                     'source' => 'manual',
                 ]);
@@ -68,14 +73,14 @@ class MaterialController extends Controller
             return redirect()->back()->with('success', "Material added successfully.");
 
         } catch (\Exception $e) {
-            return back()->with('error', handleExceptionMessage($e))->withInput();
+            return back()->with('error',  $e->getMessage())->withInput();
         }
     }
 
     public function edit($id)
     {
         try {
-            $data['detail'] = Material::with('attribute')->where('id', $id)->firstOrFail();
+            $data['detail'] = Material::with('attributes')->where('id', $id)->firstOrFail();
             return view('admin.pages.material.edit', $data);
         } catch (\Exception $e) {
             return redirect()->back()->with('error', config('errors.unexpected') . $e->getMessage());
@@ -83,22 +88,24 @@ class MaterialController extends Controller
     }
     public function update(Request $request, $id)
     {
-        // printData($request->toArray());
-        // die();
+
         $data = $request->validate([
             'title' => 'required|max:100',
+            'unit' => 'required',
             'type' => 'required',
-            'metal_type' => 'required',
-            'code' => 'min:1|max:10|unique:materials,code,' . $id,
+            'code' => 'min:1|max:10' ,
             'image' => 'sometimes|mimes:jpg,jpeg,png|max:5120',
-            'attributes' => 'required|array',
-            'attributes.*.id' => 'sometimes|exists:material_attributes,id',
-            'attributes.*.source' => 'sometimes',
-            'attributes.*.name' => 'required|max:100',
-            'attributes.*.price' => 'required|numeric',
+
         ], [
             'image.mimes' => 'Invalid file type. Only JPG, JPEG, and PNG files are allowed.',
             'image.max' => 'Maximum 5MB file size exceeded.',
+        ]);
+        $attr= $request->validate([
+            'attributes' => 'required|array',
+            'attributes.*.id' => 'sometimes|exists:material_attributes,id',
+            'attributes.*.source' => 'sometimes',
+            'attributes.*.title' => 'required|max:100',
+            'attributes.*.price' => 'required|numeric',
         ]);
 
         try {
@@ -122,15 +129,15 @@ class MaterialController extends Controller
 
             $material->update($data);
 
-            $sizeIds = collect($data['attributes'])->filter(fn($size) => isset($size['id']))->pluck('id')->toArray();
+            $sizeIds = collect($attr['attributes'])->filter(fn($size) => isset($size['id']))->pluck('id')->toArray();
 
             MaterialAttribute::where('material_id', $id)->whereNotIn('id', $sizeIds)->delete();
-            foreach ($data['attributes'] as $attributeData) {
+            foreach ($attr['attributes'] as $attributeData) {
                 if (isset($attributeData['id'])) {
                     $attributeDetail = MaterialAttribute::find($attributeData['id']);
                     if ($attributeDetail) {
                         $attributeDetail->update([
-                            'name' => $attributeData['name'],
+                            'title' => $attributeData['title'],
                             'price' => $attributeData['price'],
                         ]);
                         $this->logPrice($material->id, $attributeData['id'], $attributeData['price'],'manual');
@@ -138,7 +145,7 @@ class MaterialController extends Controller
                 } else {
                     $attribute= MaterialAttribute::create([
                         'material_id' => $material->id,
-                        'name' => $attributeData['name'],
+                        'title' => $attributeData['title'],
                          'price' => $attributeData['price'],
                          'source' => 'manual'
                     ]);
@@ -176,7 +183,7 @@ class MaterialController extends Controller
             $data[] = [
                 $row->material_id,
                 $row->material->title,
-                $row->name,
+                $row->title,
                 $row->price
 
             ];
