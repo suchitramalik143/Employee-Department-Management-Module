@@ -16,4 +16,8 @@ class SupportController extends Controller
     public function contactUs(){
         return view('frontend.pages.terriano.contactUs');
     }
+    public function order(){
+        return view('frontend.pages.terriano.order');
+    }
+
 }

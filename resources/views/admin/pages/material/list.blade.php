@@ -134,11 +134,11 @@
                                             <td>
                                                 @if ($list->attributes_count)
                                                     <div class="attribute-list">
-                                                        @foreach ($list->attributes->take(10) as $value)
+                                                        @foreach ($list->attributes->take(5) as $value)
                                                            <a href="#" class="text-dark text-decoration-none"> {{ $value['title'] }}</a>
                                                         @endforeach
-                                                        @if ($list->attributes->count() > 10)
-                                                       <a href="#" class="text-dark text-decoration-none"> <i class="ti ti-plus"></i> {{ $list->attributes_count - 10 }} more</a>
+                                                        @if ($list->attributes->count() > 5)
+                                                       <a href="#" class="text-dark text-decoration-none"> <i class="ti ti-plus"></i> {{ $list->attributes_count - 5 }} more</a>
                                                         @endif
                                                     </div>
                                                 @else
