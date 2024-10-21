@@ -21,7 +21,7 @@
             background-image: url("/images/frontend/about_us_banner.webp");
             background-size: cover;
             background-repeat: no-repeat;
-            background-position-x: 40px;
+            background-position-x: 87%;
             display: flex;
             align-items: center;
             margin-bottom: 20px;
@@ -127,6 +127,43 @@
         .ti::before {
             content: "\eb0b";
         }
+        .service-section-grid .card {
+            background-color: #FAFAFA;
+        }
+        .service-section-grid {
+            display: grid;
+            grid-gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        }
+
+        @media (max-width: 767px) {
+            .service-section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .service-video p {
+            min-height: 70px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            text-overflow: ellipsis;
+        }
+
+        ..service-section-grid p {
+            margin: 0 auto;
+        }
+
+        .service-video video {
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            background-color: transparent;
+            padding-top: 4px;
+        }
     </style>
 @endsection
 
@@ -162,12 +199,14 @@
                     close relationship with another person or emphasize a strong connection with a significant moment or
                     event. </div>
             </div>
-
-
+            @include('/frontend/partials/serviceSection')
         </div>
-    @endsection
 
 
-    @section('script')
-        <script></script>
-    @endsection
+    </div>
+@endsection
+
+
+@section('script')
+    <script></script>
+@endsection
