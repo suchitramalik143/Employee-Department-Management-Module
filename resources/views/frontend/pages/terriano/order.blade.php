@@ -54,14 +54,14 @@
         }
 
         .order-value {
-            color: #006554;
+            color: var();
             font-weight: 400;
             font-size: 14px;
             line-height: 20px;
         }
 
         .order-link {
-            color: #006554;
+            color: var(--violet-hard);
             text-decoration: underline;
         }
 
@@ -92,7 +92,7 @@
         }
 
         .shipping-row {
-            background-color: #006554;
+            background-color: var( --violet-light);
             height: 50px;
         }
 
@@ -124,14 +124,14 @@
             border-width: 0px;
             width: 40px;
             height: 2px;
-            background-color: #BB5811;
-            color: #BB5811;
+            background-color:  #482E5B;
+            color:  #482E5B;
             margin: auto;
             margin-bottom: 20px;
         }
 
         .support-link {
-            color: #006554;
+            color: var(--violet-light);
             font-weight: 800;
             font-size: 14px;
             line-height: 20px;
@@ -207,6 +207,9 @@
             max-width: 700px;
             padding: 20px;
         }
+        .page{
+            background-color: var(--gray-50)
+        }
     </style>
 @endsection
 
@@ -215,7 +218,7 @@
 
 @section('content')
     <div class="page  full-height-page">
-        <div class="container-xl bg-muted">
+        <div class="container-xl ">
             <div class="order-template">
                 <div class="template-card pb-1 ">
                     <div class=" ">
@@ -319,7 +322,7 @@
                             </a>
 
                             <div class="text-start">
-                                <a href="#" target="_blank" class="text-decoration-underline text-black fw-bold">
+                                <a href="#" target="_blank" class="text-decoration-underline text-violet-hard fw-bold">
 
                                     Nike Premier 3 Turf Soccer Cleats
                                 </a>
@@ -330,14 +333,14 @@
                                 <div class="text-muted">
                                     Qty: 1
                                 </div>
-                                <div class="text-black">
+                                <div class="text-violet-hard">
                                     <strong>Price: $99.99</strong>
                                 </div>
                             </div>
 
                         </div>
                         <hr class="mb-3 ">
-                        <p class="copymargin16 text-black">
+                        <p class="copymargin16 text-violet-hard">
                             If you did not make this purchase, please contact as soon as possible using one of
                             the
                             methods below.
@@ -355,7 +358,7 @@
                         <div class="align-items-center d-flex gap-4 justify-content-center mb-4">
                             <a href="bb5pJUIsDUUBQcrfp07yZU5SSWHfeAXJZuq4xiqvkTKJ2WuxxoTNLWYQwmKiQIx1W-1kj40MEwD0oaVraOOS6j5CavXZXz5H03wFni3-yOkxR6C3N8NHus5x6mkf210MG7e-W_WiLmzSMn8hXGBTsQRU5eykj4o3xTBM1rVNQewrmuQ="
                                 target="_blank" style="text-decoration:none;">
-                                <img src="https://dsg.images.harmony.epsilon.com/_phoenix/_dev/triggers/dks/img/icon_chat_dks.png"
+                                <img src="/images/frontend/chat.png"
                                     alt=" " width="20" class="mb-3">
 
                                 <p class="support-link">
@@ -367,7 +370,7 @@
                             </a>
                             <a href="http://notifications.dcsg.com/T/v6100000191e2b97e4584168b434b5c5940/8ac810f246504ea20000021ef3a0bcce/8ac810f2-4650-4ea2-ba0d-e5087702b153?__dU__=v0G4RBKTXg2Gs8NEX0-RpwlL2_Q96sIof5wvgkGa1VsPIAdb-6PwUuXUbOES4DYwVKlEBH4wAjEqvhvBlpUfxLCgwho1v8uViS&__F__=v0fUYvjHMDjRPMSh3tviDHXIoXcPxvDgUUVqO5iWM7DQy5kRuG88MgQnmY3zDjFsNOK62egPLDnLJ0WHwDQjMWjufwOhyqEFdxGjOHTdb8w-EEi-2McmvDYtVjYcqU9otjBHnHFLFxleuU53DQt7CaoexBZccJgvSvRNigPsDJy_3CvcKHp4zwQgIbL6eKioQtFtyAnwE8OjnUDq_NwqFABqkdB7-LVToPXC-wC6Ge7KoEuLfhnaXnZvL6dcRGdoWNJzj69o1Ob5yp2xEXXxOGH31eUPGepsg10hnpNDXuZO72tKhpBikxrx7FWg_afvbzZb26tc-5uk8p9zKImA0K6JghHV1At5CvQlTFKGyP-nRFj4vPkeoXerQj9mZL5OVXRadAeXRimMs="
                                 target="_blank" style="text-decoration:none;">
-                                <img src="https://dsg.images.harmony.epsilon.com/_phoenix/_dev/triggers/dks/img/icon_call_dks.png"
+                                <img src="/images/frontend/headset.png"
                                     alt=" " width="20" class="mb-3">
 
                                 <p class="support-link">
@@ -380,7 +383,7 @@
                             </a>
                             <a href="http://notifications.dcsg.com/T/v6100000191e2b97e4584168b434b5c5940/8ac810f246504ea20000021ef3a0bccf/8ac810f2-4650-4ea2-ba0d-e5087702b153?__dU__=v0G4RBKTXg2Gs8NEX0-RpwlL2_Q96sIof5wvgkGa1VsPIAdb-6PwUuXUbOES4DYwVKlEBH4wAjEqvhvBlpUfxLCgwho1v8uViS&__F__=v0fUYvjHMDjRPMSh3tviDHXIoXcPxvDgUUCCPvXMWoX_3eaFHlkq5FQxcMMAdQtDu3zvHuUd9sTu98qNcTXw0QuTgTKs4U7J7-5A8dtmqr4eiuvJpzvFoxMjy2QyHfD33EvWIL2slBcOPP5Gqnx_RiVoYCilOUNz83e4FPAMah9Af59RgkamC0mQKvhxZUQu4PbW1O-rc69Ny7k8ZB0eOgejgTxASB6kC8UxBky_h5jIuOBCybnoMH4hFVXA8bVyfQJUIsDUUBQcrfp07yZU5SSWHfeAXJZuq4xiqvkTKJ2WuxxoTNLWYQwmKiQIx1W-1kj40MEwD0oaVraOOS6j5CavXZXz5H03wFni3-yOkxR6CWUnlFDR_OSIOTbpEtSXZzFCx6QphFxj_YL6D14kWLCkxghUqYqbjg1rVNQewrmuQ="
                                 target="_blank" style="text-decoration:none;">
-                                <img src="https://dsg.images.harmony.epsilon.com/_phoenix/_dev/triggers/dks/img/icon_help_dks.png"
+                                <img src="/images/frontend/info.png"
                                     alt=" " width="20" class="mb-3">
 
                                 <p class="support-link">
