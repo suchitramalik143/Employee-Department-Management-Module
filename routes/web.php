@@ -22,7 +22,7 @@ Route::group(['prefix' => 'support'], function () {
     Route::get('/faq', [SupportController::class, 'faq'])->name('support.faq');
     Route::get('/about-us', [SupportController::class, 'aboutUs'])->name('support.about.us');
     Route::get('/contact-us', [SupportController::class, 'contactUs'])->name('support.contact.us');
-    Route::get('/order', [SupportController::class, 'order'])->name('order');
+    Route::get('/order-template', [SupportController::class, 'orderTemplate'])->name('order.template');
 
 });
 // size chart
@@ -46,3 +46,5 @@ Route::resource('material', MaterialController::class, [
 ]);
 Route::get('/download', [MaterialController::class, 'download'])->name('download.excel.file');
 Route::post('/update/bulk-data', [MaterialController::class, 'updateBulkData'])->name('bulk.data.update');
+
+Route::get('/test-mail', [SupportController::class, 'mail']);

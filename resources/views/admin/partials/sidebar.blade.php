@@ -67,10 +67,10 @@
                             <a class="dropdown-item " href="{{ route('support.contact.us') }}">
                                 Contact us
                             </a>
-                            <a class="dropdown-item " href="{{ route('order') }}">
+                            <a class="dropdown-item " href="{{ route('order.template') }}">
                                 Order
                             </a>
-                           
+
                         </div>
                     </div>
                 </li>
