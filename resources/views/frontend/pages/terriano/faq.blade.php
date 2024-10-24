@@ -1,11 +1,12 @@
 @extends('frontend.layouts.app')
 
 @section('template_title')
-    Faq
+    FAQ
 @endsection
 
 @section('head')
 @endsection
+
 @section('style')
     <link href="https://fonts.cdnfonts.com/css/romelio-sans" rel="stylesheet">
 
@@ -15,6 +16,7 @@
             margin: 0 auto;
             margin-bottom: 64px;
         }
+
         .banner-section {
             padding: 120px 60px;
             background-image: url("/images/frontend/faq_banner.webp");
@@ -42,16 +44,12 @@
             .banner-section {
                 background-position-x: 79%;
             }
-
-
         }
 
         @media (max-width: 1046px) {
             .banner-section {
                 background-position-x: 82%;
             }
-
-
         }
 
         @media (max-width: 768px) {
@@ -96,13 +94,11 @@
             align-items: center;
             gap: 12px;
             margin-bottom: 10px;
-
         }
 
         .accordion-body {
             margin-left: 56px;
             margin-bottom: 20px;
-
         }
 
         .faq-button[aria-expanded="true"] {
@@ -126,339 +122,81 @@
         .ti::before {
             content: "\eb0b";
         }
+
+        .text-style-italic {
+            font-style: italic;
+        }
+
+        .repair-heading {
+            font-weight: 100;
+        }
+
+        .heading1 {
+            font-weight: 100;
+        }
     </style>
 @endsection
 
 @section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+        </ol>
+    </nav>
 @endsection
 
 @section('content')
-    <div class="page  full-height-page">
-        <div class="container-xl ">
+    <div class="page full-height-page">
+        <div class="container-xl">
             <div class="banner-section">
-                <div class="overlay-text ">
-                    <div class="heading1 mb-3 ">FAQ</div>
+                <div class="overlay-text">
+                    <h1 class="heading1 mb-3">FAQ</h1>
                     <div class="text-violet-medium">
-                        The FAQ section will help you find answers to all your questions. If your question is not in the
-                        list, please contact the support chat room.
+                        The FAQ section will help you find answers to all your questions. If your question is not in the list, please contact the support chat room.
                     </div>
                 </div>
-            </div>
-            <div class="terriano-section">
-                <div class="heading3 terriano-header-section mb-4">
-                    <span>Delivery</span>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-label="Expand FAQ item"
-                            aria-expanded="true">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">Why should I buy online? </div>
-                    </div>
-                    <div id="faq1" class="accordion-collapse collapse show">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti  fs-3"></i>
-                        </button>
-                        <div class="heading4 ">How can I order? </div>
-                    </div>
-                    <div id="faq2" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">What information should I input when ordering? </div>
-                    </div>
-                    <div id="faq3" class="accordion-collapse collapse  ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti  fs-3"></i>
-                        </button>
-                        <div class="heading4 ">Can I use pro-forma invoice?</div>
-                    </div>
-                    <div id="faq4" class="accordion-collapse collapse">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="terriano-section">
-                <div class="heading3 terriano-header-section mb-4">
-                    <span>Payment</span>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">What should I do if the payment is not accepted?  </div>
-                    </div>
-                    <div id="faq5" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti  fs-3"></i>
-                        </button>
-                        <div class="heading4 ">How can I change delivery address?  </div>
-                    </div>
-                    <div id="faq6" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 "> What are the terms and conditions?  </div>
-                    </div>
-                    <div id="faq7" class="accordion-collapse collapse  ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            <div class="terriano-section">
-                <div class="heading3 terriano-header-section mb-4">
-                    <span>Exchange</span>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">How do I change my personal details or email address?</div>
-                    </div>
-                    <div id="faq8" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti  fs-3"></i>
-                        </button>
-                        <div class="heading4 ">How do create an account?   </div>
-                    </div>
-                    <div id="faq9" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="terriano-section">
-                <div class="heading3 terriano-header-section mb-4">
-                    <span>Quality</span>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">Changing the shipping address? </div>
-                    </div>
-                    <div id="faq10" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn  faq-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">Do I have to order online?    </div>
-                    </div>
-                    <div id="faq11" class="accordion-collapse collapse ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item ">
-                    <div class="accordion-header  ">
-                        <button class="btn faq-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-label="Expand FAQ item"
-                            aria-expanded="false">
-                            <i class="ti fs-3"></i>
-                        </button>
-                        <div class="heading4 ">What information should I input when ordering?  </div>
-                    </div>
-                    <div id="faq12" class="accordion-collapse collapse  ">
-                        <div class="accordion-body ">
-                            <div class="">
-                                You can order easily using our online platform. When you find a product you
-                                need,
-                                you can
-                                add it
-                                to cart, login and go through the ordering process. After the order is ready,
-                                you
-                                will
-                                receive
-                                order summary to your email. Order summary will also be stored to your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
+            @if (isset($faqData) && is_array($faqData))
+                @foreach ($faqData as $section)
+                    <div class="terriano-section">
+                        <h3 class="heading3 terriano-header-section mb-4">
+                            <span>{{ $section['heading'] }}</span>
+                        </h3>
+
+                        @foreach ($section['content'] as $index => $item)
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <button class="btn faq-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#faq{{ $loop->parent->index }}{{ $index }}"
+                                            aria-label="Expand FAQ item" aria-expanded="{{ $loop->first ? 'true' : 'false' }}">
+                                        <i class="ti fs-3"></i>
+                                    </button>
+                                    <div class="heading4">{{ $item['question'] }}</div>
+                                </div>
+                                <div id="faq{{ $loop->parent->index }}{{ $index }}"
+                                     class="accordion-collapse collapse {{ $loop->first ? 'show' : '' }}">
+                                    <div class="accordion-body">
+                                        <div>
+                                            @foreach ($item['answer'] as $answer)
+                                                <p>{{ $answer }}</p>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endforeach
+            @else
+                <p>No FAQ data available.</p>
+            @endif
+        </div>
     </div>
 @endsection
 
-
 @section('script')
-    <script></script>
+    <script>
+    </script>
 @endsection

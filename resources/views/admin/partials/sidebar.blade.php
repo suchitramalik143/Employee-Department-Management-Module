@@ -67,6 +67,12 @@
                             <a class="dropdown-item " href="{{ route('support.contact.us') }}">
                                 Contact us
                             </a>
+                            <a class="dropdown-item " href="{{ route('support.shipping.policy') }}">
+                                Shipping policies
+                            </a>
+                            <a class="dropdown-item " href="{{ route('support.privacy.policy') }}">
+                                Privacy policies
+                            </a>
                             <a class="dropdown-item " href="{{ route('order.template') }}">
                                 Order
                             </a>

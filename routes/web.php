@@ -23,6 +23,8 @@ Route::group(['prefix' => 'support'], function () {
     Route::get('/about-us', [SupportController::class, 'aboutUs'])->name('support.about.us');
     Route::get('/contact-us', [SupportController::class, 'contactUs'])->name('support.contact.us');
     Route::get('/order-template', [SupportController::class, 'orderTemplate'])->name('order.template');
+    Route::get('/privacy-policy', [SupportController::class, 'privacyPolicy'])->name('support.privacy.policy');
+    Route::get('/shipping-policy', [SupportController::class, 'shippingPolicy'])->name('support.shipping.policy');
 
 });
 // size chart
