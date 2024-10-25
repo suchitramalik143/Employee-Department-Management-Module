@@ -128,7 +128,7 @@
                     </a>
                     <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item " href="{{ route('material.index') }}">
+                            <a class="dropdown-item " href="{{ route('admin.material.index') }}">
                                 Lists
                             </a>
                         </div>

@@ -7,6 +7,8 @@
 @section('head')
 @endsection
 @section('style')
+<link rel="stylesheet" href="{{ asset('plugins/tomSelect/tomSelect.css') }}">
+
     <style>
         .chart-card {
             max-height: 400px;
@@ -120,7 +122,7 @@
                                                     value="{{ $list->id }}">
                                             </td>
                                             <td><a class=" text-blue text-decoration-none "
-                                                    href="{{ route('material.edit', ['id' => $list->id]) }}">
+                                                    href="{{ route('admin.material.edit', ['id' => $list->id]) }}">
                                                     {{ ucfirst($list->title) }}</a></td>
 
                                             <td class="">
@@ -157,13 +159,13 @@
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a type="button" class="dropdown-item "
-                                                            href="{{ route('material.edit', ['id' => $list->id]) }}">
+                                                            href="{{ route('admin.material.edit', ['id' => $list->id]) }}">
                                                             Edit
                                                         </a>
                                                         <button class="dropdown-item text-danger delete-btn" type="button"
                                                             data-bs-toggle="modal" data-bs-target="#confirmDelete"
                                                             data-id="{{ $list->id }}"
-                                                            data-url="{{ route('material.destroy', ['id' => $list->id]) }}">
+                                                            data-url="{{ route('admin.material.destroy', ['id' => $list->id]) }}">
                                                             Delete
                                                         </button>
 
@@ -199,7 +201,7 @@
     {{-- pop up --}}
     <div class="modal modal-blur fade" id="MaterialModal" tabindex="-1" aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <form method="post" action="{{ route('material.store') }}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.material.store') }}" enctype="multipart/form-data">
                 {{ csrf_field() }}
                 <div class="modal-content">
                     <div class="modal-header">
@@ -242,25 +244,30 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label class="form-label"> Images</label>
-                                    <input type="file" class="form-control" name="image" id="file">
-                                    <small class="noteColor">NOTE: Image size should not be greater than
-                                        <b>5MB</b>.</small>
-                                </div>
+                            <div class="col-md-12 metal-option-input">
+                                <label class="form-label">Metal options</label>
+                                <input id="metalOptionInput"  name="options" autocomplete="off"
+                                       placeholder="Add metal option eg: Yellow gold">
+
                             </div>
                         </div>
                         <div class="attributes-body">
                             <div class="form-label fs-3 ">Material attributes</div>
                             <div id="attributes-wrapper">
                                 <div class="attribute-container row gy-3 mb-3">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="form-label"> Images</label>
+                                            <input type="file" class="form-control" name="attributes[0][image]" id="file">
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
                                         <label class="form-label"> Purity <em class="text-danger">*</em></label>
                                         <input type="text" step="0.001" name="attributes[0][title]"
                                             class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-3">
                                         <label class="form-label"> Price per unit<em class="text-danger">*</em></label>
                                         <input type="number" step="0.1" name="attributes[0][price]"
                                             autocomplete="off" class="form-control" placeholder="Enter metal price here"
@@ -355,6 +362,10 @@
 @endsection
 
 @section('additional_scripts')
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+<script src="{{ asset('plugins/tomSelect/tomSelect.js') }}"></script>
+
     <script>
         $(document).ready(function() {
             let attributeIndex = 1;
@@ -371,11 +382,17 @@
 
                 const newAttribute = `
             <div class="attribute-container row gy-3 mb-3">
-                <div class="col-md-6">
+                <div class="col-md-4">
+                 <div class="form-group">
+                    <input type="file" class="form-control" name="attributes[${attributeIndex}][image]" id="file">
+                      
+                            </div>
+                            </div>
+                <div class="col-md-4">
                     <input type="text"  name="attributes[${attributeIndex}][title]"
                         class="form-control" placeholder="Enter value (9K, 18K or 0.061 ct)" required>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-3">
                     <input type="number" step="0.1" name="attributes[${attributeIndex}][price]"
                         autocomplete="off" class="form-control" placeholder="Enter metal price here" required>
                 </div>
@@ -408,6 +425,12 @@
                     filePreview.append(fileDiv);
                 }
             });
+            if($('#metalOptionInput')){
+                new TomSelect("#metalOptionInput",{
+                    plugins: ['remove_button'],
+                    create: true
+                });
+            }
         });
     </script>
 @endsection

@@ -15,6 +15,10 @@ class Material extends Model
     {
         return $this->hasMany(MaterialAttribute::class, 'material_id', 'id');
     }
+    public function options()
+    {
+        return $this->hasMany(MaterialOption::class, 'material_id', 'id');
+    }
     public function priceLogs()
 {
     return $this->hasMany(MaterialPriceLog::class, 'material_id', 'id');
