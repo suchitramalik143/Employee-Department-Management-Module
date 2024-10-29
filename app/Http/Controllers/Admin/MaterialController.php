@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Export\ExportFromArrayExcel;
-use App\Imports\MaterialImport;
+use App\Imports\ImportExcelFile;
 
 class MaterialController extends Controller
 {
@@ -177,7 +177,7 @@ class MaterialController extends Controller
             'id',
             'metal ',
             'purity',
-            'price per unit',
+            'price_per_unit',
         ];
         foreach ($attr as $row) {
             $data[] = [
@@ -192,22 +192,34 @@ class MaterialController extends Controller
     }
     public function updateBulkData(Request $request)
     {
-        // printData($request->toArray());
-        // die();
         $request->validate([
             'excel_file' => 'required|mimes:xls,xlsx|max:5120',
         ]);
 
         try {
-            $filePath = $request->file('excel_file')->store('uploads');
-            $import = new MaterialImport();
-            Excel::import($import, $filePath);
+            $file = $request->file('excel_file')->store('uploads');
+            $fileData = Excel::toArray(new ImportExcelFile(), $file)[0];
+            // printData($fileData);
+            // die();
+
+            foreach ($fileData as $data) {
+                $materialId = $data['id'];
+                $price = $data['price_per_unit'];
+
+                $materialAttr = MaterialAttribute::where('material_id', $materialId)->first();
+
+                if ($materialAttr) {
+                    $materialAttr->update(['price' => $price]);
+                    $this->logPrice($materialAttr->material_id, $materialAttr->id, $price, 'bulk_upload');
+                }
+            }
 
             return redirect()->back()->with('success', "Materials updated successfully.");
         } catch (\Exception $e) {
-            return back()->with('error',  $e->getMessage())->withInput();
+            return back()->with('error', 'An error occurred: ' . $e->getMessage())->withInput();
         }
     }
+
 
     private function logPrice($materialId, $attributeId, $price, $source)
     {

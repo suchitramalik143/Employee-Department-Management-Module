@@ -385,7 +385,7 @@
                 <div class="col-md-4">
                  <div class="form-group">
                     <input type="file" class="form-control" name="attributes[${attributeIndex}][image]" id="file">
-                      
+
                             </div>
                             </div>
                 <div class="col-md-4">
