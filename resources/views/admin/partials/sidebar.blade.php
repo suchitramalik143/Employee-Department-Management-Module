@@ -134,8 +134,26 @@
                         </div>
                     </div>
                 </li>
+                <li class="nav-item ">
+                    <a class="nav-link" href="{{ route('bulk.action') }}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block">
+                            <i class="ti ti-rosette-discount i19 nav-link-icon"></i>
+                        </span>
+                        <span class="nav-link-title">
+                            Bulk action
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item ">
+                    <a class="nav-link" href="{{ route('admin.task.index') }}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block">
+                            <i class="ti ti-clipboard-text i19 nav-link-icon"></i>
+                        </span>
+                        <span class="nav-link-title">
+                            Tasks
+                        </span>
+                    </a>
+                </li>
             </ul>
         </div>
-
-
 </aside>

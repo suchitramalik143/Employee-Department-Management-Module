@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\BulkActionController;
 use App\Http\Controllers\Admin\CurrencyController;
 use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\NodeController;
 use App\Http\Controllers\Admin\SizeChartController;
 use App\Http\Controllers\Admin\SupportRequestController;
+use App\Http\Controllers\Admin\TaskManagementController;
 use App\Http\Controllers\Terriano\SupportController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,3 +53,15 @@ Route::get('/download', [MaterialController::class, 'download'])->name('download
 Route::post('/update/bulk-data', [MaterialController::class, 'updateBulkData'])->name('bulk.data.update');
 
 Route::get('/test-mail', [SupportController::class, 'mail']);
+
+
+Route::group(['prefix' => 'bulk-action'], function () {
+Route::get('/', [BulkActionController::class, 'bulkAction'])->name('bulk.action');
+Route::get('/download', [BulkActionController::class, 'download'])->name('download.bulk.action.excel.file');
+Route::post('/update/bulk-product-data', [BulkActionController::class, 'updateBulkProductData'])->name('bulk.product.data.update');
+
+});
+Route::resource('task', TaskManagementController::class, [
+    'parameters' => ['task' => 'id'],
+    'as' => 'admin',
+]);

@@ -199,9 +199,7 @@ class MaterialController extends Controller
         try {
             $file = $request->file('excel_file')->store('uploads');
             $fileData = Excel::toArray(new ImportExcelFile(), $file)[0];
-            // printData($fileData);
-            // die();
-
+            
             foreach ($fileData as $data) {
                 $materialId = $data['id'];
                 $price = $data['price_per_unit'];
