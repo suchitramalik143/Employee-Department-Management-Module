@@ -27,6 +27,7 @@
 
     {{-- Styles --}}
     <link href="{{ mix('/admin/css/app.css') }}" rel="stylesheet">
+    <link href="{{ mix('/admin/js/app.js') }}" rel="stylesheet">
 
     @yield('style')
 
