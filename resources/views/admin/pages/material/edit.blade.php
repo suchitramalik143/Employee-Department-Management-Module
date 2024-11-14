@@ -113,7 +113,7 @@ $units = [
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
-                                                <label class="form-label"> Purity <em class="text-danger">*</em></label>
+                                                <label class="form-label"> PusupportEscalationrity <em class="text-danger">*</em></label>
                                                 <input type="hidden" name="attributes[{{ $index }}][id]"
                                                     value="{{ $attribute->id }}">
                                                 <input type="text" step="0.001"

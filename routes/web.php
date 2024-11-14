@@ -5,8 +5,10 @@ use App\Http\Controllers\Admin\CurrencyController;
 use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\NodeController;
 use App\Http\Controllers\Admin\SizeChartController;
+use App\Http\Controllers\Admin\SupportEscalationController;
 use App\Http\Controllers\Admin\SupportRequestController;
 use App\Http\Controllers\Admin\TaskManagementController;
+use App\Http\Controllers\SupportEscalationRoleController;
 use App\Http\Controllers\Terriano\SupportController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,5 +65,9 @@ Route::post('/update/bulk-product-data', [BulkActionController::class, 'updateBu
 });
 Route::resource('task', TaskManagementController::class, [
     'parameters' => ['task' => 'id'],
+    'as' => 'admin',
+]);
+Route::resource('support-role', SupportEscalationController::class, [
+    'parameters' => ['support-role' => 'id'],
     'as' => 'admin',
 ]);
