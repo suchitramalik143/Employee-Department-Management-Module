@@ -52,6 +52,7 @@
 
 
 @yield('additional_scripts')
+
 <script>
     $(document).ready(function () {
         $.ajaxSetup({

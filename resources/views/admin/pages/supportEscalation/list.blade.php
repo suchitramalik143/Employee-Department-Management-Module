@@ -103,8 +103,7 @@
                                         </th>
                                         <th>To address</th>
                                         <th>Cc address</th>
-                                        <th>unit</th>
-                                        <th>value</th>
+                                        <th>value unit</th>
                                         <th>Created On</th>
                                         <th>Updated On</th>
                                         <th class="w50">Actions</th>
@@ -139,9 +138,8 @@
                                                     -
                                                 @endif
                                             </td>
-                                            <td>{{ $list->unit }}</td>
+                                            <td>{{ $list->value }} {{ $list->unit }}</td>
 
-                                            <td>{{ $list->value }}</td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
                                             <td>{{ convertDate($list->updated_at) }}</td>
                                             <td class="text-right w50">
@@ -234,21 +232,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- <div class="col-md-6">
-                                <label class="form-label">Unit<em class="text-danger">*</em></label>
-                                <select name="unit" id="" class="form-control " required>
-                                    <option value="">Select</option>
-                                    <option value="hours">Hours</option>
-                                    <option value="minutes">Minutes</option>
-                                    <option value="days">Days</option>
 
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Value<em class="text-danger">*</em></label>
-                                <input type="number" name="value" autocomplete="off" class="form-control"
-                                    placeholder="Enter value here" maxlength="3" min="1" required>
-                            </div> --}}
                         </div>
                     </div>
                     <div class="p-3 pt-0 text-end">
@@ -261,8 +245,6 @@
 @endsection
 
 @section('additional_scripts')
-    <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
     <script src="{{ asset('plugins/tomSelect/tomSelect.js') }}"></script>
 
     <script>

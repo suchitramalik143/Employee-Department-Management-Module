@@ -38,7 +38,7 @@ class SupportEscalationController extends Controller
                    'cc_address' => $value,
                 ]);
            }
-            return redirect()->back()->with('success', "Support Escalation added successfully.");
+            return redirect()->back()->with('success', "Support Escalation Rule added successfully.");
 
         } catch (\Exception $e) {
             return back()->with('error',  $e->getMessage())->withInput();
@@ -53,7 +53,7 @@ class SupportEscalationController extends Controller
             $response['value'] = (string)View::make('admin.pages.supportEscalation.edit', $data);
             $response['code'] = 200;
             $response['success'] = true;
-            $response['msg'] = 'support escalation detail received';
+            $response['msg'] = 'support escalation Rule detail received';
         } catch (\Exception $e) {
             $response['code'] = 400;
             $response['success'] = false;
@@ -105,7 +105,7 @@ class SupportEscalationController extends Controller
                 }
             }
 
-            return redirect()->back()->with('success', "Support Escalation updated successfully.");
+            return redirect()->back()->with('success', "Support Escalation Rule updated successfully.");
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
@@ -118,7 +118,7 @@ class SupportEscalationController extends Controller
             SupportEscalation::where([
                 ['id', $id],
             ])->delete();
-            return redirect()->back()->with('success', "Support Escalation deleted successfully.");
+            return redirect()->back()->with('success', "Support Escalation Rule deleted successfully.");
         } catch (\Exception $e) {
             return redirect()->back()->with('error', handleExceptionMessage($e, true));
         }
