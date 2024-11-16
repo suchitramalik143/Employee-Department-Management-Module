@@ -43,8 +43,8 @@
                             <a class="dropdown-item " href="{{ route('admin.node.location') }}">
                                 Node location
                             </a>
-                            <a class="dropdown-item " href="{{ route('admin.support-role.index') }}">
-                                Support escalation role
+                            <a class="dropdown-item " href="{{ route('admin.support-rule.index') }}">
+                                Support escalation rule
                             </a>
                         </div>
                     </div>

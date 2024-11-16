@@ -51,6 +51,9 @@
         </div>
     </div>
     @yield('popup')
+    @include('modals.modal-delete')
+    @include('modals.ajaxModel')
+    @include('modals.modal-save')
 @endsection
 
 @section('additional_scripts')

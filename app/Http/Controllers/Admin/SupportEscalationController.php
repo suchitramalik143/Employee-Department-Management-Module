@@ -34,7 +34,7 @@ class SupportEscalationController extends Controller
            foreach ($values as $value) {
                $value = trim($value);
                 CcAddressModal::create([
-                   'support_escalation_role_id' => $detail->id,
+                   'support_escalation_rule_id' => $detail->id,
                    'cc_address' => $value,
                 ]);
            }
@@ -45,31 +45,24 @@ class SupportEscalationController extends Controller
         }
     }
 
+
     public function edit($id)
     {
         try {
-            $data['detail'] = SupportEscalation::with('values')->where('id', $id)->firstOrFail();
-            return view('admin.pages.supportEscalation.edit', $data);
+            $data['detail'] =SupportEscalation::with('values')->findOrFail($id);
+            $response['value'] = (string)View::make('admin.pages.supportEscalation.edit', $data);
+            $response['code'] = 200;
+            $response['success'] = true;
+            $response['msg'] = 'support escalation detail received';
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', config('errors.unexpected') . $e->getMessage());
+            $response['code'] = 400;
+            $response['success'] = false;
+            $response['msg'] = handleExceptionMessage($e);
         }
+        return response()->json($response);
     }
-    // public function update(Request $request, $id)
-    // {
-    //     $data = $request->validate([
-    //         'to_address' => 'required|max:250',
-    //         'cc_address' => 'nullable|max:250',
-    //         'unit' => 'required',
-    //         'value' => 'min:1|max:100',
-    //     ]);
-    //     try {
-    //         $detail = SupportEscalation::findOrFail($id);
-    //         $detail->update($data);
-    //         return redirect()->back()->with('success', "Support Escalation updated successfully.");
-    //     } catch (\Exception $e) {
-    //         return back()->with('error', $e->getMessage())->withInput();
-    //     }
-    // }
+
+
     public function update(Request $request, $id)
     {
         // printData($request->toArray());
@@ -92,22 +85,21 @@ class SupportEscalationController extends Controller
             $values = explode(',', $request->get('cc_address'));
 
             try {
-                CcAddressModal::where('support_escalation_role_id', $detail->id)
+                CcAddressModal::where('support_escalation_rule_id', $detail->id)
                     ->whereNotIn('cc_address', $values)
                     ->delete();
             } catch (\Exception $e) {
-                // Handle deletion errors if needed
             }
 
             foreach ($values as $value) {
                 $isExists = CcAddressModal::where([
-                    ['support_escalation_role_id', $detail->id],
+                    ['support_escalation_rule_id', $detail->id],
                     ['cc_address', $value]
                 ])->first();
 
                 if (!$isExists) {
                     CcAddressModal::create([
-                        'support_escalation_role_id' => $detail->id,
+                        'support_escalation_rule_id' => $detail->id,
                         'cc_address' => $value
                     ]);
                 }

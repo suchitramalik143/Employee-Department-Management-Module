@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('cc_address', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('support_escalation_role_id')->unsigned();
+            $table->bigInteger('support_escalation_rule_id')->unsigned();
             $table->string('cc_address', 250)->nullable();
             $table->timestamps();
+            
+            $table->foreign('support_escalation_rule_id')
+            ->references('id')
+            ->on('support_escalation_rule')
+            ->onDelete('cascade');
         });
     }
 

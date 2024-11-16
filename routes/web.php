@@ -67,7 +67,7 @@ Route::resource('task', TaskManagementController::class, [
     'parameters' => ['task' => 'id'],
     'as' => 'admin',
 ]);
-Route::resource('support-role', SupportEscalationController::class, [
-    'parameters' => ['support-role' => 'id'],
+Route::resource('support-rule', SupportEscalationController::class, [
+    'parameters' => ['support-rule' => 'id'],
     'as' => 'admin',
 ]);

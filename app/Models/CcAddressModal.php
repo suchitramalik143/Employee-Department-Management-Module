@@ -9,6 +9,6 @@ class CcAddressModal extends Model
 {
     protected $table = 'cc_address';
     public $timestamps = true;
-    protected $fillable = array('support_escalation_role_id','cc_address');
+    protected $fillable = array('support_escalation_rule_id','cc_address');
 
 }

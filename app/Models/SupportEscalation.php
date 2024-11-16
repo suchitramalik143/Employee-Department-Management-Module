@@ -12,7 +12,7 @@ class SupportEscalation extends Model
     protected $fillable = array('to_address','unit','value');
     public function values()
     {
-        return $this->hasMany(CcAddressModal::class, 'support_escalation_role_id', 'id');
+        return $this->hasMany(CcAddressModal::class, 'support_escalation_rule_id', 'id');
     }
 
 }

@@ -44,6 +44,7 @@
 
 {{-- Scripts --}}
 <script src="{{ mix('/admin/js/app.js') }}"></script>
+
 @include('scripts.delete-modal-script')
 @include('scripts.save-modal-script')
 @include('scripts.tooltips')
@@ -51,7 +52,17 @@
 
 
 @yield('additional_scripts')
-@yield('footer_scripts')
+<script>
+    $(document).ready(function () {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+    })
+</script>
+
+@yield('script')
 
 
 </body>
