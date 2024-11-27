@@ -33,14 +33,21 @@ Route::group(['prefix' => 'support'], function () {
 });
 // size chart
 
-Route::group(['prefix' => 'size-charts'], function () {
-    Route::get('/', [SizeChartController::class, 'index'])->name('size.chart');
-    Route::post('/create', [SizeChartController::class, 'store'])->name('store.size.chart');
-    Route::get('/edit/{id}', [SizeChartController::class, 'edit'])->name('edit.size.chart');
-    Route::post('/update/{id}', [SizeChartController::class, 'update'])->name('update.size.chart');
-    Route::post('/delete/{id}', [SizeChartController::class, 'delete'])->name('delete.size.chart');
+// Route::group(['prefix' => 'size-charts'], function () {
+//     Route::get('/', [SizeChartController::class, 'index'])->name('size.chart');
+//     Route::post('/create', [SizeChartController::class, 'store'])->name('store.size.chart');
+//     Route::get('/edit/{id}', [SizeChartController::class, 'edit'])->name('edit.size.chart');
+//     Route::post('/update/{id}', [SizeChartController::class, 'update'])->name('update.size.chart');
+//     Route::post('/delete/{id}', [SizeChartController::class, 'delete'])->name('delete.size.chart');
 
-});
+// });
+
+
+// size chart
+Route::resource('size-charts', SizeChartController::class, [
+    'parameters' => ['size-charts' => 'id'],
+]);
+
 // currency
 Route::resource('currency', CurrencyController::class, [
     'parameters' => ['currency' => 'id'],

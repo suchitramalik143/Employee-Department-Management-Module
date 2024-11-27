@@ -49,6 +49,8 @@ class SizeChartController extends Controller
             return back()->with('error', handleExceptionMessage($e))->withInput();
         }
     }
+
+
     public function edit($id)
     {
         try {
@@ -57,7 +59,9 @@ class SizeChartController extends Controller
         } catch (\Exception $e) {
             return redirect()->back()->with('error', config('errors.unexpected') . $e->getMessage());
         }
+        return response()->json($response);
     }
+
     public function update(Request $request, $id)
     {
         $data = $request->validate([
@@ -107,17 +111,16 @@ class SizeChartController extends Controller
                 }
             }
 
-            return redirect()->route('size.chart')->with('success', 'Size chart updated successfully.');
+            return redirect()->back()->with('success', 'Size chart updated successfully.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
     }
 
 
-    public function delete(Request $request, $id)
+    public function destroy(Request $request, $id)
     {
-        // printData($id);
-        // die();
+
         try {
             SizeChartDetail::where('size_chart_id', $id)->delete();
             SizeChart::where([

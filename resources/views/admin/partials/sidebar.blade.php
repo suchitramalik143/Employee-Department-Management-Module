@@ -95,7 +95,7 @@
                     </a>
                     <div class="dropdown-menu ">
                         <div class="dropdown-menu-column">
-                            <a class="dropdown-item " href="{{ route('size.chart') }}">
+                            <a class="dropdown-item " href="{{ route('size-charts.index') }}">
                                 Lists
                             </a>
                         </div>

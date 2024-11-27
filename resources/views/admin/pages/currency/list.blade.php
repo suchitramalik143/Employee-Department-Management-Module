@@ -39,7 +39,7 @@
         <h2 class="page-title">
             All currencies
         </h2>
-        
+
     </div>
 @endsection
 
@@ -56,7 +56,8 @@
                 <div class="card-header border-bottom-0">
                     <h3 class="card-title"> Currency({{ $lists->total() }})</h3>
                     <div class="card-actions">
-                        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#currencyModal">
+                        <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#currencyModal">
                             <i class="ti ti-plus me-2"></i> Add
                         </a>
                     </div>
@@ -90,8 +91,10 @@
                                                     class="td-checkbox check-input form-check-input"
                                                     value="{{ $list->id }}">
                                             </td>
-                                            <td><a class=" text-blue text-decoration-none "
-                                                    href="{{ route('currency.edit', ['id' => $list->id]) }}">
+                                            <td><a class=" text-blue text-decoration-none " href="#"
+                                                    data-bs-toggle="modal" data-bs-target="#ajaxModal"
+                                                    data-title="Edit Currency" data-method="get"
+                                                    data-url="{{ route('currency.edit', ['id' => $list->id]) }}">
                                                     {{ ucfirst($list->name) }}</a></td>
                                             <td class=""> {{ $list->code }}</td>
                                             <td> {{ $list->symbol }}</td>
@@ -114,18 +117,23 @@
                                                             class="ti ti-dots-vertical"></i>
                                                     </button>
                                                     <div class="dropdown-menu">
-                                                        <a type="button" class="dropdown-item "
-                                                            href="{{ route('currency.edit', ['id' => $list->id]) }}">
+                                                        <a type="button" class="dropdown-item " href="#"
+                                                            data-bs-toggle="modal" data-bs-target="#ajaxModal"
+                                                            data-title="Edit Currency" data-method="get"
+                                                            data-url="{{ route('currency.edit', ['id' => $list->id]) }}">
                                                             Edit
                                                         </a>
-                                                        <button class="dropdown-item text-danger delete-btn" type="button"
+                                                        <form method="POST"
+                                                        action="{{ route('currency.destroy', ['id' => $list->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input name="_method" type="hidden" value="DELETE">
+                                                        <button class="dropdown-item text-danger" type="button"
                                                             data-bs-toggle="modal" data-bs-target="#confirmDelete"
-                                                            data-id="{{ $list->id }}"
-                                                            data-url="{{ route('currency.destroy', ['id' => $list->id]) }}">
+                                                            data-title="Confirm delete"
+                                                            data-message="{{ ucfirst($list->name) }} will be deleted permanently from the system if not used anywhere.">
                                                             Delete
                                                         </button>
-
-
+                                                    </form>
                                                     </div>
                                                 </div>
 
@@ -140,12 +148,12 @@
 
                         </table>
                         @if ($lists === null || count($lists) === 0)
-                        <no-result title="No Currency data are  available"
-                            subtitle="Please add new Currency data or try changing the filters."></no-result>
-                    @endif
-                    <nav aria-label="Page navigation" class="center-pagination my-5">
-                        {{ $lists->appends(request()->except('page'))->links() }}
-                    </nav>
+                            <no-result title="No Currency data are  available"
+                                subtitle="Please add new Currency data or try changing the filters."></no-result>
+                        @endif
+                        <nav aria-label="Page navigation" class="center-pagination my-5">
+                            {{ $lists->appends(request()->except('page'))->links() }}
+                        </nav>
                     </div>
                 </div>
             </div>
@@ -207,38 +215,13 @@
         </div>
     </div>
 
-    <!-- Delete Modal -->
-    <div class="modal fade" id="confirmDelete" tabindex="-1" aria-hidden="true" style="display: none;">
-        <div class="modal-dialog">
-            <form id="currencyForm" method="POST">
-                {{ csrf_field() }}
-                {{ method_field('DELETE') }}
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Confirm delete</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Are you sure you want to delete this item?</p>
-                    </div>
-                    <div class="p-3 text-end pt-0">
-                        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-danger">Delete</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
+
 @endsection
 
 @section('additional_scripts')
     <script>
         $(document).ready(function() {
-            $('.delete-btn').on('click', function() {
-                const id = $(this).data('id');
-                const url = $(this).data('url');
-                $('#currencyForm').attr('action', url);
-            });
+           
         });
     </script>
 @endsection

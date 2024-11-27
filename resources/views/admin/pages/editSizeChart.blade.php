@@ -25,9 +25,11 @@
             <div class="card">
 
                 <div class="card-body">
-                    <form method="post" action="{{ route('update.size.chart', ['id' => $lists->id]) }}"
+                    <form method="post" action="{{ route('size-charts.update', ['id' => $lists->id]) }}"
                         enctype="multipart/form-data">
                         {{ csrf_field() }}
+                        <input type="hidden" name="_method" value="put"/>
+
                         <div class="modal-body chart-card">
                             <div class="mb-3">
                                 <label class="form-label">Name <em class="text-danger">*</em></label>

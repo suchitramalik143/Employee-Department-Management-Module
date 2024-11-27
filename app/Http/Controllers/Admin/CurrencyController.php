@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Currency;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\View;
 
 class CurrencyController extends Controller
 {
@@ -39,16 +40,23 @@ class CurrencyController extends Controller
             return back()->with('error', handleExceptionMessage($e))->withInput();
         }
     }
-
     public function edit($id)
     {
         try {
             $data['detail'] = Currency::where('id', $id)->firstOrFail();
-            return view('admin.pages.currency.edit', $data);
+            $response['value'] = (string)View::make('admin.pages.currency.edit', $data);
+            $response['code'] = 200;
+            $response['success'] = true;
+            $response['msg'] = 'Currency detail received';
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', config('errors.unexpected') . $e->getMessage());
+            $response['code'] = 400;
+            $response['success'] = false;
+            $response['msg'] = handleExceptionMessage($e);
         }
+        return response()->json($response);
     }
+
+
     public function update(Request $request, $id)
     {
         $data = $request->validate([
@@ -70,7 +78,7 @@ class CurrencyController extends Controller
             }
             $data['status'] = $request->has('status') ;
             $detail->update($data);
-            return redirect()->route('currency.index')->with('success', "Currency updated successfully.");
+            return redirect()->back()->with('success', "Currency updated successfully.");
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }

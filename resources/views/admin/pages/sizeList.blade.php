@@ -61,7 +61,7 @@
                                                     value="{{ $list->id }}">
                                             </td>
                                             <td><a class=" text-blue text-decoration-none "
-                                                    href="{{ route('edit.size.chart', ['id' => $list->id]) }}">
+                                                href="{{ route('size-charts.edit', ['id' => $list->id]) }}">
                                                     {{ ucfirst($list->name) }}</a></td>
 
                                             <td>{{ $list->updated_at }}</td>
@@ -74,17 +74,22 @@
                                                             class="ti ti-dots-vertical"></i>
                                                     </button>
                                                     <div class="dropdown-menu">
-                                                        <a type="button" class="dropdown-item "
-                                                            href="{{ route('edit.size.chart', ['id' => $list->id]) }}">
+                                                        <a type="button" class="dropdown-item " href="{{ route('size-charts.edit', ['id' => $list->id]) }}">
                                                             Edit
                                                         </a>
 
-                                                        <button class="dropdown-item text-danger delete-btn" type="button"
-                                                        data-bs-toggle="modal" data-bs-target="#confirmDelete"
-                                                        data-id="{{ $list->id }}"
-                                                        data-url="{{ route('delete.size.chart', ['id' => $list->id]) }}">
-                                                        Delete
-                                                    </button>
+                                                        <form method="POST"
+                                                            action="{{ route('size-charts.destroy', ['id' => $list->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input name="_method" type="hidden" value="DELETE">
+                                                            <button class="dropdown-item text-danger" type="button"
+                                                                data-bs-toggle="modal" data-bs-target="#confirmDelete"
+                                                                data-title="Confirm delete"
+                                                                data-message="{{ ucfirst($list->name) }} will be deleted permanently from the system if not used anywhere.">
+                                                                Delete
+                                                            </button>
+                                                        </form>
+
 
                                                     </div>
                                                 </div>
@@ -108,95 +113,68 @@
             </div>
         </div>
     </div>
-    @endsection
-    {{-- pop up --}}
-    <div class="modal modal-blur fade" id="sizeChart" tabindex="-1" aria-hidden="true" style="display: none;">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <form method="post" action="{{ route('store.size.chart') }}" enctype="multipart/form-data">
-                {{ csrf_field() }}
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Create new Chart</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
+@endsection
+{{-- pop up --}}
+<div class="modal modal-blur fade" id="sizeChart" tabindex="-1" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <form method="post" action="{{ route('size-charts.store') }}" enctype="multipart/form-data">
+            {{ csrf_field() }}
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Create new Chart</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
 
-                    <div class="modal-body chart-card">
-                        <div class="mb-3">
-                            <label class="form-label">Name <em class="text-danger">*</em></label>
-                            <input type="text" name="name" autocomplete="off" class="form-control"
-                                placeholder="Enter Name here" required>
-                        </div>
-                        <div id="chartContainer">
-                            <input type="hidden" name="size" class="form-control">
-                            <div class="row mb-3 chart-container">
-                                <div class="col">
-                                    <label class="form-label">Internal diameter <em class="text-danger">*</em></label>
-                                    <input type="number" step="0.1" autocomplete="off" name="size[0][internal_dia]"
-                                        class="form-control" placeholder="Enter Internal diameter values" required>
-                                </div>
-                                <div class="col">
-                                    <label class="form-label">Circumference <em class="text-danger">*</em></label>
-                                    <input type="number" step="0.1" autocomplete="off"
-                                        name="size[0][circumference]" class="form-control"
-                                        placeholder="Enter Circumference values" required>
-                                </div>
-                                <div class="col-auto text-end pt-5">
-                                    <button type="button" class="btn remove-row border-0 shadow-none">
-                                        <i class="ti ti-trash text-danger"></i>
-                                    </button>
-                                </div>
+                <div class="modal-body chart-card">
+                    <div class="mb-3">
+                        <label class="form-label">Name <em class="text-danger">*</em></label>
+                        <input type="text" name="name" autocomplete="off" class="form-control"
+                            placeholder="Enter Name here" required>
+                    </div>
+                    <div id="chartContainer">
+                        <input type="hidden" name="size" class="form-control">
+                        <div class="row mb-3 chart-container">
+                            <div class="col">
+                                <label class="form-label">Internal diameter <em class="text-danger">*</em></label>
+                                <input type="number" step="0.1" autocomplete="off" name="size[0][internal_dia]"
+                                    class="form-control" placeholder="Enter Internal diameter values" required>
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Circumference <em class="text-danger">*</em></label>
+                                <input type="number" step="0.1" autocomplete="off" name="size[0][circumference]"
+                                    class="form-control" placeholder="Enter Circumference values" required>
+                            </div>
+                            <div class="col-auto text-end pt-5">
+                                <button type="button" class="btn remove-row border-0 shadow-none">
+                                    <i class="ti ti-trash text-danger"></i>
+                                </button>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-link ps-0 border-0 text-decoration-none"
-                            id="addMore">
-                            <i class="ti ti-plus me-1"></i>Add
-                        </button>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-blue">Create</button>
-                    </div>
+                    <button type="button" class="btn btn-link ps-0 border-0 text-decoration-none" id="addMore">
+                        <i class="ti ti-plus me-1"></i>Add
+                    </button>
                 </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Delete  Modal -->
-    <div class="modal fade" id="confirmDelete" tabindex="-1" aria-labelledby="confirmDeleteLabel" tabindex="-1"
-        aria-hidden="true" style="display: none;">
-        <div class="modal-dialog">
-            <form method="POST" id="deleteForm">
-                {{ csrf_field() }}
-                {{ method_field('DELETE') }}
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="confirmDeleteLabel">Confirm delete</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p id="modalMessage">Are you sure you want to delete this item?</p>
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
-                    </div>
-
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-blue">Create</button>
                 </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
+</div>
 
-    @section('additional_scripts')
-        <script>
-            $(document).ready(function() {
-                let containerCount = 1;
 
-                $('#addMore').on('click', function() {
-                    if (containerCount < 15) {
-                        const newIndex = containerCount;
-                        containerCount++;
-                        const newChartContainer = `
+
+@section('additional_scripts')
+    <script>
+        $(document).ready(function() {
+            let containerCount = 1;
+
+            $('#addMore').on('click', function() {
+                if (containerCount < 15) {
+                    const newIndex = containerCount;
+                    containerCount++;
+                    const newChartContainer = `
                 <div class="row mb-3 chart-container">
                     <div class="col">
                         <input type="number" autocomplete="off" step="0.1" name="size[${newIndex}][internal_dia]" class="form-control" placeholder="Enter Internal diameter values" required>
@@ -211,32 +189,28 @@
                     </div>
                 </div>
             `;
-                        $('#chartContainer').append(newChartContainer);
-                    } else {
-                        toastr.error('Maximum of 15 containers can be added.');
-                    }
-                });
-
-                $('#chartContainer').on('click', '.remove-row', function() {
-                    $(this).closest('.chart-container').remove();
-                    containerCount--;
-                    updateIndices();
-                });
-
-                function updateIndices() {
-                    $('#chartContainer .chart-container').each(function(index) {
-                        $(this).find('input[name^="size"]').each(function() {
-                            const name = $(this).attr('name');
-                            const newName = name.replace(/\[\d+\]/, `[${index}]`);
-                            $(this).attr('name', newName);
-                        });
-                    });
+                    $('#chartContainer').append(newChartContainer);
+                } else {
+                    toastr.error('Maximum of 15 containers can be added.');
                 }
-                $('.delete-btn').on('click', function() {
-                    const id = $(this).data('id');
-                    const url = $(this).data('url');
-                    $('#deleteForm').attr('action', url);
-                });
             });
-        </script>
-    @endsection
+
+            $('#chartContainer').on('click', '.remove-row', function() {
+                $(this).closest('.chart-container').remove();
+                containerCount--;
+                updateIndices();
+            });
+
+            function updateIndices() {
+                $('#chartContainer .chart-container').each(function(index) {
+                    $(this).find('input[name^="size"]').each(function() {
+                        const name = $(this).attr('name');
+                        const newName = name.replace(/\[\d+\]/, `[${index}]`);
+                        $(this).attr('name', newName);
+                    });
+                });
+            }
+
+        });
+    </script>
+@endsection
