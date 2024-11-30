@@ -29,6 +29,9 @@ Route::group(['prefix' => 'support'], function () {
     Route::get('/order-template', [SupportController::class, 'orderTemplate'])->name('order.template');
     Route::get('/privacy-policy', [SupportController::class, 'privacyPolicy'])->name('support.privacy.policy');
     Route::get('/shipping-policy', [SupportController::class, 'shippingPolicy'])->name('support.shipping.policy');
+    Route::get('/appointment', [SupportController::class, 'appointment'])->name('support.appointment');
+    Route::post('/book-appointment', [SupportController::class, 'bookAppointment'])->name('support.book.appointment');
+
 
 });
 // size chart

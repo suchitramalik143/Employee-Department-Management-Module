@@ -70,6 +70,9 @@
                             <a class="dropdown-item " href="{{ route('support.contact.us') }}">
                                 Contact us
                             </a>
+                            <a class="dropdown-item " href="{{ route('support.appointment') }}">
+                                Appointment
+                            </a>
                             <a class="dropdown-item " href="{{ route('support.shipping.policy') }}">
                                 Shipping policies
                             </a>
