@@ -10,6 +10,7 @@
         "jeremykenedy/laravel-logger": "^9.0",
         "jeremykenedy/laravel-roles": "@dev",
         "laravel/framework": "^11.9",
+        "laravel/sanctum": "*",
         "laravel/socialite": "^5.14",
         "laravel/tinker": "^2.9",
         "laravel/ui": "^4.5",

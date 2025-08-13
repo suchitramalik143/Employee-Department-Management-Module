@@ -36,12 +36,7 @@
             </div>
 
 
-            {{--Page Footer--}}
-            @hasSection('footer')
-                @yield('footer')
-            @else
-                @include('frontend.partials.footer')
-            @endif
+          
 
             @if(auth()->check())
                 <form id="accountLogoutForm" action="{{ route('logout') }}" method="POST" class="d-none">
